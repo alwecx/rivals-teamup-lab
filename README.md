@@ -99,6 +99,26 @@ How it's protected: nobody can list folders; each folder lives under a random
 the link can view, add, edit and comment (like a shared doc link). Keep links
 to private strategy folders among your team.
 
+## Roster Lab - team pools & draft board (`roster.html`)
+
+Lay out your team before and during a draft:
+
+- **Players** - a card per teammate (up to 8): name, roles they play, strength
+  tags (Dive, Poke, Hitscan aim, Shotcaller, …), free-text notes, and their hero
+  pool in three levels: **★ main**, **● comfortable**, **○ can play** (✎ Heroes
+  opens a picker that also shows which teammates play each hero).
+- **Hero matrix** - every hero against every player. Heroes two or more of you
+  play are highlighted (**shared ×N**); two or more *mains* on the same hero are
+  flagged **mains clash**. Filter to played or shared heroes, or by role.
+- **Draft board** - click heroes to mark ban → enemy pick → our pick. Our picks
+  get assigned to the player best placed to play them, show which team-ups are
+  on, the V-D-S split, and warnings (mains clash, a player assigned twice, a
+  pick outside someone's pool). Each player's **still available** list puts
+  heroes that would switch on a team-up first (⚡).
+- **Live** - with the site's database connected, **🔗 Share** gives a roster
+  link: teammates open it, fill in their own pools, and the draft updates for
+  everyone instantly. Otherwise rosters save in your browser.
+
 ## Sim Lab - fight simulator (`sim.html`)
 
 A competitive-play calculator: put 1-6 heroes on defence (usually your 2-3

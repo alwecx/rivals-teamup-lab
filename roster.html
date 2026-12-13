@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<!--
+  Roster Lab - lay out your team: every player's roles, strengths and hero
+  pool (main / comfortable / can play), a hero matrix that highlights heroes
+  several of you play, and a draft board (bans, enemy picks, your picks) that
+  shows who can still play what and which picks turn team-ups on.
+
+  Saves live to the same Firebase Realtime Database as the Library
+  (data/cloud-config.js), under /folders/<id> with kind "roster"; share the
+  roster link and teammates edit their own pools in real time. Without a
+  database it saves in this browser.
+
+  Hero list, roles and team-up partners come from data/official-stats.js.
+  Fan-made tool. Not affiliated with NetEase Games or Marvel.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Marvel Rivals team roster and draft board: who plays what, shared heroes, bans and picks, team-ups.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<title>Rivals S11 Roster Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1020; --panel:#141a30; --panel2:#1a2140; --ink:#e8ecfa; --dim:#8a93b4; --faint:#5b6383;
+  --line:rgba(140,150,200,.14);
+  --van:#f0a832; --duel:#ff5d5d; --strat:#3fd6b0; --syn:#a78bfa; --grant:#4da6ff;
+  --main:#ffd166; --comf:#4da6ff; --can:#8a93b4; --ban:#ff5d5d; --ours:#3fd6b0;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 500px at 75% -10%,rgba(167,139,250,.10),transparent 60%),radial-gradient(800px 400px at 10% 110%,rgba(63,214,176,.06),transparent 60%),var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif}
+a{color:var(--grant)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 10px}
+button:hover{border-color:var(--syn)}
+button.primary{background:linear-gradient(180deg,#7c5cf0,#5b3fd0);border-color:#8f74ff;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--syn);outline-offset:1px}
+input[type=text],select,textarea{background:#0f1428;border:1px solid var(--line);border-radius:7px;padding:5px 8px;min-width:0}
+.wrap{max-width:1500px;margin:0 auto;padding:14px}
+header.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+header.top h1{font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+header.top h1 em{font-style:normal;color:var(--syn)}
+header.top .sub{color:var(--dim);font-size:13px}
+header.top nav{margin-left:auto;display:flex;gap:8px}
+header.top nav a{font-family:"Chakra Petch";font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:4px 10px}
+header.top nav a.on,header.top nav a:hover{color:var(--ink);border-color:var(--syn)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-width:0;margin-bottom:14px}
+.panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h2 .grow{flex:1}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--dim);white-space:nowrap;font-family:system-ui;letter-spacing:.02em;text-transform:none}
+.pill.live{color:var(--strat);border-color:color-mix(in srgb,var(--strat) 50%,transparent)}
+.pill.err{color:var(--ban);border-color:color-mix(in srgb,var(--ban) 50%,transparent)}
+.note{font-size:12px;color:var(--faint);line-height:1.55}
+.hidden{display:none!important}
+/* team bar */
+.teambar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.teambar input#teamName{font:600 18px "Chakra Petch";flex:1;min-width:180px;background:transparent;border-color:transparent}
+.teambar input#teamName:hover,.teambar input#teamName:focus{border-color:var(--line);background:#0f1428}
+.sharebox{margin-top:10px;border:1px solid var(--strat);background:color-mix(in srgb,var(--strat) 8%,transparent);border-radius:10px;padding:8px 10px}
+.sharebox .row{display:flex;gap:6px;margin-top:4px}
+.sharebox input{flex:1;font-size:12px}
+/* start */
+.start{max-width:620px;margin:30px auto}
+.start .row{display:flex;gap:8px;margin:8px 0}
+.start .row input{flex:1}
+.rlist button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;margin-bottom:6px;padding:9px 10px}
+.rlist button b{flex:1}
+/* players */
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.pcard{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.pcard .prow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pcard input.pname{flex:1;font:600 15px "Chakra Petch";background:transparent;border-color:transparent;padding:3px 4px}
+.pcard input.pname:hover,.pcard input.pname:focus{border-color:var(--line);background:#0f1428}
+.chip{border-radius:999px;padding:1px 9px;font-size:11.5px;border:1px solid var(--line);color:var(--dim);background:transparent}
+.chip.on{color:var(--ink);border-color:var(--cc,var(--syn));background:color-mix(in srgb,var(--cc,var(--syn)) 20%,transparent)}
+.chip.role{font-family:"Chakra Petch";letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+.pcard textarea{width:100%;min-height:42px;resize:vertical;font-size:12.5px}
+.tierrow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:28px}
+.tierrow .tl{font-size:11px;color:var(--faint);width:92px;flex:none;white-space:nowrap}
+.av{position:relative;width:28px;height:28px;border-radius:6px;overflow:hidden;background:#0f1428;border:1px solid var(--rc);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av i{font-style:normal;font-size:9px;font-weight:700;color:var(--rc)}
+.av.shared{box-shadow:0 0 0 2px var(--syn)}
+.addp{border-style:dashed;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--dim)}
+/* matrix */
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.scroll{overflow:auto}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.mx th,.mx td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.mx th{color:var(--dim);font-size:11px;letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0;background:var(--panel);z-index:1}
+.mx th.pcol{color:var(--pc)}
+.mx td.h,.mx th.h{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+.mx td.h{display:flex;align-items:center;gap:8px;font-family:"Barlow Condensed";font-weight:700;font-size:14px;color:var(--rc);letter-spacing:.02em;text-transform:uppercase}
+.mx tr.grp td{background:var(--panel2);text-align:left;font:600 11px "Chakra Petch";letter-spacing:.14em;text-transform:uppercase;color:var(--rc)}
+.mx tr.shared td{background:color-mix(in srgb,var(--syn) 10%,var(--panel))}
+.mx tr.shared td.h{background:color-mix(in srgb,var(--syn) 14%,var(--panel))}
+.mx tr.clash td{background:color-mix(in srgb,var(--main) 9%,var(--panel))}
+.mx tr.dbanned td.h{text-decoration:line-through;opacity:.55}
+.tier{display:inline-block;min-width:22px;font-weight:700}
+.t3{color:var(--main)} .t2{color:var(--comf)} .t1{color:var(--can)}
+.sh{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--syn);color:#d9ceff}
+.sh.clash{border-color:var(--main);color:var(--main)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.legend b{font-weight:700}
+/* draft */
+.draftgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.dt{position:relative;aspect-ratio:1/1;border-radius:8px;border:1px solid var(--line);background:#0f1428;padding:0;overflow:hidden}
+.dt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dt .nm{position:absolute;left:0;right:0;bottom:0;font:700 9.5px "Barlow Condensed";letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,7,15,.9));padding:6px 2px 2px;color:var(--ink)}
+.dt .cnt{position:absolute;top:3px;right:3px;font-size:10px;background:rgba(5,7,15,.8);border-radius:6px;padding:0 4px;color:#d9ceff}
+.dt.ban{border-color:var(--ban)} .dt.ban img{filter:grayscale(1) brightness(.4)}
+.dt.ban::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--ban);font-weight:700}
+.dt.enemy{border:2px solid var(--ban)} .dt.enemy img{filter:brightness(.55)}
+.dt.enemy::after{content:"ENEMY";position:absolute;top:3px;left:3px;font:700 9px "Chakra Petch";color:#fff;background:var(--ban);border-radius:4px;padding:0 4px}
+.dt.ours{border:2px solid var(--ours);box-shadow:0 0 10px rgba(63,214,176,.45)}
+.dt.ours::after{content:"OURS";position:absolute;top:3px;left:3px;font:700 9px "Chakra Petch";color:#06281f;background:var(--ours);border-radius:4px;padding:0 4px}
+.dgroup{font:600 11px "Chakra Petch";letter-spacing:.14em;text-transform:uppercase;color:var(--rc);margin:10px 0 6px}
+.dcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:900px){.dcols{grid-template-columns:1fr}}
+.pick{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pick .pn{font-family:"Barlow Condensed";font-weight:700;font-size:15px;color:var(--rc);text-transform:uppercase;min-width:110px}
+.tu{font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.tu.on{border-color:var(--syn);color:#d9ceff;background:rgba(167,139,250,.14)}
+.avail{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:9px;padding:8px 10px;margin-bottom:8px}
+.avail h4{font:600 14px "Chakra Petch";margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.avail .opts{display:flex;flex-wrap:wrap;gap:5px}
+.opt{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:2px 7px 2px 2px;font-size:12px;background:#10152a}
+.opt .tier{min-width:0}
+.opt.syn{border-color:var(--syn);background:rgba(167,139,250,.12)}
+.warn{color:var(--main);font-size:12.5px;margin:4px 0}
+/* pool editor */
+dialog.pool{margin:auto;width:min(980px,calc(100vw - 20px));max-height:calc(100vh - 30px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+dialog.pool::backdrop{background:rgba(5,7,15,.72)}
+dialog.pool h3{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:16px}
+dialog.pool h3 .x{margin-left:auto}
+.paint{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--dim)}
+.paint button.on{border-color:var(--syn);background:rgba(167,139,250,.18);color:var(--ink)}
+.poolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.pt{position:relative;aspect-ratio:1/1;border-radius:9px;border:1px solid var(--line);background:#0f1428;padding:0;overflow:hidden}
+.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.pt.has img{opacity:1}
+.pt .nm{position:absolute;left:0;right:0;bottom:0;font:700 10px "Barlow Condensed";text-transform:uppercase;background:linear-gradient(transparent,rgba(5,7,15,.92));padding:8px 2px 2px;color:var(--ink)}
+.pt .badge{position:absolute;top:3px;left:3px;font-size:15px;font-weight:700;text-shadow:0 1px 3px #000}
+.pt .others{position:absolute;top:3px;right:3px;display:flex;gap:2px}
+.pt .others i{width:8px;height:8px;border-radius:50%;background:var(--oc);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.pt.has.t3{border:2px solid var(--main)} .pt.has.t2{border:2px solid var(--comf)} .pt.has.t1{border:2px solid var(--can)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 14px;border-radius:8px;background:#10301f;border:1px solid var(--strat);color:#bff3e2;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:80}
+.toast.err{background:#3a1418;border-color:var(--ban);color:#ffd0d0}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Roster <em>Lab</em></h1>
+    <span class="sub">Marvel Rivals · Season 11 · team pools &amp; draft</span>
+    <nav><a href="index.html">Team-Up Lab</a><a href="sim.html">Sim Lab</a><a class="on" href="roster.html">Roster</a></nav>
+  </header>
+
+  <section class="start panel hidden" id="start">
+    <h2>Team rosters</h2>
+    <p class="note">Lay out every teammate's roles, strengths and hero pool, see which heroes several of you play, and run your draft from it. <span id="startCloud"></span></p>
+    <div class="row"><input type="text" id="newName" maxlength="60" placeholder="Team name (e.g. Scrim squad)"><button class="primary" id="createBtn">Create roster</button></div>
+    <div class="rlist" id="rlist"></div>
+    <div class="row" id="pasteRow"><input type="text" id="pasteLink" placeholder="Paste a roster link a teammate sent you"><button id="pasteBtn">Open</button></div>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="panel">
+      <div class="teambar">
+        <input type="text" id="teamName" maxlength="60" aria-label="Team name">
+        <span id="sync"></span>
+        <button id="shareBtn" title="Link your teammates open to edit this roster live">🔗 Share</button>
+        <button id="homeBtn" title="All rosters">☰ Rosters</button>
+      </div>
+      <div id="shareBox" class="sharebox hidden"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Players <span class="grow"></span><span class="pill" id="pcount"></span></h2>
+      <div class="players" id="players"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Hero matrix <span class="grow"></span>
+        <span class="legend"><span><b class="t3">★</b> main</span><span><b class="t2">●</b> comfortable</span><span><b class="t1">○</b> can play</span><span><span class="sh">shared</span> 2+ players</span><span><span class="sh clash">mains clash</span> 2+ mains</span></span>
+      </h2>
+      <div class="filters" id="mxFilters"></div>
+      <div class="scroll" id="matrix"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Draft board <span class="grow"></span><span class="note" style="text-transform:none;letter-spacing:0">Click a hero: ban → enemy pick → our pick → clear</span><button id="clearDraft">Clear draft</button></h2>
+      <div id="draftGrid"></div>
+      <div class="dcols">
+        <div><h2 style="margin:0 0 6px">Our picks</h2><div id="ourPicks"></div><div id="warnings"></div></div>
+        <div><h2 style="margin:0 0 6px">Still available per player</h2><div id="available"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <p class="note" style="margin:16px 4px">Hero list, roles and team-up partners from the official hero pages (<code>data/official-stats.js</code>). Rosters save live to the site's database when it is connected (same as Library folders): anyone with a roster link can view and edit it. Fan-made tool; not affiliated with NetEase Games or Marvel.</p>
+</div>
+
+<dialog class="pool" id="poolDlg" aria-labelledby="poolHead">
+  <h3 id="poolHead">Hero pool <button class="x" id="poolClose" aria-label="Close">✕ Done</button></h3>
+  <div class="paint" id="paint"></div>
+  <div id="poolGrid"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data/official-stats.js"></script>
+<script src="data/cloud-config.js?v=2"></script>
+<script>
+(function(){
+"use strict";
+const $=q=>document.querySelector(q);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+const ROLES=["Vanguard","Duelist","Strategist"];
+const RC={Vanguard:"var(--van)",Duelist:"var(--duel)",Strategist:"var(--strat)"};
+const PCOL=["#a78bfa","#4da6ff","#3fd6b0","#ffd166","#ff8fd0","#ff9a6b","#7fe3ff","#c4f070"];
+const TIER={3:{s:"★",l:"Main"},2:{s:"●",l:"Comfortable"},1:{s:"○",l:"Can play"}};
+const TAGS=["Dive","Poke","Brawl","Flank","Peel","Hitscan aim","Tracking","Projectiles","Shotcaller","Ult tracking","Flex"];
+
+/* ---------- heroes from official data ---------- */
+const OFF=(window.OFFICIAL_STATS||{heroes:{}}).heroes;
+const SMALL=new Set(["of","the","and","in","on","to","a","an","with"]);
+const TitleCase=s=>String(s).toLowerCase().split(" ").map((w,i)=>i&&SMALL.has(w)?w:w.replace(/(^|[\-(&/'"])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(" ");
+const HEROES=Object.keys(OFF).sort((a,b)=>a.localeCompare(b)).map(name=>{
+  const o=OFF[name];
+  const partners=(o.teamups||[]).map(t=>{
+    const m=/Enhanced Effect:\s*When .*?team(?:ing|s) up(?: with)? (.+?),/.exec(t.desc||"");
+    return {name:TitleCase(t.name||""),partner:m?m[1].trim():null};
+  });
+  return {name,key:slug(name),roles:(o.roles&&o.roles.length?o.roles:["Duelist"]),tus:partners};
+});
+const BYKEY={};HEROES.forEach(h=>BYKEY[h.key]=h);
+const BYNAME={};HEROES.forEach(h=>BYNAME[h.name.toLowerCase()]=h);
+const icon=n=>`avatars/Hero_Icon_${n.replace(/[ &]+/g,"_")}.webp`;
+function av(h,cls,extra){return `<span class="av ${cls||""}" style="--rc:${RC[h.roles[0]]}" title="${esc(h.name)}${extra?" - "+esc(extra):""}"><img src="${esc(icon(h.name))}" alt="" onerror="this.remove()"><i>${esc(h.name.slice(0,2))}</i></span>`;}
+
+/* ---------- storage: localStorage, or live Firebase like the Library ---------- */
+const DB=((window.CLOUD_CONFIG||{}).databaseURL||"").trim().replace(/\/+$/,"");
+const CLOUD=/^https:\/\//.test(DB);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const K_INDEX="tul.roster.index",K_DOC="tul.roster.doc.";
+const ALPH="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+const rid=n=>{const b=new Uint8Array(n);crypto.getRandomValues(b);return Array.from(b,x=>ALPH[x%ALPH.length]).join("");};
+let index=ls.get(K_INDEX,[]);const saveIndex=()=>ls.set(K_INDEX,index);
+let RID=null,doc=null,es=null,status="local";
+const parts=p=>p.split("/").filter(Boolean);
+function setIn(o,ps,v){if(!ps.length)return v;o=o&&typeof o==="object"?o:{};const[k,...r]=ps;const c=setIn(o[k],r,v);if(c==null)delete o[k];else o[k]=c;return o;}
+function applyLocal(path,v){
+  doc=setIn(doc||{},parts(path),v);
+  if(doc==null)ls.del(K_DOC+RID);else ls.set(K_DOC+RID,doc);
+  const m=index.find(x=>x.id===RID);if(m&&doc&&doc.name&&m.name!==doc.name){m.name=doc.name;saveIndex();}
+}
+async function write(path,v){
+  applyLocal(path,v);render();
+  const m=index.find(x=>x.id===RID);
+  if(!(CLOUD&&m&&m.cloud))return;
+  try{const r=await fetch(`${DB}/folders/${RID}/${parts(path).join("/")}.json`,v==null?{method:"DELETE"}:{method:"PUT",body:JSON.stringify(v)});if(!r.ok)throw new Error(r.status);}
+  catch(e){toast("Couldn't save online - check your connection.",true);}
+}
+function subscribe(){
+  if(es){es.close();es=null;}
+  const m=index.find(x=>x.id===RID);
+  if(!(CLOUD&&m&&m.cloud)){status="local";return;}
+  status="connecting";
+  es=new EventSource(`${DB}/folders/${RID}.json`);
+  const on=kind=>ev=>{let msg;try{msg=JSON.parse(ev.data);}catch(e){return;}if(!msg)return;
+    if(kind==="put")applyLocal(msg.path,msg.data);else for(const k in(msg.data||{}))applyLocal((msg.path==="/"?"":msg.path)+"/"+k,msg.data[k]);
+    status=doc?"live":"missing";render();};
+  es.addEventListener("put",on("put"));es.addEventListener("patch",on("patch"));
+  es.addEventListener("cancel",()=>{status="error";render();});
+  es.onerror=()=>{if(status!=="error"){status="connecting";renderSync();}};
+}
+async function createRoster(name){
+  const id=rid(20);
+  index.unshift({id,name,cloud:CLOUD});saveIndex();
+  RID=id;doc={name,kind:"roster",at:Date.now()};ls.set(K_DOC+id,doc);
+  if(CLOUD){try{const r=await fetch(`${DB}/folders/${id}.json`,{method:"PUT",body:JSON.stringify(doc)});if(!r.ok)throw new Error(r.status);}catch(e){index[0].cloud=false;saveIndex();toast("Couldn't create it online - saved in this browser.",true);}}
+  // start with one player so the page isn't empty
+  subscribe();
+  const pid=rid(8);await write(`players/${pid}`,{name:"Player 1",roles:"",at:Date.now()});
+  location.hash="r="+id;
+}
+async function uploadIfLocal(){
+  const m=index.find(x=>x.id===RID);if(!CLOUD||!m||m.cloud)return true;
+  try{const r=await fetch(`${DB}/folders/${RID}.json`,{method:"PUT",body:JSON.stringify(doc||{name:m.name,kind:"roster",at:Date.now()})});if(!r.ok)throw new Error(r.status);m.cloud=true;saveIndex();subscribe();return true;}
+  catch(e){toast("Couldn't upload this roster - check your connection.",true);return false;}
+}
+function openRoster(id){
+  if(!/^[A-Za-z0-9]{16,40}$/.test(id)){toast("That roster link doesn't look right.",true);return;}
+  if(!index.find(x=>x.id===id)){index.unshift({id,name:"Shared roster",cloud:CLOUD});saveIndex();}
+  RID=id;doc=ls.get(K_DOC+id,null);subscribe();
+  // older browser-only rosters go live once the database is connected
+  uploadIfLocal().then(()=>render());
+  render();
+}
+
+/* ---------- UI state ---------- */
+const ui={filter:"played",role:"all",paint:3,poolFor:null,share:false};
+let toastT=0;
+function toast(t,err){const el=$("#toast");el.textContent=t;el.className="toast show"+(err?" err":"");clearTimeout(toastT);toastT=setTimeout(()=>el.className="toast",3200);}
+async function copy(text,ok){
+  try{await Promise.race([navigator.clipboard.writeText(text),new Promise((_,r)=>setTimeout(()=>r(new Error("t")),2500))]);toast(ok);}
+  catch(e){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();let d=false;try{d=document.execCommand("copy");}catch(_){}ta.remove();toast(d?ok:"Select the link and copy it.",!d);}
+}
+const players=()=>Object.entries((doc&&doc.players)||{}).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+const pcol=i=>PCOL[i%PCOL.length];
+const tierOf=(p,key)=>+(((p.pool)||{})[key]||0);
+const draft=()=>(doc&&doc.draft)||{};
+const assign=()=>(doc&&doc.assign)||{};
+
+/* ---------- render ---------- */
+function render(){
+  const hasRoster=!!RID;
+  $("#start").classList.toggle("hidden",hasRoster);$("#app").classList.toggle("hidden",!hasRoster);
+  if(!hasRoster){renderStart();return;}
+  if(!doc){renderSync();$("#players").innerHTML=`<p class="note">${status==="error"?"You don't have access to this roster, or the link is wrong.":status==="missing"?"This roster was deleted.":"Loading roster…"}</p>`;return;}
+  const keep=document.activeElement&&document.activeElement.id&&$("#app").contains(document.activeElement)?{id:document.activeElement.id,v:document.activeElement.value,s:document.activeElement.selectionStart,e:document.activeElement.selectionEnd}:null;
+  const tn=$("#teamName");if(document.activeElement!==tn)tn.value=doc.name||"";
+  document.title=`${doc.name||"Roster"} - Rivals Roster Lab`;
+  renderSync();renderShare();renderPlayers();renderMatrix();renderDraft();
+  if(ui.poolFor)renderPool();
+  if(keep){const el=document.getElementById(keep.id);if(el&&el!==document.activeElement){el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.e);}catch(e){}}}
+}
+function renderSync(){
+  const m=index.find(x=>x.id===RID);
+  $("#sync").innerHTML=!CLOUD||!(m&&m.cloud)?`<span class="pill">Saved in this browser</span>`:status==="live"?`<span class="pill live">● Live</span>`:status==="error"?`<span class="pill err">No access</span>`:status==="missing"?`<span class="pill err">Deleted</span>`:`<span class="pill">Connecting…</span>`;
+}
+function renderStart(){
+  $("#startCloud").textContent=CLOUD?"Rosters save live: share the link and each teammate fills in their own pool.":"Rosters save in this browser (connect the site's database to share them live - see the Library's setup steps).";
+  $("#pasteRow").classList.toggle("hidden",!CLOUD);
+  $("#rlist").innerHTML=index.length?`<h2 style="margin-top:12px">Your rosters</h2>`+index.map(m=>`<button data-open="${esc(m.id)}"><span>🛡️</span><b>${esc(m.name||"Roster")}</b>${m.cloud&&CLOUD?'<span class="pill live">live</span>':'<span class="pill">this browser</span>'}</button>`).join(""):"";
+}
+function renderShare(){
+  const box=$("#shareBox");
+  if(!ui.share){box.classList.add("hidden");return;}
+  const link=location.origin+location.pathname+"#r="+RID;
+  box.classList.remove("hidden");
+  box.innerHTML=`<div class="note" style="color:#bff3e2">Roster link - send it to your teammates so they can add their own heroes</div><div class="row"><input type="text" id="shareLink" readonly value="${esc(link)}" onfocus="this.select()"><button class="primary" data-act="copylink">Copy</button>${navigator.share?'<button data-act="nativeshare">Share…</button>':""}<button data-act="hideshare">✕</button></div><div class="note">Anyone with the link can view and edit this roster; changes show for everyone instantly.</div>`;
+}
+function renderPlayers(){
+  const ps=players();
+  $("#pcount").textContent=ps.length+" player"+(ps.length===1?"":"s");
+  // heroes played by 2+ players, for the "shared" ring on icons
+  const count={};ps.forEach(([,p])=>Object.keys(p.pool||{}).forEach(k=>{if(p.pool[k])count[k]=(count[k]||0)+1;}));
+  let h="";
+  ps.forEach(([pid,p],i)=>{
+    const roles=p.roles||"";
+    const tags=p.tags||{};
+    const pool=p.pool||{};
+    const byTier=t=>HEROES.filter(x=>+pool[x.key]===t);
+    h+=`<div class="pcard" style="--pc:${pcol(i)}" data-pid="${pid}">
+      <div class="prow"><input type="text" class="pname" id="pn_${pid}" data-f="name" maxlength="24" value="${esc(p.name||"")}" placeholder="Player name"><button data-act="pool" title="Edit hero pool">✎ Heroes</button><button data-act="rmplayer" title="Remove player" aria-label="Remove player">✕</button></div>
+      <div class="prow">${ROLES.map(r=>`<button class="chip role${roles.includes(r[0])?" on":""}" style="--cc:${RC[r]}" data-act="role" data-r="${r[0]}">${r}</button>`).join("")}</div>
+      <div class="prow">${TAGS.map(t=>`<button class="chip${tags[slug(t)]?" on":""}" data-act="tag" data-t="${slug(t)}">${esc(t)}</button>`).join("")}</div>
+      <textarea id="ps_${pid}" data-f="strengths" maxlength="400" placeholder="Strengths, notes (e.g. great Luna, shotcalls dives, struggles vs Hela)">${esc(p.strengths||"")}</textarea>
+      ${[3,2,1].map(t=>{const list=byTier(t);return `<div class="tierrow"><span class="tl"><b class="t${t}">${TIER[t].s}</b> ${TIER[t].l}</span>${list.length?list.map(x=>av(x,count[x.key]>1?"shared":"",count[x.key]>1?"shared":"")).join(""):'<span class="note">-</span>'}</div>`;}).join("")}
+    </div>`;
+  });
+  h+=`<button class="pcard addp" data-act="addplayer" style="--pc:var(--line)">＋ Add player</button>`;
+  $("#players").innerHTML=h;
+}
+function heroesForRole(role){return HEROES.filter(h=>role==="all"||h.roles.includes(role));}
+function renderMatrix(){
+  const ps=players();
+  $("#mxFilters").innerHTML=[["all","All heroes"],["played","Played by someone"],["shared","Shared (2+)"]].map(([k,l])=>`<button class="chip${ui.filter===k?" on":""}" data-act="filter" data-v="${k}">${l}</button>`).join("")
+    +`<span style="width:10px"></span>`+[["all","All roles"]].concat(ROLES.map(r=>[r,r+"s"])).map(([k,l])=>`<button class="chip${ui.role===k?" on":""}" style="${k!=="all"?`--cc:${RC[k]}`:""}" data-act="mrole" data-v="${k}">${l}</button>`).join("");
+  if(!ps.length){$("#matrix").innerHTML=`<p class="note">Add players to fill the matrix.</p>`;return;}
+  const d=draft();
+  let h=`<table class="mx"><thead><tr><th class="h">Hero</th>${ps.map(([,p],i)=>`<th class="pcol" style="--pc:${pcol(i)}">${esc(p.name||"Player "+(i+1))}</th>`).join("")}<th></th></tr></thead><tbody>`;
+  let rows=0;
+  for(const role of ROLES){
+    if(ui.role!=="all"&&ui.role!==role)continue;
+    const list=HEROES.filter(x=>x.roles.includes(role)).map(x=>{
+      const tiers=ps.map(([,p])=>tierOf(p,x.key));const n=tiers.filter(Boolean).length;const mains=tiers.filter(t=>t===3).length;
+      return {x,tiers,n,mains};
+    }).filter(r=>ui.filter==="all"||(ui.filter==="played"?r.n>0:r.n>1));
+    if(!list.length)continue;
+    list.sort((a,b)=>b.n-a.n||b.mains-a.mains||a.x.name.localeCompare(b.x.name));
+    h+=`<tr class="grp" style="--rc:${RC[role]}"><td colspan="${ps.length+2}">${role}s</td></tr>`;
+    for(const r of list){
+      rows++;
+      const cls=(r.mains>1?"clash ":r.n>1?"shared ":"")+(d[r.x.key]==="ban"||d[r.x.key]==="enemy"?"dbanned":"");
+      h+=`<tr class="${cls}"><td class="h" style="--rc:${RC[role]}">${av(r.x)}${esc(r.x.name)}</td>${r.tiers.map(t=>`<td>${t?`<span class="tier t${t}" title="${TIER[t].l}">${TIER[t].s}</span>`:""}</td>`).join("")}<td>${r.mains>1?`<span class="sh clash">mains clash</span>`:r.n>1?`<span class="sh">shared ×${r.n}</span>`:""}</td></tr>`;
+    }
+  }
+  h+=`</tbody></table>`;
+  $("#matrix").innerHTML=rows?h:`<p class="note">${ui.filter==="shared"?"No hero is in two or more pools yet.":"Nobody has added heroes yet - press ✎ Heroes on a player."}</p>`;
+}
+function partnersOf(h){return h.tus.map(t=>t.partner).filter(Boolean);}
+function renderDraft(){
+  const d=draft(),ps=players();
+  const count={};ps.forEach(([,p])=>Object.keys(p.pool||{}).forEach(k=>{if(p.pool[k])count[k]=(count[k]||0)+1;}));
+  let g="";
+  for(const role of ROLES){
+    g+=`<div class="dgroup" style="--rc:${RC[role]}">${role}s</div><div class="draftgrid">`;
+    for(const x of HEROES.filter(h=>h.roles.includes(role))){
+      const st=d[x.key]||"";
+      g+=`<button class="dt ${st}" data-act="draft" data-k="${x.key}" title="${esc(x.name)}${count[x.key]?` - in ${count[x.key]} pool(s)`:""}"><img src="${esc(icon(x.name))}" alt="" onerror="this.remove()">${count[x.key]?`<span class="cnt">${count[x.key]}</span>`:""}<span class="nm">${esc(x.name)}</span></button>`;
+    }
+    g+=`</div>`;
+  }
+  $("#draftGrid").innerHTML=g;
+  // our picks + team-up status
+  const ours=HEROES.filter(x=>d[x.key]==="ours");
+  const oursNames=new Set(ours.map(x=>x.name.toLowerCase()));
+  const a=assign();
+  let o=ours.length?"":`<p class="note">Mark heroes as "our pick" on the board above.</p>`;
+  for(const x of ours){
+    const tus=x.tus.filter(t=>t.partner);
+    const live=tus.filter(t=>oursNames.has(t.partner.toLowerCase()));
+    const opts=ps.map(([pid,p],i)=>{const t=tierOf(p,x.key);return `<option value="${pid}"${a[x.key]===pid?" selected":""}>${esc(p.name||"Player "+(i+1))}${t?" "+TIER[t].s:""}</option>`;}).join("");
+    o+=`<div class="pick"><span class="pn" style="--rc:${RC[x.roles[0]]}">${av(x)} ${esc(x.name)}</span><select data-act="assign" data-k="${x.key}"><option value="">Who plays it?</option>${opts}</select>${live.length?live.map(t=>`<span class="tu on">⚡ ${esc(t.name)} w/ ${esc(t.partner)}</span>`).join(""):tus.map(t=>`<span class="tu" title="Needs ${esc(t.partner)}">${esc(t.name)}: needs ${esc(t.partner)}</span>`).join("")}</div>`;
+  }
+  const roleCount={Vanguard:0,Duelist:0,Strategist:0};ours.forEach(x=>roleCount[x.roles[0]]++);
+  if(ours.length)o+=`<p class="note" style="margin-top:6px">Our comp: ${roleCount.Vanguard}-${roleCount.Duelist}-${roleCount.Strategist} (V-D-S) · ${ours.filter(x=>x.tus.some(t=>t.partner&&oursNames.has(t.partner.toLowerCase()))).length}/${ours.length} team-ups enhanced</p>`;
+  $("#ourPicks").innerHTML=o;
+  // warnings
+  const w=[];
+  const clashes=HEROES.filter(x=>ps.filter(([,p])=>tierOf(p,x.key)===3).length>1&&!d[x.key]);
+  if(clashes.length)w.push(`Mains clash: ${clashes.map(x=>`<b>${esc(x.name)}</b> (${ps.filter(([,p])=>tierOf(p,x.key)===3).map(([,p])=>esc(p.name)).join(", ")})`).join("; ")}`);
+  const assigned={};Object.entries(a).forEach(([k,pid])=>{if(d[k]==="ours"&&pid)(assigned[pid]=assigned[pid]||[]).push(k);});
+  for(const [pid,ks] of Object.entries(assigned))if(ks.length>1){const p=(doc.players||{})[pid];if(p)w.push(`<b>${esc(p.name)}</b> is assigned ${ks.length} heroes`);}
+  for(const x of ours)if(a[x.key]){const p=(doc.players||{})[a[x.key]];if(p&&!tierOf(p,x.key))w.push(`<b>${esc(p.name)}</b> doesn't have ${esc(x.name)} in their pool`);}
+    else w.push(`Nobody is on <b>${esc(x.name)}</b> yet${ps.some(([,p])=>tierOf(p,x.key))?"":" - it's in no one's pool"}`);
+  $("#warnings").innerHTML=w.map(t=>`<p class="warn">⚠ ${t}</p>`).join("");
+  // availability per player, with team-up hints
+  const takenBy={};Object.entries(a).forEach(([k,pid])=>{if(d[k]==="ours"&&pid)takenBy[k]=pid;});
+  let av_="";
+  ps.forEach(([pid,p],i)=>{
+    const mine=Object.keys(takenBy).filter(k=>takenBy[k]===pid).map(k=>BYKEY[k]).filter(Boolean);
+    const list=HEROES.filter(x=>tierOf(p,x.key)&&!d[x.key]).map(x=>{
+      const enh=[];
+      for(const t of x.tus)if(t.partner&&oursNames.has(t.partner.toLowerCase()))enh.push(`${t.name} w/ ${t.partner}`);
+      for(const pk of ours)for(const t of pk.tus)if(t.partner&&t.partner.toLowerCase()===x.name.toLowerCase())enh.push(`turns on ${pk.name}'s ${t.name}`);
+      return {x,t:tierOf(p,x.key),enh};
+    }).sort((A,B)=>(B.enh.length>0)-(A.enh.length>0)||B.t-A.t||A.x.name.localeCompare(B.x.name));
+    av_+=`<div class="avail" style="--pc:${pcol(i)}"><h4>${esc(p.name||"Player "+(i+1))} ${mine.length?`<span class="pill live">on ${mine.map(x=>esc(x.name)).join(", ")}</span>`:""}</h4><div class="opts">${list.length?list.map(r=>`<span class="opt${r.enh.length?" syn":""}" title="${esc(r.enh.join(" · "))}">${av(r.x)}<span class="tier t${r.t}">${TIER[r.t].s}</span>${esc(r.x.name)}${r.enh.length?" ⚡":""}</span>`).join(""):'<span class="note">Nothing left in their pool.</span>'}</div></div>`;
+  });
+  $("#available").innerHTML=av_||`<p class="note">Add players first.</p>`;
+}
+function renderPool(){
+  const ps=players();const entry=ps.find(([pid])=>pid===ui.poolFor);
+  if(!entry){$("#poolDlg").close();ui.poolFor=null;return;}
+  const [pid,p]=entry;const idx=ps.findIndex(([x])=>x===pid);
+  $("#poolHead").firstChild.textContent=`Hero pool - ${p.name||"Player"} `;
+  $("#paint").innerHTML=`Click a hero to set it as: `+[3,2,1].map(t=>`<button class="${ui.paint===t?"on":""}" data-act="paint" data-t="${t}"><b class="t${t}">${TIER[t].s}</b> ${TIER[t].l}</button>`).join("")+`<span class="note">Clicking a hero already at that level removes it. Dots = teammates who play it.</span>`;
+  let g="";
+  for(const role of ROLES){
+    g+=`<div class="dgroup" style="--rc:${RC[role]}">${role}s</div><div class="poolgrid">`;
+    for(const x of HEROES.filter(h=>h.roles.includes(role))){
+      const t=tierOf(p,x.key);
+      const others=ps.map(([op,pp],j)=>({op,t:tierOf(pp,x.key),c:pcol(j)})).filter(o=>o.op!==pid&&o.t);
+      g+=`<button class="pt${t?" has t"+t:""}" data-act="pick" data-k="${x.key}" title="${esc(x.name)}${t?" - "+TIER[t].l:""}"><img src="${esc(icon(x.name))}" alt="" onerror="this.remove()">${t?`<span class="badge t${t}">${TIER[t].s}</span>`:""}<span class="others">${others.map(o=>`<i style="--oc:${o.c}"></i>`).join("")}</span><span class="nm">${esc(x.name)}</span></button>`;
+    }
+    g+=`</div>`;
+  }
+  $("#poolGrid").innerHTML=g;
+  $("#poolDlg").style.setProperty("--pc",pcol(idx));
+}
+
+/* ---------- events ---------- */
+const typing={};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act],[data-open]");if(!b)return;
+  if(b.dataset.open){location.hash="r="+b.dataset.open;return;}
+  const act=b.dataset.act,card=b.closest(".pcard"),pid=card&&card.dataset.pid,p=pid&&doc&&doc.players&&doc.players[pid];
+  switch(act){
+    case "addplayer":{const n=players().length;if(n>=8){toast("8 players max.",true);break;}write(`players/${rid(8)}`,{name:`Player ${n+1}`,roles:"",at:Date.now()});break;}
+    case "rmplayer":{let ok=false;try{ok=confirm(`Remove ${p.name||"this player"} and their hero pool?`);}catch(_){ok=true;}if(ok)write(`players/${pid}`,null);break;}
+    case "role":{const r=b.dataset.r;let s=p.roles||"";s=s.includes(r)?s.replace(r,""):s+r;write(`players/${pid}/roles`,ROLES.map(x=>x[0]).filter(c=>s.includes(c)).join(""));break;}
+    case "tag":{const t=b.dataset.t;write(`players/${pid}/tags/${t}`,(p.tags||{})[t]?null:true);break;}
+    case "pool":ui.poolFor=pid;renderPool();$("#poolDlg").showModal();break;
+    case "paint":ui.paint=+b.dataset.t;renderPool();break;
+    case "pick":{if(!ui.poolFor||!doc.players||!doc.players[ui.poolFor])break;const k=b.dataset.k,cur=tierOf(doc.players[ui.poolFor],k);write(`players/${ui.poolFor}/pool/${k}`,cur===ui.paint?null:ui.paint);break;}
+    case "filter":ui.filter=b.dataset.v;renderMatrix();break;
+    case "mrole":ui.role=b.dataset.v;renderMatrix();break;
+    case "draft":{const k=b.dataset.k,cur=draft()[k]||"";const next={"":"ban",ban:"enemy",enemy:"ours",ours:null}[cur];write(`draft/${k}`,next);if(cur==="ours")write(`assign/${k}`,null);
+      if(next==="ours"&&!assign()[k]){const ps=players();const best=ps.map(([q,pp])=>({q,t:tierOf(pp,k),busy:Object.entries(assign()).some(([kk,v])=>v===q&&draft()[kk]==="ours")})).filter(x=>x.t&&!x.busy).sort((A,B)=>B.t-A.t)[0];if(best)write(`assign/${k}`,best.q);}
+      break;}
+    case "copylink":copy(location.origin+location.pathname+"#r="+RID,"Roster link copied.");break;
+    case "nativeshare":if(navigator.share)navigator.share({title:`${doc.name||"Roster"} - Roster Lab`,url:location.origin+location.pathname+"#r="+RID}).catch(()=>{});break;
+    case "hideshare":ui.share=false;renderShare();break;
+  }
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.dataset.act==="assign")write(`assign/${el.dataset.k}`,el.value||null);
+});
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="teamName"){clearTimeout(typing.team);typing.team=setTimeout(()=>write("name",(el.value.trim()||"Team").slice(0,60)),600);return;}
+  const card=el.closest&&el.closest(".pcard");if(!card||!el.dataset.f)return;
+  const pid=card.dataset.pid,f=el.dataset.f,max=f==="name"?24:400;
+  clearTimeout(typing[pid+f]);typing[pid+f]=setTimeout(()=>write(`players/${pid}/${f}`,el.value.slice(0,max)),600);
+});
+$("#poolClose").onclick=()=>{$("#poolDlg").close();};
+// the close event fires a moment later: don't clear a picker that was reopened for another player meanwhile
+$("#poolDlg").addEventListener("close",()=>{if(!$("#poolDlg").open)ui.poolFor=null;});
+$("#poolDlg").addEventListener("click",e=>{if(e.target===$("#poolDlg"))$("#poolDlg").close();});
+$("#createBtn").onclick=()=>createRoster(($("#newName").value||"").trim().slice(0,60)||"My team");
+$("#newName").addEventListener("keydown",e=>{if(e.key==="Enter")$("#createBtn").click();});
+$("#pasteBtn").onclick=()=>{const m=/r=([A-Za-z0-9]{16,40})/.exec($("#pasteLink").value||"");if(m)location.hash="r="+m[1];else toast("Paste a roster link (it contains #r=…).",true);};
+$("#homeBtn").onclick=()=>{location.hash="";};
+$("#shareBtn").onclick=async()=>{
+  if(!CLOUD){toast("Live sharing needs the site's database - see the Library's setup steps in the Team-Up Lab.",true);return;}
+  if(!(await uploadIfLocal()))return;
+  ui.share=true;renderShare();copy(location.origin+location.pathname+"#r="+RID,"Roster link copied - send it to your teammates.");
+};
+$("#clearDraft").onclick=()=>{let ok=false;try{ok=confirm("Clear all bans and picks?");}catch(_){ok=true;}if(ok){write("draft",null);write("assign",null);}};
+function route(){
+  const m=/(?:^#|&)r=([A-Za-z0-9]+)/.exec(location.hash);
+  ui.share=false;
+  if(m){if(m[1]!==RID)openRoster(m[1]);else render();}
+  else{if(es){es.close();es=null;}RID=null;doc=null;render();}
+}
+window.addEventListener("hashchange",route);
+window.addEventListener("storage",e=>{if(e.key===K_INDEX){index=ls.get(K_INDEX,[]);render();}else if(RID&&e.key===K_DOC+RID){const m=index.find(x=>x.id===RID);if(!(CLOUD&&m&&m.cloud)){doc=ls.get(K_DOC+RID,null);render();}}});
+route();
+})();
+</script>
+</body>
+</html>
