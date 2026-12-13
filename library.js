@@ -237,7 +237,7 @@
   }
 
   /* ---------------- drawer UI ---------------- */
-  const view = { root: null, folder: "root", open: {}, saving: false };
+  const view = { root: null, folder: "root", open: {}, editNotes: {}, saving: false };
   function go(root, folder) { view.root = root; view.folder = folder || "root"; render(); }
   let toastTimer = 0;
   function toast(text, err) {
@@ -356,19 +356,36 @@
     const [e, n] = enhancedCount(list);
     const comments = Object.entries(t.comments || {}).sort((a, b) => (a[1].at || 0) - (b[1].at || 0));
     const open = !!view.open[tid];
+    const notes = String(t.notes || "").trim();
+    const last = comments.length ? comments[comments.length - 1][1] : null;
     let h = `<div class="lb-team${open ? " open" : ""}">
       <div class="lb-thead"><b>${esc(t.name || "Untitled")}</b><span class="lb-enh">${e}/${n} enhanced</span></div>
-      <div class="lb-strip">${teamStrip(t.t || "")}</div>
-      <div class="lb-meta">${t.by ? esc(t.by) + " · " : ""}${ago(t.upd || t.at)}${t.notes ? " · 📝 notes" : ""}${comments.length ? ` · 💬 ${comments.length}` : ""}</div>
-      <div class="lb-acts"><button class="lb-primary" data-act="load" data-t="${tid}">Load</button><button data-act="tupdate" data-t="${tid}" title="Replace this saved team with the team on the board">↻ Update</button><button data-act="tlink" data-t="${tid}">Copy link</button><button data-act="toggle" data-t="${tid}">${open ? "Hide" : "Notes & comments"}</button><button data-act="trename" data-t="${tid}" title="Rename">✎</button><button data-act="tdel" data-t="${tid}" class="lb-danger" title="Delete">🗑</button></div>`;
+      <div class="lb-strip">${teamStrip(t.t || "")}</div>`;
+    if (!open) {
+      // read at a glance: the start of the plan and the latest comment
+      if (notes) h += `<div class="lb-preview" data-act="toggle" data-t="${tid}" title="Open notes">${esc(notes.replace(/\n\s*\n+/g, "\n"))}</div>`;
+      if (last) h += `<div class="lb-lastc" data-act="toggle" data-t="${tid}"><b style="color:${nameColor(last.by)}">${esc(last.by || "Anonymous")}:</b> ${esc(last.text || "")}</div>`;
+    }
+    h += `<div class="lb-meta">${t.by ? `Saved by ${esc(t.by)} · ` : ""}updated ${ago(t.upd || t.at)}</div>
+      <div class="lb-acts"><button class="lb-primary" data-act="load" data-t="${tid}">Load on board</button><button data-act="toggle" data-t="${tid}">${open ? "▴ Close" : `▾ Notes${notes ? " ✓" : ""} · 💬 ${comments.length}`}</button><span class="lb-grow"></span><button data-act="tupdate" data-t="${tid}" title="Replace this saved team with the team on the board">↻ Update</button><button data-act="tlink" data-t="${tid}" title="Copy a link to this team">🔗</button><button data-act="trename" data-t="${tid}" title="Rename">✎</button><button data-act="tdel" data-t="${tid}" class="lb-danger" title="Delete">🗑</button></div>`;
     if (open) {
       const folders = [["root", doc.name || "Top level"]].concat(Object.entries(doc.folders || {}).map(([fid]) => [fid, [doc.name].concat(trail(doc, fid).map(x => x[1])).join(" › ")]));
-      h += `<label class="lb-lab">Notes</label><textarea id="lbNotes_${tid}" data-t="${tid}" class="lb-notes" maxlength="4000" placeholder="Win conditions, ult combos, what to swap into…">${esc(t.notes || "")}</textarea>
-        <label class="lb-lab">Comments</label><div class="lb-comments">${comments.map(([cid, c]) => `<div class="lb-c"><b>${esc(c.by || "Anonymous")}</b> <small>${ago(c.at)}</small><button class="lb-cx" data-act="cdel" data-t="${tid}" data-c="${cid}" title="Delete comment">✕</button><div>${esc(c.text || "")}</div></div>`).join("") || `<p class="lb-empty">No comments yet.</p>`}</div>
-        <div class="lb-row"><input id="lbC_${tid}" maxlength="1000" placeholder="Add a comment…"><button data-act="comment" data-t="${tid}">Post</button></div>
-        <label class="lb-lab">Move to</label><select data-act="move" data-t="${tid}">${folders.map(([fid, nm]) => `<option value="${fid}"${(t.folder || "root") === fid ? " selected" : ""}>${esc(nm)}</option>`).join("")}</select>`;
+      const editing = !!view.editNotes[tid];
+      h += `<div class="lb-sec"><div class="lb-sechead"><span>Notes &amp; plan</span>${editing ? `<button data-act="donenotes" data-t="${tid}" class="lb-primary">Done</button>` : `<button data-act="editnotes" data-t="${tid}">✎ Edit notes</button>`}</div>`;
+      h += editing
+        ? `<textarea id="lbNotes_${tid}" data-t="${tid}" class="lb-notes" maxlength="4000" rows="${Math.max(6, notes.split("\n").length + 2)}" placeholder="Win conditions, who dives who, ult combos, what to swap into…">${esc(t.notes || "")}</textarea><div class="lb-hint">Saves automatically as you type.</div>`
+        : notes ? `<div class="lb-notesview">${esc(notes)}</div>` : `<button class="lb-empty-btn" data-act="editnotes" data-t="${tid}">No notes yet - add the plan, win conditions or swaps</button>`;
+      h += `</div><div class="lb-sec"><div class="lb-sechead"><span>Comments${comments.length ? ` (${comments.length})` : ""}</span></div>
+        <div class="lb-comments">${comments.map(([cid, c]) => `<div class="lb-c"><div class="lb-chead"><b style="color:${nameColor(c.by)}">${esc(c.by || "Anonymous")}</b><small>${ago(c.at)}</small><button class="lb-cx" data-act="cdel" data-t="${tid}" data-c="${cid}" title="Delete comment" aria-label="Delete comment">✕</button></div><div class="lb-ctext">${esc(c.text || "")}</div></div>`).join("") || `<p class="lb-empty">No comments yet - start the discussion.</p>`}</div>
+        <div class="lb-row lb-cin"><input id="lbC_${tid}" maxlength="1000" placeholder="Write a comment…"><button class="lb-primary" data-act="comment" data-t="${tid}">Post</button></div></div>
+        <div class="lb-sec lb-move"><span>Move to</span><select data-act="move" data-t="${tid}">${folders.map(([fid, nm]) => `<option value="${fid}"${(t.folder || "root") === fid ? " selected" : ""}>${esc(nm)}</option>`).join("")}</select></div>`;
     }
     return h + `</div>`;
+  }
+  // a stable, readable colour per commenter name
+  function nameColor(name) {
+    let x = 0; for (const ch of String(name || "?")) x = (x * 31 + ch.charCodeAt(0)) >>> 0;
+    return `hsl(${x % 360} 75% 72%)`;
   }
 
   /* ---------------- events ---------------- */
@@ -459,7 +476,13 @@
         if (sure(`Replace "${team.name}" with the team that's on the board now? Notes and comments are kept.`)) updateSaved(id, tid);
         break;
       case "tlink": if (team) copy(teamLink(team), "Team link copied."); break;
-      case "toggle": view.open[tid] = !view.open[tid]; render(); break;
+      case "toggle": view.open[tid] = !view.open[tid]; if (!view.open[tid]) delete view.editNotes[tid]; render(); break;
+      case "editnotes": view.open[tid] = true; view.editNotes[tid] = true; render(); { const ta = document.getElementById("lbNotes_" + tid); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); grow(ta); } } break;
+      case "donenotes": {
+        const ta = document.getElementById("lbNotes_" + tid);
+        if (ta && notesTimers[tid]) { clearTimeout(notesTimers[tid]); delete notesTimers[tid]; write(id, `teams/${tid}/notes`, ta.value.slice(0, 4000)); write(id, `teams/${tid}/upd`, now()); }
+        delete view.editNotes[tid]; render(); break;
+      }
       case "trename": {
         if (!team) break;
         const name = (ask("Rename team", team.name || "") || "").trim().slice(0, 48); if (!name) break;
@@ -481,13 +504,16 @@
       case "copyrules": copy(RULES, "Rules copied - paste them into Firebase's Rules tab, then Publish."); break;
     }
   }
+  // notes boxes grow with their text instead of scrolling
+  function grow(ta) { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, window.innerHeight * 0.6) + "px"; }
   function onInput(e) {
     const el = e.target;
     if (el.id === "lbMe") { ls.set(K_NAME, el.value.trim().slice(0, 24)); return; }
     if (el.classList.contains("lb-notes")) {
       const tid = el.dataset.t, id = view.root;
       clearTimeout(notesTimers[tid]);
-      notesTimers[tid] = setTimeout(() => { write(id, `teams/${tid}/notes`, el.value.slice(0, 4000)); write(id, `teams/${tid}/upd`, now()); }, 700);
+      grow(el);
+      notesTimers[tid] = setTimeout(() => { delete notesTimers[tid]; write(id, `teams/${tid}/notes`, el.value.slice(0, 4000)); write(id, `teams/${tid}/upd`, now()); }, 700);
     }
   }
   function onChange(e) {
@@ -571,7 +597,49 @@
   .lb-small{font-size:11.5px;color:var(--faint)}
   .lb-sharebox{border:1px solid var(--strat);background:color-mix(in srgb,var(--strat) 8%,transparent);border-radius:10px;padding:8px 10px;margin-bottom:10px}
   .lb-sharebox .lb-lab{margin-top:0;color:#bff3e2}
-  .lb-sharebox input{font-size:12px}`;
+  .lb-sharebox input{font-size:12px}
+  /* ---- readability pass ---- */
+  .lib-drawer{width:min(540px,100vw);font-size:14.5px}
+  .lib-head{padding:14px 16px}
+  .lib-head h3{font-size:14px}
+  .lib-body{padding:14px 16px 60px}
+  .lib-drawer button{font-size:13px;padding:6px 11px}
+  .lb-row input,.lb-save input,.lib-drawer textarea,.lib-drawer select{font-size:14px;padding:8px 10px}
+  .lb-item{padding:11px 12px !important;border-radius:10px}
+  .lb-item b{font-size:15px}
+  .lb-item small{font-size:12.5px;color:var(--dim)}
+  .lb-title h4{font-size:20px}
+  .lb-crumbs{font-size:13px}
+  .lb-team{padding:12px 13px;border-radius:12px;margin-bottom:10px}
+  .lb-thead b{font-size:16px}
+  .lb-enh{font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(167,139,250,.14)}
+  .lb-av{width:34px;height:34px;border-radius:8px}
+  .lb-av.alt{width:26px;height:26px}
+  .lb-preview{margin:4px 0 6px;padding:8px 10px;border-left:3px solid var(--syn);background:rgba(167,139,250,.07);border-radius:0 8px 8px 0;font-size:14px;line-height:1.55;color:var(--ink);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .lb-lastc{font-size:13px;color:var(--dim);margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  .lb-meta{font-size:12.5px;color:var(--faint);margin:2px 0 8px}
+  .lb-acts{align-items:center;gap:6px}
+  .lb-acts .lb-grow{flex:1}
+  .lb-acts button[title]{padding:6px 9px}
+  .lb-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .lb-sechead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font:600 12px "Chakra Petch";letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .lb-notesview{white-space:pre-wrap;font-size:15px;line-height:1.65;color:var(--ink);background:#10152b;border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-height:none}
+  .lib-drawer textarea.lb-notes{font-size:15px;line-height:1.6;min-height:140px;resize:vertical;overflow:auto}
+  .lb-empty-btn{width:100%;text-align:left;border-style:dashed;color:var(--dim);padding:12px !important}
+  .lb-comments{max-height:none;gap:8px}
+  .lb-c{padding:9px 11px;border-radius:12px;background:#121831;font-size:14px}
+  .lb-chead{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+  .lb-chead b{font-size:13.5px}
+  .lb-chead small{font-size:12px;color:var(--faint)}
+  .lb-c .lb-cx{position:static;margin-left:auto;opacity:.5}
+  .lb-c:hover .lb-cx{opacity:1}
+  .lb-ctext{white-space:pre-wrap;line-height:1.55}
+  .lb-cin{margin-top:8px}
+  .lb-move{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+  .lb-move select{flex:1}
+  .lb-hint{font-size:12.5px;margin:6px 0 0}
+  .lb-empty{font-size:13.5px}
+  .lb-toast{font-size:13.5px}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   const dr = document.createElement("aside");
   dr.className = "lib-drawer"; dr.id = "libDrawer"; dr.setAttribute("aria-label", "Library"); dr.setAttribute("aria-hidden", "true");

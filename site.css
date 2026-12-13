@@ -1,0 +1,99 @@
+/*
+  site.css - shared readability layer for every page (Team-Up Lab, Sim Lab,
+  Roster Lab). Loaded after each page's own styles: brighter secondary text,
+  larger type and line height, roomier controls, consistent buttons, inputs,
+  navigation and focus rings. Page-specific layout stays in each page.
+*/
+:root{
+  --ink:#eef1fb;
+  --dim:#aab2cd;          /* secondary text: was #8a93b4 */
+  --faint:#7f88a9;        /* tertiary text: was #5b6383 */
+  --line:rgba(150,160,210,.18);
+  --panel:#151b33;
+  --panel2:#1b2244;
+  --focus:#b9a4ff;
+}
+html{-webkit-text-size-adjust:100%}
+body{font-size:15px;line-height:1.55;letter-spacing:.005em}
+
+/* ---------- header + navigation (all pages) ---------- */
+header.top{padding:4px 2px 2px;row-gap:8px}
+header.top h1{font-size:23px}
+header.top .sub{font-size:13.5px;color:var(--dim)}
+header.top nav,header.top .toolnav{gap:6px;flex-wrap:wrap}
+header.top nav a,header.top .toolnav a,header.top .toolnav .libbtn{font-size:13px;padding:6px 12px;border-radius:9px;min-height:34px;display:inline-flex;align-items:center}
+header.top nav a.on,header.top .toolnav a.on{background:color-mix(in srgb,var(--syn) 16%,transparent);color:var(--ink)}
+
+/* ---------- panels + headings ---------- */
+.panel{border-radius:12px;padding:14px}
+.panel h2{font-size:12.5px;color:var(--dim);letter-spacing:.13em}
+
+/* ---------- controls ---------- */
+button{min-height:32px;border-radius:8px;transition:border-color .12s,background .12s,color .12s}
+button:not(.primary):not(.lb-primary):not(.dt):not(.pt):not(.htile):not(.ptile):hover{background:color-mix(in srgb,var(--syn) 10%,var(--panel2))}
+/* compact buttons keep their own size */
+.scard .head button,.alt button,.htile,.ptile,.rolehead,.dt,.pt,.chip,.lb-crumbs button,.lb-cx,.x{min-height:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=number],select,textarea{font-size:14px;line-height:1.45;border-radius:8px;padding:7px 10px;border-color:var(--line);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#717a9b}
+textarea{line-height:1.55}
+:focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px}
+
+/* ---------- small print ---------- */
+.note{font-size:13px;color:var(--faint);line-height:1.6}
+.note b{color:var(--dim)}
+.pill{font-size:11.5px;padding:2px 9px}
+
+/* ---------- Team-Up Lab ---------- */
+.readout .item{padding:10px 2px}
+.readout .l1 .hn{font-size:16.5px}
+.readout .l1 .tn{font-size:15px}
+.readout .l1 .pn{font-size:13px;color:var(--dim)}
+.readout .desc{font-size:14px;line-height:1.6;color:var(--dim);margin-top:4px}
+.readout .empty{font-size:14px;color:var(--dim)}
+.legend{font-size:12.5px;color:var(--dim)}
+.rhelp .note{font-size:12.5px}
+.scorebar .ctitle{font-size:16px;color:var(--ink)}
+.hname{font-size:11.5px}
+.scard .head .role{font-size:10px}
+
+/* ---------- Sim Lab ---------- */
+.card .derived{font-size:12.5px;color:var(--dim)}
+.card .opts{font-size:13px}
+.card details{font-size:13px}
+.sum .who{font-size:14px}
+.sum .line{font-size:13px;color:var(--dim)}
+.results table,.ref table{font-size:13.5px}
+.results th,.ref th{font-size:11.5px}
+.log{font-size:13.5px}
+.log div{padding:3px 4px}
+.settings .grid{font-size:14px}
+.settings .grid small{font-size:12px;color:var(--faint)}
+.status{font-size:13px}
+
+/* ---------- Roster Lab ---------- */
+.chip{font-size:12.5px;padding:3px 11px}
+.chip.role{font-size:11.5px}
+.mx{font-size:14px}
+.mx th{font-size:12px}
+.mx td.h{font-size:15px}
+.warn{font-size:13.5px}
+.opt{font-size:13px}
+
+/* ---------- scrollbars ---------- */
+*{scrollbar-width:thin;scrollbar-color:rgba(150,160,210,.35) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(150,160,210,.3);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- phones ---------- */
+@media(max-width:760px){
+  body{font-size:15.5px}
+  .wrap,.app{padding:10px}
+  .panel{padding:12px}
+  button{min-height:38px}
+  .rgrid{grid-template-columns:repeat(5,1fr);gap:5px}  /* Team-Up Lab roster: less scrolling before the board */
+  header.top nav,header.top .toolnav{margin-left:0;width:100%}
+  header.top nav a,header.top .toolnav a,header.top .toolnav .libbtn{flex:1;justify-content:center;white-space:nowrap;font-size:12px;letter-spacing:.04em;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

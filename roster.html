@@ -87,6 +87,23 @@ header.top nav a.on,header.top nav a:hover{color:var(--ink);border-color:var(--s
 .av i{font-style:normal;font-size:9px;font-weight:700;color:var(--rc)}
 .av.shared{box-shadow:0 0 0 2px var(--syn)}
 .addp{border-style:dashed;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--dim)}
+/* player card: read view first, edit on demand */
+.pcard{gap:9px;padding:12px 13px;border-radius:12px}
+.pcard.editing{box-shadow:0 0 0 1px var(--pc)}
+.pcard.editing input.pname{border-color:var(--line);background:#0f1428;font-size:16px}
+.phead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.phead h3{font:700 19px "Chakra Petch";color:var(--ink);margin-right:4px}
+.phead .grow{flex:1}
+.rbadge{font:700 10.5px "Chakra Petch";letter-spacing:.08em;text-transform:uppercase;color:var(--cc);border:1px solid color-mix(in srgb,var(--cc) 60%,transparent);background:color-mix(in srgb,var(--cc) 14%,transparent);border-radius:999px;padding:2px 8px}
+.ptags{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-size:12.5px;color:#d9ceff;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.35);border-radius:999px;padding:2px 10px}
+.pnotes{white-space:pre-wrap;font-size:14.5px;line-height:1.6;color:var(--ink);background:#10152b;border-left:3px solid var(--pc);border-radius:0 8px 8px 0;padding:9px 11px;text-align:left}
+button.pnotes.empty{color:var(--dim);border:1px dashed var(--line);border-left:3px solid var(--pc);background:transparent;font-size:13px;width:100%}
+.plab{display:flex;align-items:center;gap:8px;font:600 11.5px "Chakra Petch";letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.linkbtn{margin-left:auto;background:none;border:none;color:var(--grant);font:500 12.5px system-ui;letter-spacing:0;text-transform:none;padding:2px 4px;min-height:0}
+.linkbtn:hover{text-decoration:underline;background:none}
+.pcard textarea{font-size:14px;min-height:90px}
+.tierrow .tl{color:var(--dim)}
 /* matrix */
 .filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .scroll{overflow:auto}
@@ -153,6 +170,7 @@ dialog.pool h3 .x{margin-left:auto}
 .toast.err{background:#3a1418;border-color:var(--ban);color:#ffd0d0}
 .toast.show{opacity:1}
 </style>
+<link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -288,7 +306,7 @@ async function createRoster(name){
   if(CLOUD){try{const r=await fetch(`${DB}/folders/${id}.json`,{method:"PUT",body:JSON.stringify(doc)});if(!r.ok)throw new Error(r.status);}catch(e){index[0].cloud=false;saveIndex();toast("Couldn't create it online - saved in this browser.",true);}}
   // start with one player so the page isn't empty
   subscribe();
-  const pid=rid(8);await write(`players/${pid}`,{name:"Player 1",roles:"",at:Date.now()});
+  const pid=rid(8);ui.editing[pid]=true;await write(`players/${pid}`,{name:"Player 1",roles:"",at:Date.now()});
   location.hash="r="+id;
 }
 async function uploadIfLocal(){
@@ -306,7 +324,7 @@ function openRoster(id){
 }
 
 /* ---------- UI state ---------- */
-const ui={filter:"played",role:"all",paint:3,poolFor:null,share:false};
+const ui={filter:"played",role:"all",paint:3,poolFor:null,share:false,editing:{}};
 let toastT=0;
 function toast(t,err){const el=$("#toast");el.textContent=t;el.className="toast show"+(err?" err":"");clearTimeout(toastT);toastT=setTimeout(()=>el.className="toast",3200);}
 async function copy(text,ok){
@@ -359,13 +377,31 @@ function renderPlayers(){
     const tags=p.tags||{};
     const pool=p.pool||{};
     const byTier=t=>HEROES.filter(x=>+pool[x.key]===t);
-    h+=`<div class="pcard" style="--pc:${pcol(i)}" data-pid="${pid}">
-      <div class="prow"><input type="text" class="pname" id="pn_${pid}" data-f="name" maxlength="24" value="${esc(p.name||"")}" placeholder="Player name"><button data-act="pool" title="Edit hero pool">✎ Heroes</button><button data-act="rmplayer" title="Remove player" aria-label="Remove player">✕</button></div>
+    const editing=!!ui.editing[pid];
+    const pools=[3,2,1].map(t=>{const list=byTier(t);return `<div class="tierrow"><span class="tl"><b class="t${t}">${TIER[t].s}</b> ${TIER[t].l}</span>${list.length?list.map(x=>av(x,count[x.key]>1?"shared":"",count[x.key]>1?"shared with a teammate":"")).join(""):'<span class="note">-</span>'}</div>`;}).join("");
+    if(editing){
+      h+=`<div class="pcard editing" style="--pc:${pcol(i)}" data-pid="${pid}">
+      <div class="prow"><input type="text" class="pname" id="pn_${pid}" data-f="name" maxlength="24" value="${esc(p.name||"")}" placeholder="Player name"><button class="primary" data-act="donep">Done</button><button data-act="rmplayer" title="Remove player" aria-label="Remove player">🗑</button></div>
+      <div class="plab">Roles</div>
       <div class="prow">${ROLES.map(r=>`<button class="chip role${roles.includes(r[0])?" on":""}" style="--cc:${RC[r]}" data-act="role" data-r="${r[0]}">${r}</button>`).join("")}</div>
+      <div class="plab">Playstyle</div>
       <div class="prow">${TAGS.map(t=>`<button class="chip${tags[slug(t)]?" on":""}" data-act="tag" data-t="${slug(t)}">${esc(t)}</button>`).join("")}</div>
-      <textarea id="ps_${pid}" data-f="strengths" maxlength="400" placeholder="Strengths, notes (e.g. great Luna, shotcalls dives, struggles vs Hela)">${esc(p.strengths||"")}</textarea>
-      ${[3,2,1].map(t=>{const list=byTier(t);return `<div class="tierrow"><span class="tl"><b class="t${t}">${TIER[t].s}</b> ${TIER[t].l}</span>${list.length?list.map(x=>av(x,count[x.key]>1?"shared":"",count[x.key]>1?"shared":"")).join(""):'<span class="note">-</span>'}</div>`;}).join("")}
+      <div class="plab">Notes &amp; strengths</div>
+      <textarea id="ps_${pid}" data-f="strengths" maxlength="400" rows="4" placeholder="e.g. Great Luna, shotcalls dives, struggles vs Hela">${esc(p.strengths||"")}</textarea>
+      <div class="plab">Hero pool <button class="linkbtn" data-act="pool">✎ Edit heroes</button></div>
+      ${pools}
     </div>`;
+    }else{
+      const roleTxt=ROLES.filter(r=>roles.includes(r[0]));
+      const tagTxt=TAGS.filter(t=>tags[slug(t)]);
+      h+=`<div class="pcard" style="--pc:${pcol(i)}" data-pid="${pid}">
+      <div class="phead"><h3>${esc(p.name||"Player "+(i+1))}</h3>${roleTxt.map(r=>`<span class="rbadge" style="--cc:${RC[r]}">${r}</span>`).join("")}<span class="grow"></span><button data-act="editp" title="Edit name, roles, playstyle and notes">✎ Edit</button></div>
+      ${tagTxt.length?`<div class="ptags">${tagTxt.map(t=>`<span class="ptag">${esc(t)}</span>`).join("")}</div>`:""}
+      ${p.strengths?`<div class="pnotes">${esc(p.strengths)}</div>`:`<button class="pnotes empty" data-act="editp">Add playstyle notes - what they're great at, what to avoid</button>`}
+      <div class="plab">Hero pool <button class="linkbtn" data-act="pool">✎ Edit heroes</button></div>
+      ${pools}
+    </div>`;
+    }
   });
   h+=`<button class="pcard addp" data-act="addplayer" style="--pc:var(--line)">＋ Add player</button>`;
   $("#players").innerHTML=h;
@@ -476,7 +512,9 @@ document.addEventListener("click",e=>{
   if(b.dataset.open){location.hash="r="+b.dataset.open;return;}
   const act=b.dataset.act,card=b.closest(".pcard"),pid=card&&card.dataset.pid,p=pid&&doc&&doc.players&&doc.players[pid];
   switch(act){
-    case "addplayer":{const n=players().length;if(n>=8){toast("8 players max.",true);break;}write(`players/${rid(8)}`,{name:`Player ${n+1}`,roles:"",at:Date.now()});break;}
+    case "addplayer":{const n=players().length;if(n>=8){toast("8 players max.",true);break;}const np=rid(8);ui.editing[np]=true;write(`players/${np}`,{name:`Player ${n+1}`,roles:"",at:Date.now()});const el=document.getElementById("pn_"+np);if(el){el.focus();el.select();}break;}
+    case "editp":ui.editing[pid]=true;renderPlayers();{const el=document.getElementById("pn_"+pid);if(el)el.focus();}break;
+    case "donep":{for(const f of ["name","strengths"]){if(typing[pid+f]){clearTimeout(typing[pid+f]);delete typing[pid+f];const el=card.querySelector(`[data-f="${f}"]`);if(el)write(`players/${pid}/${f}`,el.value.slice(0,f==="name"?24:400));}}delete ui.editing[pid];renderPlayers();break;}
     case "rmplayer":{let ok=false;try{ok=confirm(`Remove ${p.name||"this player"} and their hero pool?`);}catch(_){ok=true;}if(ok)write(`players/${pid}`,null);break;}
     case "role":{const r=b.dataset.r;let s=p.roles||"";s=s.includes(r)?s.replace(r,""):s+r;write(`players/${pid}/roles`,ROLES.map(x=>x[0]).filter(c=>s.includes(c)).join(""));break;}
     case "tag":{const t=b.dataset.t;write(`players/${pid}/tags/${t}`,(p.tags||{})[t]?null:true);break;}
@@ -500,6 +538,7 @@ document.addEventListener("change",e=>{
 document.addEventListener("input",e=>{
   const el=e.target;
   if(el.id==="teamName"){clearTimeout(typing.team);typing.team=setTimeout(()=>write("name",(el.value.trim()||"Team").slice(0,60)),600);return;}
+  if(el.tagName==="TEXTAREA"){el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px";}
   const card=el.closest&&el.closest(".pcard");if(!card||!el.dataset.f)return;
   const pid=card.dataset.pid,f=el.dataset.f,max=f==="name"?24:400;
   clearTimeout(typing[pid+f]);typing[pid+f]=setTimeout(()=>write(`players/${pid}/${f}`,el.value.slice(0,max)),600);
