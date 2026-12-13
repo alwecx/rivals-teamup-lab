@@ -2,7 +2,7 @@
 window.OFFICIAL_STATS = {
   "source":"https://www.marvelrivals.com/heroes/index.html",
   "build":"20261012144108",
-  "synced":"2026-11-13",
+  "synced":"2026-12-11",
   "heroes":{
     "Adam Warlock":{
       "id":"366w78k4i4gap",
@@ -349,14 +349,14 @@ window.OFFICIAL_STATS = {
           "key":"F",
           "type":"ability",
           "desc":"Conjure an orb of mystical Faltine Flame to Revealand mark all nearby enemies",
-          "stats":[["FORTUNE CONSUMPTION","200"],["SUMMON HEALTH","50"],["MAXIMUM SUMMON QUANTITY","1"]]
+          "stats":[["FORTUNE CONSUMPTION","200"],["SUMMON HEALTH","50"],["MAXIMUM SUMMON QUANTITY","1"],["LOCK-ON DAMAGE OVER TIME","15/s"],["SPECIAL EFFECT","Locked-on enemies are Revealed, remaining Revealed for 3s after losing sight"]]
         },
         {
           "name":"CHERNOBOG'S CRYSTAL",
           "key":"F",
           "type":"ability",
           "desc":"Purify yourself, instantly removing any active control effects",
-          "stats":[["FORTUNE CONSUMPTION","300"],["SPECIAL EFFECT","Remove any active control effects"]]
+          "stats":[["FORTUNE CONSUMPTION","200"],["SPECIAL EFFECT","Remove any active control effects"]]
         },
         {
           "name":"RING OF ZONA",
@@ -369,8 +369,8 @@ window.OFFICIAL_STATS = {
           "name":"MENTO-FISH",
           "key":"F",
           "type":"ability",
-          "desc":"Create a hypnosis field. Inflicts Slow, disables movement abilities, and Groundsall enemies caught within",
-          "stats":[["FORTUNE CONSUMPTION","300"],["CASTING","Projectile that generates a spell field upon impact"],["PROJECTILE SPEED","30m/s"],["SPELL FIELD RANGE","A cylindrical spell field with a radius of 5m and a height of 40m."],["SLOW RATIO","35%"]]
+          "desc":"Create a hypnosis field. Disables movement abilities and Grounds all enemies caught within",
+          "stats":[["FORTUNE CONSUMPTION","200"],["CASTING","Projectile that generates a spell field upon impact"],["PROJECTILE SPEED","30m/s"],["SPELL FIELD RANGE","A cylindrical spell field with a radius of 5m and a height of 40m."],["SPELL FIELD DAMAGE OVER TIME","20/s"]]
         },
         {
           "name":"STICKY PAWS",
@@ -503,7 +503,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Attack with the Red Room Rifle",
-          "stats":[["CASTING","Single-cast direct hit"],["DAMAGE","40 damage per round"],["DAMAGE FALLOFF","Falloff begins at 10m, decreasing to 65% at 40m"],["FIRE RATE","0.25s per hit"],["AMMO","20"],["CRITICAL HIT","Yes"]]
+          "stats":[["CASTING","Single-cast direct hit"],["DAMAGE","45 damage per round"],["DAMAGE FALLOFF","Falloff begins at 10m, decreasing to 65% at 40m"],["FIRE RATE","0.25s per hit"],["AMMO","20"],["CRITICAL HIT","Yes"]]
         },
         {
           "name":"ASSASSIN'S FOCUS",
@@ -538,7 +538,7 @@ window.OFFICIAL_STATS = {
         {
           "name":"ALLIED AGENTS",
           "key":"passive",
-          "desc":"Base Effect: Landing hits with Red Room Rifle builds Focus. At three stacks, enter a Focused state where the next bullet gains the Hunter's Sight effect, granting Damage Boost and pierce effects. Black Widow gains Bonus Health equal to 50% of the damage dealt by a Focused bullet, up to 75.\nEnhanced Effect: When teaming up with Hawkeye, landing a critical hit prevents the Focused state from expiring, allowing continuous enhanced fire until missing a crit.",
+          "desc":"Base Effect: Landing hits with Red Room Rifle builds Focus. At three stacks, enter Focused state; the next bullet gains the Hunter's Sight effect, granting Damage Boost and pierce effects, while also granting Bonus Health based on damage dealt.\nEnhanced Effect: When teaming up with Hawkeye, landing a critical hit prevents the Focused state from expiring, allowing continuous enhanced fire until missing a crit.",
           "base":[["FOCUS GAINED ON CRIT","2 stacks"],["FOCUS GAINED ON RED ROOM RIFLE HIT","1 stack"],["FOCUSED STATE BULLET DAMAGE","55 damage per round"],["DAMAGE-TO-BONUS HEALTH CONVERSION","50%, up to 75"]],
           "enhanced":[["SPECIAL EFFECT","Landing a critical hit prevents the Focused state from expiring, allowing continuous enhanced fire until missing a crit."]]
         },
@@ -573,7 +573,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Fire at enemies using your Shotgun",
-          "stats":[["CASTING","Projectile that fires in a straight trajectory, which breaks into shrapnel after reaching a certain distance"],["INITIAL PROJECTILE MAXIMUM DISTANCE","8m"],["INITIAL PROJECTILE SPEED","180 m/s"],["INITIAL PROJECTILE DAMAGE","45"],["SHRAPNEL AMOUNT","11"],["DAMAGE PER SHRAPNEL HIT","8"],["SHRAPNEL PROJECTILE SPEED","150 m/s"],["SHRAPNEL DAMAGE FALLOFF","Falloff begins at 15m, decreasing to 50% at 30m"]]
+          "stats":[["CASTING","Projectile that fires in a straight trajectory, which breaks into shrapnel after reaching a certain distance"],["INITIAL PROJECTILE MAXIMUM DISTANCE","8m"],["INITIAL PROJECTILE SPEED","150 m/s"],["INITIAL PROJECTILE DAMAGE","45"],["SHRAPNEL AMOUNT","11"],["DAMAGE PER SHRAPNEL HIT","8"],["SHRAPNEL PROJECTILE SPEED","180 m/s"],["SHRAPNEL DAMAGE FALLOFF","Falloff begins at 15m, decreasing to 60% at 20m"]]
         },
         {
           "name":"SCARLET SHROUD",
@@ -587,21 +587,21 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"Awaken the Dhampir bloodline, enhancing slash speed during continuous attacks and triggering Whirlwind Slash.If all Whirlwind Slash strikes hit, your Attack Speed will further increase. While under this state, you suffer Reduced Healing, but attacks gain Lifesteal",
-          "stats":[["SPECIAL EFFECT","Left Click/Shift key ability hits accumulate attack speed buff levels; within the Bloodline Awakening duration, attacks gain Lifesteal and movement speed boost but suffer Reduced Healing"],["LIFESTEAL PROPORTION","70%, Affected by Healing Reduction"],["SELF REDUCE HEALING PROPORTION","25%"],["MOVEMENT SPEED BOOST","1.5 m/s"],["MAX ATTACK SPEED BOOST BUFF STACK","10"],["LEFT CLICK HIT BUFF STACK","1"],["SHIFT HIT BUFF STACK","5"],["ATTACK SPEED BOOST PROPORTION FROM EACH BUFF STACK","10%"],["DURATION OF EACH BUFF STACK","1s"],["WHIRLWIND SLASH DAMAGE","64"],["HITS TO TRIGGER THE WHIRLWIND SLASH","5"],["SPECIAL EFFECT","Landing all four hits of Whirlwind Slash grants 1 slash speed stack; Excess lifesteal grants Bonus Health( max 75; conversion rate 50%)"]]
+          "stats":[["SPECIAL EFFECT","Left Click/Shift key ability hits accumulate attack speed buff levels; within the Bloodline Awakening duration, attacks gain Lifesteal and movement speed boost but suffer Reduced Healing"],["LIFESTEAL PROPORTION","70%, Affected by Healing Reduction"],["SELF REDUCE HEALING PROPORTION","25%"],["MOVEMENT SPEED BOOST","1.5 m/s"],["MAX ATTACK SPEED BOOST BUFF STACK","10"],["LEFT CLICK HIT BUFF STACK","2"],["SHIFT HIT BUFF STACK","5"],["ATTACK SPEED BOOST PROPORTION FROM EACH BUFF STACK","10%"],["DURATION OF EACH BUFF STACK","1s"],["WHIRLWIND SLASH DAMAGE","64"],["HITS TO TRIGGER THE WHIRLWIND SLASH","5"],["SPECIAL EFFECT","Landing all four hits of Whirlwind Slash grants 1 slash speed stack; Excess lifesteal grants Bonus Health( max 75; conversion rate 50%)"]]
         },
         {
           "name":"DAYWALKER DASH",
           "key":"shift",
           "type":"ability",
-          "desc":"Dash forward. If wielding your gun, shoot at enemies upon impact, applying a Healing Reduction effect. If wielding your sword, deliver a cleaving strike that inflicts Slow",
-          "stats":[["CASTING","Dash. Cause damage and special effects to the enemies hit"],["DASH DISTANCE","15m"],["DAMAGE","30"],["SPECIAL EFFECT","Hit while wielding the gun, inflict Slow effect to the enemy; hit while wielding the sword,  deal Healing Reduction to the enemy"],["HEALING REDUCTION PROPORTION","apply 8% Healing Reduction per strike (32% total if all hit)"],["HEALING REDUCTION DURATION","4s"],["SLOW RATE","40%"],["SLOW DURATION","1.5s"],["GUN SECOND HIT DAMAGE","50"],["SWORD SECOND HIT DAMAGE","10 per hit, 4 hits in total"],["SECOND HIT DAMAGE RANGE","6.5m"]]
+          "desc":"Dash forward. If wielding your gun, shoot at enemies upon impact, applying Slow. If wielding your sword, deliver a cleaving strike that inflicts Healing Reduction",
+          "stats":[["CASTING","Dash. Cause damage and special effects to the enemies hit"],["DASH DISTANCE","15m"],["DAMAGE","30"],["SPECIAL EFFECT","Hit while wielding the gun, inflict Slow effect to the enemy; hit while wielding the sword,  deal Healing Reduction to the enemy"],["HEALING REDUCTION PROPORTION","apply 8% Healing Reduction per strike (32% total if all hit)"],["HEALING REDUCTION DURATION","3s"],["SLOW RATE","40%"],["SLOW DURATION","1.5s"],["GUN SECOND HIT DAMAGE","50"],["SWORD SECOND HIT DAMAGE","10 per hit, 4 hits in total"],["SECOND HIT DAMAGE RANGE","6.5m"]]
         },
         {
           "name":"THOUSAND-FOLD SLASH",
           "key":"Q",
           "type":"ability",
           "desc":"Charge power and swiftly draw the Sword of Dracula, executing a powerful Iaido strike as you dash forward, leaving behind a slashing zone where the sword automatically strikes enemies. Enemies hit suffer Reduced Healing",
-          "stats":[["ENERGY COST","2800"],["SELF SLOW","25%"],["MAXIMUM CHARGE TIME","3s"],["CHARGE TIME FOR MAX DISTANCE","1s"],["DASH DISTANCE","10m, maximum distance 24m after fully charged."],["DIRECT HIT DAMAGE","100"],["SPELL FIELD DAMAGE OVER TIME","225/s"],["SPELL FIELD RANGE","Length: Maximum dash distance; Width: 6m; Height: 4.5m"],["SPELL FIELD DURATION","2s"],["HEALING REDUCTION PROPORTION","20%"],["HEALING REDUCTION DURATION","4s"]]
+          "stats":[["ENERGY COST","2800"],["SELF SLOW","25%"],["MAXIMUM CHARGE TIME","3s"],["CHARGE TIME FOR MAX DISTANCE","1s"],["DASH DISTANCE","10m, maximum distance 24m after fully charged."],["DIRECT HIT DAMAGE","100"],["SPELL FIELD DAMAGE OVER TIME","225/s"],["SPELL FIELD RANGE","Length: Maximum dash distance; Width: 6m; Height: 4.5m"],["SPELL FIELD DURATION","2s"],["HEALING REDUCTION PROPORTION","40%"],["HEALING REDUCTION DURATION","4s"]]
         },
         {
           "name":"ECLIPSE EDGE",
@@ -643,14 +643,14 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Get up close to strike enemies. Landing the second hit enables a shield throw that can ricochet four times",
-          "stats":[["CASTING","Change Form"],["MELEE RANGE","4m"],["SHIELD FLYING SPEED","60m/s"],["MAX FLYING DISTANCE","25m"],["DAMAGE","Melee Attack Damage: 45, Flying Shield Damage: 45"],["ATTACK INTERVAL","Melee 1st Hit: 0.4s, Melee 2nd Hit: 0.5s, Flying Shield 1st Hit: 0.5s, Flying Shield 2nd Hit: 0.57s"],["AMMO","Up to 4 throws"],["CRITICAL HIT","No"],["SPECIAL EFFECT","Automatically target enemies near the crosshair"]]
+          "stats":[["CASTING","Change Form"],["MELEE RANGE","4m"],["SHIELD FLYING SPEED","60m/s"],["MAX FLYING DISTANCE","25m"],["DAMAGE","Melee Attack Damage: 45, Flying Shield Damage: 50"],["ATTACK INTERVAL","Melee 1st Hit: 0.4s, Melee 2nd Hit: 0.5s, Flying Shield 1st Hit: 0.5s, Flying Shield 2nd Hit: 0.57s"],["AMMO","Up to 4 throws"],["CRITICAL HIT","No"],["SPECIAL EFFECT","Automatically target enemies near the crosshair"]]
         },
         {
           "name":"FREEDOM CHARGE",
           "key":"Q",
           "type":"ability",
           "desc":"Shield held high, carve a path forward, granting both himself and allies along the path continuous Bonus Health and Movement Boosts. Allies also gain Ultimate Ability Charge Acceleration. Using Living Legend and Leading Dash while this ability is active can Launch Up enemies",
-          "stats":[["CASTING","Activation"],["RANGE","A spherical spell field with a 4m radius enveloping the caster, and a spell area with a width of 4m along the path"],["SPELL FIELD DURATION","10s"],["SPELL AREA DURATION","5s"],["HEALTH RECOVERY RATE","Cast to gain 150 Bonus Health and grant allies 100 Bonus Health. Every second afterward, gain 100 Bonus Health and grant allies 60 Bonus Health"],["MOVEMENT BOOST","Grant a 30% Movement Boost to both yourself and your allies"],["ENERGY COST","3100"],["SPECIAL EFFECT","Allies within its path gain a 20% boost to Ultimate Energy charge efficiency"]]
+          "stats":[["CASTING","Activation"],["RANGE","A spherical spell field with a 4m radius enveloping the caster, and a spell area with a width of 4m along the path"],["SPELL FIELD DURATION","10s"],["SPELL AREA DURATION","3s"],["HEALTH RECOVERY RATE","Cast to gain 150 Bonus Health and grant allies 100 Bonus Health. Every second afterward, gain 100 Bonus Health and grant allies 60 Bonus Health"],["MOVEMENT BOOST","Grant a 30% Movement Boost to both yourself and your allies"],["ENERGY COST","3100"],["SPECIAL EFFECT","Allies within its path gain a 20% boost to Ultimate Energy charge efficiency"]]
         },
         {
           "name":"LEADING DASH",
@@ -677,7 +677,7 @@ window.OFFICIAL_STATS = {
           "name":"SUPER-SOLDIER SLAM",
           "key":"mouse-left",
           "type":"ability",
-          "desc":"Slam down from the sky onto the targeted area, Launching Up enemies",
+          "desc":"Slam down from the sky onto the targeted area",
           "stats":[["CASTING","Targeted"],["MAXIMUM DISTANCE","20m (horizontal)"],["DAMAGE","30"],["COOLDOWN","12s"]]
         },
         {
@@ -685,7 +685,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-right",
           "type":"ability",
           "desc":"Raise the shield to deflect incoming projectiles, sending them ricocheting in random directions",
-          "stats":[["CASTING","Channeled"],["MAXIMUM SHIELD VALUE","350"],["RECOVERY SHIELD VALUE","50/s"],["DELAYED RECOVERY AFTER RELEASE","4s"],["COOLDOWN AFTER DESTROYED","5s"],["COOLDOWN","1s"],["RICOCHET DAMAGE FALLOFF","50%"]]
+          "stats":[["CASTING","Channeled"],["MAXIMUM SHIELD VALUE","300"],["RECOVERY SHIELD VALUE","50/s"],["DELAYED RECOVERY AFTER RELEASE","2s"],["COOLDOWN AFTER DESTROYED","5s"],["COOLDOWN","1s"],["RICOCHET DAMAGE FALLOFF","50%"]]
         },
         {
           "name":"CAPTAIN'S SPIRIT",
@@ -714,7 +714,7 @@ window.OFFICIAL_STATS = {
           "name":"VOLTAIC UNION",
           "key":"C",
           "desc":"Base Effect: Modifies Sentinel Strike into a Lightning Shield projectile. After landing two hits, Captain America launches the piercing Lightning Shield four times.\nEnhanced Effect: When teaming up with Thor, the lightning energy imbued in the shield intensifies. Each hit from the Lightning Shield triggers an extra burst of damage in the surrounding area.",
-          "base":[["COOLDOWN","15s"],["ABILITY DURATION","10s"],["THUNDEROUS SHIELD DAMAGE","45"]],
+          "base":[["COOLDOWN","15s"],["ABILITY DURATION","10s"],["THUNDEROUS SHIELD DAMAGE","50"],["SPECIAL EFFECT","Automatically target enemies near the crosshair"]],
           "enhanced":[["AOE DAMAGE","5"],["DAMAGE RANGE","3m spherical radius"]]
         }
       ]
@@ -745,7 +745,7 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Perform four rapid dashes, healing allies and damaging enemies along the path",
-          "stats":[["CASTING","Persistent Spell Field"],["DAMAGE","30/s"],["HEALING AMOUNT","250/s"],["RANGE","A cylindrical spell field with a 4m radius and 15m in length"],["DURATION","11s"],["ENERGY COST","4500"]]
+          "stats":[["CASTING","Persistent Spell Field"],["DAMAGE","45/s"],["HEALING AMOUNT","250/s"],["RANGE","A cylindrical spell field with a 4m radius and 15m in length"],["DURATION","13s"],["ENERGY COST","4500"]]
         },
         {
           "name":"LIGHT'S EMBRACE",
@@ -780,14 +780,14 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Unleash a bouncing Lightforce Dagger to damage enemies and heal nearby allies",
-          "stats":[["CASTING","Single-cast projectile that generates a spell area upon impact"],["SPECIAL EFFECT","The projectile features an attraction effect, pulling in the closest target to the crosshair and creating a spell field upon impact. This spell field provides healing effects"],["DAMAGE","18 damage per round"],["HEALING PER HIT","15 per hit"],["AREA OF EFFECT HEALING","20 per hit"],["RANGE","8m spherical radius"],["FIRE RATE","2.27 hits per second"],["AMMO","12"],["CRITICAL HIT","No"]]
+          "stats":[["CASTING","Single-cast projectile that generates a spell area upon impact"],["SPECIAL EFFECT","The projectile features an attraction effect, pulling in the closest target to the crosshair and creating a spell field upon impact. This spell field provides healing effects"],["DAMAGE","20 damage per round"],["HEALING PER HIT","15 per hit"],["AREA OF EFFECT HEALING","20 per hit"],["RANGE","8m spherical radius"],["FIRE RATE","2.27 hits per second"],["AMMO","12"],["CRITICAL HIT","No"],["PROJECTILE SPEED","80m/s"]]
         },
         {
           "name":"ETERNAL BOND",
           "key":"Q",
           "type":"ability",
           "desc":"Perform four rapid dashes, healing allies and damaging enemies along the path",
-          "stats":[["CASTING","Persistent Spell Field"],["DAMAGE","30/s"],["HEALING AMOUNT","250/s"],["RANGE","A cylindrical spell field with a 4m radius and 15m in length"],["DURATION","13s"],["ENERGY COST","4500"]]
+          "stats":[["CASTING","Persistent Spell Field"],["DAMAGE","45/s"],["HEALING AMOUNT","250/s"],["RANGE","A cylindrical spell field with a 4m radius and 15m in length"],["DURATION","13s"],["ENERGY COST","4500"]]
         },
         {
           "name":"SHADOW'S EMBRACE",
@@ -900,14 +900,14 @@ window.OFFICIAL_STATS = {
           "name":"SLIM AND RED",
           "key":"E",
           "desc":"Base Effect: Hitting an enemy with Ricochet Force summons the Phoenix Force to ignite them, causing continuous burn damage over a set duration. Hitting an ignited target with Optic Blast or Concussive Beam instantly triggers a percentage of the remaining burn damage as a single burst.\nEnhanced Effect: When teaming up with Phoenix, Spark detonations reduce the cooldown of Ricochet Force.",
-          "base":[["COOLDOWN","15s"],["BURN DAMAGE","7/hit, 2 times per second"],["BURN DAMAGE DURATION","3s"],["SPARK DETONATION DAMAGE","50% of remaining Ignite damage"]],
+          "base":[["COOLDOWN","15s"],["BURN DAMAGE","5/hit, 2 times per second"],["BURN DAMAGE DURATION","3s"],["SPARK DETONATION DAMAGE","50% of remaining Ignite damage"]],
           "enhanced":[["RICOCHET FORCE CHARGES","0.5"]]
         },
         {
           "name":"KINETIC KIN",
           "key":"C",
-          "desc":"Base Effect: Release stored kinetic energy to enter an enhanced state for a duration. While active, Cyclops gains significantly increased movement speed and jump height.\nEnhanced Effect: When teaming up with Gambit, during the enhanced state, the attack speeds for both Optic Blast and Concussive Beam are increased.",
-          "base":[["COOLDOWN","15s"],["DURATION","8s"],["MOVEMENT BOOST","40%"],["ENHANCED JUMP SPEED","5m/s"]],
+          "desc":"Base Effect: Release stored kinetic energy to enter an enhanced state for a duration. While active, Cyclops gains increased movement speed, jump height, and attack speed for both Optic Blast and Concussive Beam.\nEnhanced Effect: When teaming up with Gambit, during the enhanced state, the attack speeds for both Optic Blast and Concussive Beam are further increased.",
+          "base":[["COOLDOWN","15s"],["DURATION","8s"],["MOVEMENT BOOST","40%"],["ENHANCED JUMP SPEED","5m/s"],["OPTIC BLAST ATTACK SPEED BOOST","12%"],["CONCUSSIVE BEAM ATTACK SPEED BOOST","8%"]],
           "enhanced":[["OPTIC BLAST ATTACK SPEED BOOST","25%"],["CONCUSSIVE BEAM ATTACK FREQUENCY BOOST","15%"]]
         }
       ]
@@ -954,8 +954,8 @@ window.OFFICIAL_STATS = {
           "name":"INFERNAL FURY",
           "key":"E",
           "type":"ability",
-          "desc":"Expend Fury to unleash Devil's Chain or Devil's Throw. Devil's Chain converts damage into Bonus Health, while Devil's Throw Slows enemies on hit and temporarily enables Cross Interrogation",
-          "stats":[["SPECIAL EFFECT","During the activation, Daredevil can unleash Devil's Chain or Devil's Throw. Enable Righteous Cross within 5 seconds after using this ability"],["FURY REQUIRED FOR ACTIVATION","60"],["BONUS MAX HEALTH","100"],["BONUS HEALTH FALLOFF","Falloff begins at 5s and decreases by 30/s"],["DEVIL'S CHAIN",""],["KEY","mouse-left"],["SPELL FIELD RANGE","Box shaped spell field. Length: 8m; Width: 4m; Height: 4m"],["HIGH DAMAGE SPELL FIELD RANGE","2m spherical radius spell field at the end"],["DAMAGE/BONUS HEALTH CONVERSION","0.7"],["BONUS HEALTH GAINED","25"],["DAMAGE","40. Cause 65 damage when the target caught in the high damage range"],["DEVIL'S THROW",""],["KEY","mouse-right"],["PROJECTILE SPEED","150m/s"],["PROJECTILE DAMAGE","30"],["MAX NUMBER OF RICOCHETS","4. Up to 2 ricochets if there are no targets"],["SPECIAL EFFECT","Devil's Throw slows enemies on hit"],["SLOW RATE","20%"],["BONUS HEALTH GAINED","50"]]
+          "desc":"Expend Fury to unleash Devil's Chain or Devil's Throw. Devil's Chain converts damage into Bonus Health, and temporarily enables Cross Interrogation",
+          "stats":[["SPECIAL EFFECT","During the activation, Daredevil can unleash Devil's Chain or Devil's Throw. Enable Righteous Cross within 5 seconds after using this ability"],["FURY REQUIRED FOR ACTIVATION","60"],["BONUS MAX HEALTH","100"],["BONUS HEALTH FALLOFF","Falloff begins at 5s and decreases by 30/s"],["DEVIL'S CHAIN",""],["KEY","mouse-left"],["SPELL FIELD RANGE","Box shaped spell field. Length: 8m; Width: 4m; Height: 4m"],["HIGH DAMAGE SPELL FIELD RANGE","2m spherical radius spell field at the end"],["DAMAGE/BONUS HEALTH CONVERSION","0.7"],["BONUS HEALTH GAINED","25"],["DAMAGE","40. Cause 65 damage when the target caught in the high damage range"],["DEVIL'S THROW",""],["KEY","mouse-right"],["PROJECTILE SPEED","150m/s"],["PROJECTILE DAMAGE","25"],["MAX NUMBER OF RICOCHETS","4. Up to 2 ricochets if there are no targets"],["BONUS HEALTH GAINED","50"]]
         },
         {
           "name":"SONIC PURSUIT",
@@ -1005,7 +1005,7 @@ window.OFFICIAL_STATS = {
           "name":"DEVILISH AFFAIR",
           "key":"C",
           "desc":"Base Effect: Swings Devil's Chain in a criss-cross pattern, dealing damage to enemies in front and inflicting a Slow.\nEnhanced Effect: When teaming up with Black Widow, the damage radius is expanded, and landing hits recovers Fury.",
-          "base":[["COOLDOWN","12s"],["SPELL FIELD RANGE","8.5m radius, 5m tall, 120° cone spell field"],["DAMAGE","55"],["SLOW RATE","40% for 1.5s"]],
+          "base":[["COOLDOWN","12s"],["SPELL FIELD RANGE","8.5m radius, 5m tall, 120° cone spell field"],["DAMAGE","55"],["SLOW RATE","25% for 1.5s"]],
           "enhanced":[["SPELL FIELD RANGE","8.5m radius, 5m tall, 180° cone spell field"]]
         }
       ]
@@ -1078,7 +1078,7 @@ window.OFFICIAL_STATS = {
           "key":"space",
           "type":"ability",
           "desc":"Yup, I can double jump in midair! During The Big Test and its upgrade, I can also stomp heads and wall jump to reset its cooldown. Stomp enemies so hard they won't get near my team!",
-          "stats":[["COOLDOWN","6s"],["MAXIMUM JUMP DISTANCE","16m"]]
+          "stats":[["COOLDOWN","6s (reduced to 3s when stomping another character's head)"],["MAXIMUM JUMP DISTANCE","16m"]]
         },
         {
           "name":"HEALING FACTOR",
@@ -1141,7 +1141,7 @@ window.OFFICIAL_STATS = {
           "key":"space",
           "type":"ability",
           "desc":"Yup, I can double jump in midair! During The Big Test and its upgrade, I can also stomp heads and wall jump to reset its cooldown. Stomp enemies so hard they won't get near my team!",
-          "stats":[["MAXIMUM DASH DISTANCE","16m"],["COOLDOWN","6s"]]
+          "stats":[["MAXIMUM DASH DISTANCE","16m"],["COOLDOWN","6s (reduced to 3s when stomping another character's head)"]]
         },
         {
           "name":"HEALING FACTOR",
@@ -1190,7 +1190,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Relax, you've got Deadpool on your side! Swords out, baddies out. My stab hits crit, and a Bad Bunny hit makes the next swing a stabby special",
-          "stats":[["DAMAGE","35 per hit"],["ATTACK INTERVAL","First strike: 0.5s; second strike: 0.43s; third strike: 0.5s"],["MAXIMUM DISTANCE","4m"]]
+          "stats":[["DAMAGE","First strike: 35; second strike: 32 (4 hits, 8 each); third strike: 35"],["ATTACK INTERVAL","First strike: 0.5s; second strike: 0.43s; third strike: 0.5s"],["MAXIMUM DISTANCE","4m"]]
         },
         {
           "name":"DEADPOOL IN YOUR AREA - VANGUARD UPGRADED",
@@ -1246,7 +1246,7 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Let's play judge! Pick a dumb-dumb and slap a taunt. They miss an ability? Boom! Gavel drops, and I slap them with pain and snark",
-          "stats":[["DAMAGE FROM PER ABILITY MISSED","60"],["ABILITY DURATION","8s"],["COOLDOWN","45s"]]
+          "stats":[["DAMAGE FROM PER ABILITY MISSED","60"],["ABILITY DURATION","8s"],["COOLDOWN","60s"]]
         },
         {
           "name":"HEADSHOT! - DUELIST",
@@ -1259,15 +1259,15 @@ window.OFFICIAL_STATS = {
           "name":"BUNNY HOP",
           "key":"space",
           "type":"ability",
-          "desc":"Hippity-hoppity, Deadpool's on your property! Watch me squeeze in a second jump midair! Hop on heads or kick off walls with Bunny Hop to refresh the cooldown, and if I land on someone? Free health for me, and a headache for them. Whee!",
-          "stats":[["DAMAGE","25"],["BONUS HEALTH","25, up to 50"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy."]]
+          "desc":"Hippity-hoppity, Deadpool's on your property! Watch me squeeze in a second jump midair! Hop on heads or kick off walls with Bunny Hop to refresh the cooldown, and if I land on someone? A headache for them. Whee!",
+          "stats":[["DAMAGE","25"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy."]]
         },
         {
           "name":"HEALING FACTOR",
           "key":"passive",
           "type":"ability",
           "desc":"Out of combat? I'm healing up, staying battle-ready to protect my team. And if I'm about to croak? Surprise! I get a free pass, and my health zooms back up. Nice try, villains",
-          "stats":[["HEALING OVER TIME","25/s"],["HEALING OVER TIME FROM ACTIVATED HEALING FACTOR","50/s"],["COOLDOWN","45s"],["SPECIAL EFFECT","The healing factor kicks in after Deadpool has been out of combat for 5s. If Deadpool takes more than 200 damage within a two-second window, the healing factor activates and boosts the healing"]]
+          "stats":[["HEALING OVER TIME","25/s"],["HEALING OVER TIME FROM ACTIVATED HEALING FACTOR","60/s"],["COOLDOWN","45s"],["SPECIAL EFFECT","The healing factor kicks in after Deadpool has been out of combat for 5s. If Deadpool takes more than 200 damage within a two-second window, the healing factor activates and boosts the healing"],["ACTIVATED HEALING FACTOR DURATION","5s"]]
         },
         {
           "name":"MAXIMUM FLAIR",
@@ -1309,7 +1309,7 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Hey, you! Yeah, you! Ready for a challenge? Free speed and healing just for trying. Nail enough hits with the right abilities and unlock the deluxe speed-heal package. It's an A+ in chaos!",
-          "stats":[["ABILITY DURATION","The challenge lasts 12s. The buff lasts 6s after you complete it."],["HEALING OVER TIME","Upon activation: 25/s; challenge completed: 50/s"],["MOVEMENT BOOST","Upon activation: 15%; challenge completed: 30%"],["COOLDOWN","45s"]]
+          "stats":[["ABILITY DURATION","The challenge lasts 12s. The buff lasts 6s after you complete it."],["HEALING OVER TIME","Upon activation: 25/s; challenge completed: 50/s"],["MOVEMENT BOOST","Upon activation: 15%; challenge completed: 30%"],["COOLDOWN","60s"]]
         },
         {
           "name":"HAZARDOUS HIJINKS - DUELIST",
@@ -1322,15 +1322,15 @@ window.OFFICIAL_STATS = {
           "name":"BUNNY HOP",
           "key":"space",
           "type":"ability",
-          "desc":"Hippity-hoppity, Deadpool's on your property! Watch me squeeze in a second jump midair! Hop on heads or kick off walls with Bunny Hop to refresh the cooldown, and if I land on someone? Free health for me, and a headache for them. Whee!",
-          "stats":[["DAMAGE","25"],["BONUS HEALTH","25, up to 50"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy or an ally. Transform the next katana base attack to a Stab."]]
+          "desc":"Hippity-hoppity, Deadpool's on your property! Watch me squeeze in a second jump midair! Hop on heads or kick off walls with Bunny Hop to refresh the cooldown, and if I land on someone? A headache for them. Whee!",
+          "stats":[["DAMAGE","25"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy or an ally. Transform the next katana base attack to a Stab."]]
         },
         {
           "name":"HEALING FACTOR",
           "key":"passive",
           "type":"ability",
           "desc":"Out of combat? I'm healing up, staying battle-ready to protect my team. And if I'm about to croak? Surprise! I get a free pass, and my health zooms back up. Nice try, villains",
-          "stats":[["HEALING OVER TIME","25/s"],["HEALING OVER TIME FROM ACTIVATED HEALING FACTOR","50/s"],["COOLDOWN","45s"],["SPECIAL EFFECT","The healing factor kicks in after Deadpool has been out of combat for 5s. If Deadpool takes more than 200 damage within a two-second window, the healing factor activates and boosts the healing"]]
+          "stats":[["HEALING OVER TIME","25/s"],["HEALING OVER TIME FROM ACTIVATED HEALING FACTOR","60/s"],["COOLDOWN","45s"],["SPECIAL EFFECT","The healing factor kicks in after Deadpool has been out of combat for 5s. If Deadpool takes more than 200 damage within a two-second window, the healing factor activates and boosts the healing"],["ACTIVATED HEALING FACTOR DURATION","5s"]]
         },
         {
           "name":"MAXIMUM FLAIR",
@@ -1372,7 +1372,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Now with extra chop! Stabs can go straight for the noggin. Heads up! Do a Bunny Hop and POW! Stabby Stabby action guaranteed! Run while you can!",
-          "stats":[["DAMAGE","45 per hit"],["ATTACK INTERVAL","First strike: 0.5s; second strike: 0.43s; third strike: 0.5s"],["MAXIMUM DISTANCE","4m"]]
+          "stats":[["DAMAGE","First strike: 45; second strike: 44 (4 hits, 11 each); third strike: 45"],["ATTACK INTERVAL","First strike: 0.5s; second strike: 0.43s; third strike: 0.5s"],["MAXIMUM DISTANCE","4m"]]
         },
         {
           "name":"DEADPOOL IN YOUR AREA - DUELIST UPGRADED",
@@ -1400,14 +1400,14 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Don't just stand there, you blockhead! The challenge's still rolling. But don't worry, I'm not one of those money-hungry scam artists. The buffs are on the house, no price hike. Take on this challenge, and you'll get three freebies: a little Speed boost, Continuous Healing, and Damage Up. Hit enough baddies with the right abilities exactly as I ask, and you unlock the ultimate bundle (Super Speed, Super Healing, Damage Boost AND reset all your cooldowns (except Healing Factor; no cheating!). Now THAT'S love",
-          "stats":[["ABILITY DURATION","The challenge lasts 12s. The buff lasts 8s after you complete it."],["HEALING OVER TIME","Upon activation: 35/s; challenge completed: 70/s"],["MOVEMENT BOOST","Upon activation: 15%; challenge completed: 30%"],["DAMAGE BOOST","Upon activation: 15%; challenge completed: 30%"],["COOLDOWN","45s"]]
+          "stats":[["ABILITY DURATION","The challenge lasts 12s. The buff lasts 8s after you complete it."],["HEALING OVER TIME","Upon activation: 35/s; challenge completed: 70/s"],["MOVEMENT BOOST","Upon activation: 15%; challenge completed: 30%"],["DAMAGE BOOST","Upon activation: 15%; challenge completed: 30%"],["COOLDOWN","60s"]]
         },
         {
           "name":"SKILL ISSUE - UPGRADED",
           "key":"Q",
           "type":"ability",
           "desc":"Dumbpoochu, I choose you! Taunt time! Their HP melts away, and if they whiff an ability, they get bonus pain AND Vulnerability. Double whammy! Objection? Overruled!",
-          "stats":[["DAMAGE FROM PER ABILITY MISSED","60"],["VULNERABILITY RATION FROM ABILITY MISSED","10% for each stack. Up to 4 stacks."],["ABILITY DURATION","8s"],["DAMAGE OVER TIME","25/s"],["COOLDOWN","45s"]]
+          "stats":[["DAMAGE FROM PER ABILITY MISSED","60"],["VULNERABILITY RATION FROM ABILITY MISSED","10% for each stack. Up to 4 stacks."],["ABILITY DURATION","8s"],["DAMAGE OVER TIME","25/s"],["COOLDOWN","60s"]]
         },
         {
           "name":"COMICAL CHAOS",
@@ -1442,7 +1442,7 @@ window.OFFICIAL_STATS = {
           "key":"space",
           "type":"ability",
           "desc":"Yup, I can double jump in midair! During The Big Test and its upgrade, I can also stomp heads and wall jump to reset its cooldown. Stomp enemies so hard they won't get near my team!",
-          "stats":[["DAMAGE","25"],["HEALING","35"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy or an ally. Transform the next katana base attack to a Stab."]]
+          "stats":[["DAMAGE","25"],["HEALING","35"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy."]]
         },
         {
           "name":"HEALING FACTOR",
@@ -1505,7 +1505,7 @@ window.OFFICIAL_STATS = {
           "key":"space",
           "type":"ability",
           "desc":"Yup, I can double jump in midair! During Final Exam and its upgrade, I can also stomp heads and wall jump to reset its cooldown. Stomp enemies so hard they won't get near my team!",
-          "stats":[["DAMAGE","25"],["HEALING","35"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy or an ally. Transform the next katana base attack to a Stab."]]
+          "stats":[["DAMAGE","25"],["HEALING","35"],["COOLDOWN","6s"],["SPECIAL EFFECT","Refresh the cooldown if it hits an enemy."]]
         },
         {
           "name":"HEALING FACTOR",
@@ -1554,14 +1554,14 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"ability",
           "desc":"Relax, you've got Deadpool on your side! Swords out, baddies out. My stab hits crit, and a Healing Hop hit makes the next swing a stabby special",
-          "stats":[["DAMAGE","35 per hit"],["ATTACK INTERVAL","First strike: 0.5s; second strike: 0.43s; third strike: 0.5s"],["MAXIMUM DISTANCE","4m"],["HEALING SPELL FIELD RANGE","8m radius spherical spell field"],["HEALING AMOUNT","35"]]
+          "stats":[["DAMAGE","First strike: 35; second strike: 32 (4 hits, 8 each); third strike: 35"],["ATTACK INTERVAL","First strike: 0.5s; second strike: 0.43s; third strike: 0.5s"],["MAXIMUM DISTANCE","4m"],["HEALING SPELL FIELD RANGE","8m radius spherical spell field"],["HEALING AMOUNT","35"]]
         },
         {
           "name":"DEADPOOL IN YOUR AREA - STRATEGIST UPGRADED",
           "key":"E",
           "type":"ability",
           "desc":"Teammates, stay safe! Dummies, look here! It's showtime: I taunt, blind you, and hit warp speed with my swords and guns. Plus, my crew gets a damage reduction buff, so they're basically invincible. Dummies that stick around too long will even have their UI taped over!",
-          "stats":[["COOLDOWN","12s"],["ABILITY DURATION","5s"],["SPECIAL EFFECT","Disrupt enemies' vision in range and gain XP. Enemies can damage Deadpool to end the disruption."],["DAMAGE NEEDED TO REMOVE THE DISRUPTION","100"],["SPELL FIELD HEALING","70/s"],["SPELL FIELD DAMAGE","10/s"],["SPELL FIELD RANGE","A cylindrical spell field with a 6m radius and a height of 6m."],["DAMAGE BOOST","20%"]]
+          "stats":[["COOLDOWN","10s"],["ABILITY DURATION","5s"],["SPECIAL EFFECT","Disrupt enemies' vision in range and gain XP. Enemies can damage Deadpool to end the disruption."],["DAMAGE NEEDED TO REMOVE THE DISRUPTION","100"],["SPELL FIELD HEALING","70/s"],["SPELL FIELD DAMAGE","10/s"],["SPELL FIELD RANGE","A cylindrical spell field with a 6m radius and a height of 6m."],["DAMAGE BOOST","20%"]]
         },
         {
           "name":"HEALING HIJINKS - STRATEGIST UPGRADED",
@@ -1637,8 +1637,8 @@ window.OFFICIAL_STATS = {
           "name":"IMPACT BEAM",
           "key":"mouse-right",
           "type":"ability",
-          "desc":"Unleash a devastating beam of energy that inflicts a Bleed and Slow.",
-          "stats":[["ABILITY DURATION","3.3s"],["ATTACK RANGE","17m"],["SPELL FIELD DAMAGE","40/s"],["SPELL FIELD RADIUS","1.2m"],["SLOW EFFECT","15% for 2s"]]
+          "desc":"Unleash a devastating beam of energy that inflicts a Bleed.",
+          "stats":[["ABILITY DURATION","3.3s"],["ATTACK RANGE","17m"],["SPELL FIELD DAMAGE","40/s"],["SPELL FIELD RADIUS","1.2m"]]
         },
         {
           "name":"BUDDY BARRIER",
@@ -1659,7 +1659,7 @@ window.OFFICIAL_STATS = {
           "key":"F",
           "type":"ability",
           "desc":"Unleash a flurry of continuous bites, converting the damage dealt into Bonus Health. Deals extra damage against Bleeding targets",
-          "stats":[["COOLDOWN","8s"],["BITE DAMGE","First 4 hits: 15 each; 5th hit: 30"],["BONUS DAMAGE","First 4 hits: 8% Maximum Health each; 5th hit: 12% Maximum Health"]]
+          "stats":[["COOLDOWN","8s"],["BITE DAMGE","First 4 hits: 15 each; 5th hit: 30"],["BONUS DAMAGE","First 4 hits: 6% Maximum Health each; 5th hit: 12% Maximum Health"]]
         },
         {
           "name":"PREHISTORIC PLATING",
@@ -1743,7 +1743,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"Release Dark Magic to deal damage to nearby enemies",
-          "stats":[["CASTING","Single-cast spell field that surrounds the caster"],["RANGE","8m spherical radius"],["DAMAGE","Each point of Dark Magic deals 1.3 damage"],["COOLDOWN","6s"]]
+          "stats":[["CASTING","Single-cast spell field that surrounds the caster"],["RANGE","8m spherical radius"],["DAMAGE","Each point of Dark Magic deals 1.2 damage"],["COOLDOWN","6s"]]
         },
         {
           "name":"PENTAGRAM OF FARALLAH",
@@ -1778,7 +1778,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"unused",
           "desc":"Invisible Woman enhances Doctor Strange's Maelstrom of Madness with a psionic explosion. The explosion damages and pulls enemies toward Doctor Strange. Based on the explosion's damage, Doctor Strange gains Bonus Health, no longer granting Bonus Health to nearby allies",
-          "stats":[["COOLDOWN","6s"],["DAMAGE","Each point of energy deals 1.3 damage."],["RANGE","8m spherical radius spell field"],["SELF BONUS HEALTH CONVERSION","0.7"],["BONUS MAX HEALTH","75"],["SPECIAL EFFECT","The spell field pulls enemies in range toward Doctor Strange"]]
+          "stats":[["COOLDOWN","6s"],["DAMAGE","Each point of energy deals 1.2 damage."],["RANGE","8m spherical radius spell field"],["SELF BONUS HEALTH CONVERSION","0.7"],["BONUS MAX HEALTH","75"],["SPECIAL EFFECT","The spell field pulls enemies in range toward Doctor Strange"]]
         }
       ],
       "teamups":[
@@ -1786,15 +1786,92 @@ window.OFFICIAL_STATS = {
           "name":"GAMMA MAELSTROM",
           "key":"E",
           "desc":"Base Effect: Upgrade Maelstrom of Madness to Gamma Maelstrom. This drastically boosts energy charge rates and removes the Anti-Heal curse.\nEnhanced Effect: When teaming up with Hulk, releasing Gamma Maelstrom retains some energy, and stored Gamma energy doesn't decay over time.",
-          "base":[["DAMAGE","Each point of Dark Magic deals 1.3 damage."],["RANGE","10m spherical radius spell field"],["COOLDOWN","6s"]],
+          "base":[["DAMAGE","Each point of Dark Magic deals 1.2 damage."],["RANGE","10m spherical radius spell field"],["COOLDOWN","6s"]],
           "enhanced":[["MINIMUM ENERGY","25"]]
         },
         {
           "name":"PSIONIC VORTEX",
           "key":"E",
           "desc":"Base Effect: Upgrade Maelstrom of Madness to Psionic Vortex. Enemies caught in are Launched toward you. Shield of the Seraphim also gains increased shield value.\nEnhanced Effect: When teaming up with Invisible Woman, any damage dealt by Psionic Vortex provides proportional Bonus Health for Doctor Strange.",
-          "base":[["DAMAGE","Each point of Dark Magic deals 1.3 damage."],["RANGE","8m spherical radius spell field"],["COOLDOWN","6s"],["SHIELD OF THE SERAPHIM HEALTH BOOST","100"],["SPECIAL EFFECT","The spell field pulls enemies within range toward itself"]],
+          "base":[["DAMAGE","Each point of Dark Magic deals 1.2 damage."],["RANGE","8m spherical radius spell field"],["COOLDOWN","6s"],["SHIELD OF THE SERAPHIM HEALTH BOOST","100"],["SPECIAL EFFECT","The spell field pulls enemies within range toward itself"]],
           "enhanced":[["BONUS HEALTH (SELF)","0.7"],["MAX BONUS HEALTH","150"]]
+        }
+      ]
+    },
+    "Dracula":{
+      "id":"36d3yjxcefa4b",
+      "roles":["Vanguard"],
+      "variants":[
+        {
+          "name":"DRACULA",
+          "stats":[["HEALTH","600"],["MOVEMENT SPEED","6m/s"]]
+        }
+      ],
+      "skills":[
+        {
+          "name":"ALCHEMICAL CLEAVE",
+          "key":"mouse-left",
+          "type":"normal",
+          "desc":"Slash forward. Holding at least 1 Blood Crystal extends range, and each crystal increases damage.",
+          "stats":[["CASTING","Melee"],["DAMAGE (0–3 CRYSTALS)","1st Strike: 20×2 (2-hit combo); 2nd Strike: 42; 3rd Strike: 42"],["DAMAGE (4+ CRYSTALS)","1st Strike: 24×2 (2-hit combo); 2nd Strike: 52; 3rd Strike: 52"],["DAMAGE FALLOFF","Falloff begins at 6m, decreasing to 75% at 10m"],["ATTACK INTERVAL","1st Strike: 0.6s (2 slashes); 2nd Strike: 0.6s; 3rd Strike: 0.7s"],["MAXIMUM DISTANCE","8m without Crystals; 10m with Crystals"]]
+        },
+        {
+          "name":"CRIMSON SURGE",
+          "key":"mouse-right",
+          "type":"ability",
+          "desc":"Fire a torrent of blood that pulls struck foes toward you and applies Corrosion, dealing damage over time.",
+          "stats":[["COOLDOWN","2 charges, with each charge taking 8s to recharge."],["CAST INTERVAL","2s"],["DAMAGE","70"],["PROJECTILE SPEED","80m/s"],["PULL EFFECT","Within 8m: pulls to 3m in front of Dracula; beyond 8m: pulls 5m toward Dracula"],["CORROSION DAMAGE","20/s for 2s"]]
+        },
+        {
+          "name":"PHANTOM CLOUD",
+          "key":"shift",
+          "type":"ability",
+          "desc":"Turn into a bat swarm to reduce incoming damage and continuously damage nearby foes. If not ended early, it consumes Blood Crystals one by one upon expiring to extend flight; more crystals spent grant higher Movement Speed.",
+          "stats":[["COOLDOWN","15s"],["DURATION","2s"],["CRYSTAL EXTENSION","+1s per Blood Crystal consumed"],["DAMAGE","45/s"],["DAMAGE RANGE","5m radius"],["SPEED BOOST","Base / 1 Crystal: +40%; 2 Crystals: +55%; 3+ Crystals: +70%"],["DAMAGE REDUCTION","40%"]]
+        },
+        {
+          "name":"SCARLET SACRAMENT",
+          "key":"E",
+          "type":"ability",
+          "desc":"Conjure a blade array that continuously damages foes inside; its perimeter Slows and applies Corrosion. If not ended early, it consumes Blood Crystals one by one upon expiring to extend its duration, firing a homing Crimson Vortex at the nearest foe per crystal.",
+          "stats":[["COOLDOWN","15s"],["DURATION","3s"],["CRYSTAL EXTENSION","+2s per Blood Crystal consumed"],["BLADE ARRAY DAMAGE","20/s"],["BLADE ARRAY RANGE","8m radius, 4m height"],["BLOOD BARRIER HEALTH","200"],["BARRIER CROSSING EFFECT","25% Slow for 1s; applies Corrosion (20/s for 2s)"],["CRIMSON VORTEX DAMAGE","1/2/3+ Crystals consumed: 40/45/50/s"],["CRIMSON VORTEX RANGE","1/2/3+ Crystals consumed: 5m/6m/7m radius"],["CRIMSON VORTEX DURATION","1s"],["CRIMSON VORTEX MOVEMENT SPEED","10m/s (12.4m tracking radius)"]]
+        },
+        {
+          "name":"BLOOD SHIELD",
+          "key":"F",
+          "type":"ability",
+          "desc":"Consume Blood Crystals to form a blood shield that blocks incoming damage.",
+          "stats":[["COOLDOWN","2s"],["COST","2 Blood Crystals"],["SHIELD","125"],["SHIELD DURATION","Up to 2s (decays at 150/s after 1s)"]]
+        },
+        {
+          "name":"VAMPIRIC THIRST",
+          "key":"passive",
+          "type":"ability",
+          "desc":"Dealing damage grants Lifesteal, converting a portion of Lifesteal healing into Blood.",
+          "stats":[["LIFESTEAL RATIO","25%"],["HEALING-TO-BLOOD RATIO","10.75x Blood gain multiplier from Corrosion damage Lifesteal"],["BLOOD-TO-CRYSTAL RATIO","125 Blood converts into 1 Blood Crystal"],["MAX BLOOD CRYSTALS","5"]]
+        },
+        {
+          "name":"ETERNAL NIGHT",
+          "key":"Q",
+          "type":"ability",
+          "desc":"Turn nearby allies into Thralls while gaining a Speed Boost and enhanced Lifesteal. A portion of Thralls' damage and healing heals you. If you survive until the ability ends, any defeated Thralls revive beside you with partial Health.",
+          "stats":[["ENERGY COST","3400"],["DURATION","10s"],["THRALL CONVERSION RANGE","15m radius"],["SELF SPEED BOOST","40%"],["SELF LIFESTEAL BOOST","15%"],["THRALL DAMAGE-TO-HEALING RATIO","15%"],["THRALL HEALING-TO-HEALING RATIO","15%"],["THRALL REVIVAL HEALTH","50% Max Health"]]
+        }
+      ],
+      "teamups":[
+        {
+          "name":"VAMPIRIC VERSES",
+          "key":"C",
+          "desc":"Base Effect: Launch multiple piercing blood swords that deal damage and apply Corrosion to enemies in their path, stopping and spinning in place upon reaching maximum distance or hitting terrain.\nEnhanced Effect: When teaming up with Doctor Strange, recast the ability to recall the blood swords, dealing damage and applying Corrosion to all foes in their path.",
+          "base":[["COOLDOWN","15s"],["BLOOD SWORDS","5"],["PROJECTILE DAMAGE","35 per sword (multi-hit falloff on same target: 100%/60%/40%/30%/20%)"],["PROJECTILE SPEED","80m/s"],["MAXIMUM FLIGHT DISTANCE","20m"],["SPINNING DAMAGE","22.5/s (multi-hit falloff on same target: 100%/60%/40%/30%/20%)"],["SPINNING RANGE","1.5m radius"],["SPINNING DURATION","2s"],["HIT EFFECT","Applies Corrosion (20/s for 2s)"]],
+          "enhanced":[["RECALL DAMAGE","35 per sword (multi-hit falloff on same target: 100%/60%/40%/30%/20%)"],["RECALL SPEED","80m/s"],["RECALL HIT EFFECT","Applies Corrosion (20/s for 2s)"]]
+        },
+        {
+          "name":"FEAST OF FANGS",
+          "key":"passive",
+          "desc":"Base Effect: Continuously generate Blood for a period when Health drops below half.\nEnhanced Effect: When teaming up with Wolverine, Dracula's maximum Blood Crystal cap is increased, and he generates even more Blood when Health drops below half.",
+          "base":[["COOLDOWN","45s"],["TRIGGER CONDITION","Health below 50%"],["CONTINUOUS BLOOD GAIN","125/s for 5s"]],
+          "enhanced":[["MAX BLOOD CRYSTALS","6"],["ENHANCED CONTINUOUS BLOOD GAIN","125/s for 6s"]]
         }
       ]
     },
@@ -1854,8 +1931,8 @@ window.OFFICIAL_STATS = {
           "name":"SMOKY SNARE",
           "key":"F",
           "type":"ability",
-          "desc":"Launch a trap containing the monster Diablo. Once deployed, it becomes Invisible and Invulnerable. When an enemy triggers it, Diablo Immobilizes and Damages them. Use to dash to the trapped enemy. Enemies can destroy Diablo to break free",
-          "stats":[["COOLDOWN","12s"],["TRAP HEALTH","100"],["MAXIMUM IMMOBILIZING DURATION","1.2s"],["SPECIAL EFFECT 1","The trap becomes Invisible and Invulnerable after one-second deployment"],["TRIGGERED TRAP DAMAGE","Cause 5 damage every 0.2s, last 1.2s"],["SUMMONS' HEALTH","50"],["SPECIAL EFFECT 2","Defeat the summon to end the Immobolized state early"],["SPECIAL EFFECT 3","Elsa can dash to the enemy who triggers the trap"],["MAXIMUM SELECT DISTANCE","30m"],["MAXIMUM DASH DURATION","0.25s"],["MAXIMUM DASH SPEED","60m/s"]]
+          "desc":"Launch a trap containing the monster Diablo. Once deployed, it becomes Invulnerable. When an enemy triggers it, Diablo Immobilizes and Damages them. Use to dash to the trapped enemy. Enemies can destroy Diablo to break free",
+          "stats":[["COOLDOWN","12s"],["TRAP HEALTH","100"],["MAXIMUM IMMOBILIZING DURATION","1.2s"],["SPECIAL EFFECT 1","The trap is visible immediately upon cast, and becomes Invulnerable after deployment until triggered"],["TRIGGERED TRAP DAMAGE","Cause 5 damage every 0.2s, last 1.2s"],["SUMMONS' HEALTH","50"],["SPECIAL EFFECT 2","Defeat the summon to end the Immobolized state early"],["SPECIAL EFFECT 3","Elsa can dash to the enemy who triggers the trap"],["MAXIMUM SELECT DISTANCE","30m"],["MAXIMUM DASH DURATION","0.25s"],["MAXIMUM DASH SPEED","60m/s"]]
         },
         {
           "name":"APEX PREDATOR",
@@ -2006,7 +2083,7 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Lock onto an ally within sight and unleash multiple Aces that heal and Purify. Both enter the Kinetic Transfer state, granting increased Movement Speed and Jump Boost, while enhancing attacks with additional single-target explosive damage and providing the ally with Ultimate Ability Charge Acceleration",
-          "stats":[["CASTING","Targeted"],["ENERGY COST","4500"],["RANGE","Cone shape spell field, angle range: 110°, length: 30m"],["SPECIAL EFFECT","Gambit and the targeted ally receive the Purify and Jump Boost effect."],["ONE-TIME HEALING","100"],["MOVEMENT SPEED BOOST RATIO","30%"],["ENHANCED DAMAGE RATIO","20%"],["DAMAGE TRIGGER INTERVAL","0.5s"],["HEALING OVER TIME","55/s"],["ULTIMATE ABILITIES CHARGE ACCELERATION RATIO","20%"],["SPELL FIELD DURATION","8s"]]
+          "stats":[["CASTING","Targeted"],["ENERGY COST","4500"],["RANGE","Cone shape spell field, angle range: 110°, length: 30m"],["SPECIAL EFFECT","Gambit and the targeted ally receive the Purify and Jump Boost effect."],["ONE-TIME HEALING","100"],["MOVEMENT SPEED BOOST RATIO","30%"],["ENHANCED DAMAGE RATIO","20%"],["DAMAGE TRIGGER INTERVAL","0.5s"],["HEALING OVER TIME","60/s"],["ULTIMATE ABILITIES CHARGE ACCELERATION RATIO","10%"],["SPELL FIELD DURATION","8s"]]
         },
         {
           "name":"CAJUN CHARGE",
@@ -2048,7 +2125,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"While Healing Hearts deck is active, trigger Flush Empowerment to card spring and fire a full deck forward. Cards bounce between allies on impact, granting Health and a Healing Boost",
-          "stats":[["CASTING","Projectile that fires in a straight trajectory."],["SPECIAL EFFECT","The projectile automatically tracks allies and will bounce between allies on impact. Bridge Boost bounces on a single target are set to a maximum of 2"],["PROJECTILE SPEED","120m/s"],["MAX NUMBER OF RICOCHETS","6"],["HEALING","55 per round"],["HEALING BOOST RATIO","0.15"],["DURATION","4s"]]
+          "stats":[["CASTING","Projectile that fires in a straight trajectory."],["SPECIAL EFFECT","The projectile automatically tracks allies and will bounce between allies on impact. Bridge Boost bounces on a single target are set to a maximum of 2"],["PROJECTILE SPEED","120m/s"],["MAX NUMBER OF RICOCHETS","6"],["HEALING","65 per round"],["HEALING BOOST RATIO","0.15"],["DURATION","4s"]]
         },
         {
           "name":"PURIFYING PICK-UP",
@@ -2069,7 +2146,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"While Breaking Spades deck is active, trigger Raise Empowerment to scattering cards in an arc in all directions. Explosions damage enemies and Launch them up",
-          "stats":[["CASTING","Projectile that generates a spell field upon impact"],["NUMBER OF PROJECTILES","10"],["PROJECTILE SPEED","100 m/s"],["MAXIMUM DISTANCE","15m"],["SPELL FIELD RANGE","5m spherical radius"],["DAMAGE","70"],["SPECIAL EFFECT","Launch enemies up on hit, which can take effect only once."]]
+          "stats":[["CASTING","Projectile that generates a spell field upon impact"],["NUMBER OF PROJECTILES","10"],["PROJECTILE SPEED","100 m/s"],["MAXIMUM DISTANCE","15m"],["SPELL FIELD RANGE","5m spherical radius"],["DAMAGE","65"],["SPECIAL EFFECT","Launch enemies up on hit, which can take effect only once."]]
         }
       ],
       "teamups":[
@@ -2084,7 +2161,7 @@ window.OFFICIAL_STATS = {
           "name":"SPARKLING STAFF",
           "key":"C",
           "desc":"Base Effect: Twirl your firework-energy enhanced bo staff. The radiating firework sparks provide healing to nearby allies. Concurrently, the staff deals damage to close-range enemies, and the rapid spinning blocks incoming damage from most projectiles.\nEnhanced Effect: When teaming up with Jubilee, both Bayou Bashand Big Easy Impactgain an additional Continuous Healingaura.",
-          "base":[["COOLDOWN","12s"],["DURATION","2s"],["DAMAGE SPELL FIELD RANGE","5m spherical radius"],["DAMAGE","45/s"],["HEALING SPELL FIELD RANGE","8m spherical radius spell field"],["HEALING AMOUNT","70/s"]],
+          "base":[["COOLDOWN","12s"],["DURATION","2s"],["DAMAGE SPELL FIELD RANGE","5m spherical radius"],["DAMAGE","45/s"],["HEALING SPELL FIELD RANGE","8m spherical radius spell field"],["HEALING AMOUNT","70/s"],["SPECIAL EFFECT","Successfully blocking projectiles restores 1 Sleight of Hand card for Gambit"]],
           "enhanced":[["BONUS HEALING","10/s for 3s"]]
         }
       ]
@@ -2132,7 +2209,7 @@ window.OFFICIAL_STATS = {
           "key":"shift",
           "type":"ability",
           "desc":"Surge forward as an Invincible symbiote mass, leaving a Black Berserker behind and driving all active Berserkers into a Frenzied State. Upon landing, manifest a Necroverse that continuously damages trapped enemies, converting them into Bonus Health",
-          "stats":[["COOLDOWN","13s"],["ABILITY DURATION","1.5s"],["MOVEMENT BOOST","10m/s"],["ATTACK SPEED BOOST TO FRENZIED BERSERKERS","40%"],["NECROVERSE DAMAGE","30/s"],["NECROVERSE RANGE","10m radius"],["DAMAGE/HEALTH CONVERSION","100%, up to 50"]]
+          "stats":[["COOLDOWN","15s"],["ABILITY DURATION","1.5s"],["MOVEMENT BOOST","10m/s"],["ATTACK SPEED BOOST TO FRENZIED BERSERKERS","40%"],["NECROVERSE DAMAGE","30/s"],["NECROVERSE RANGE","10m radius"],["DAMAGE/HEALTH CONVERSION","100%, up to 50"]]
         },
         {
           "name":"BERSERKER SWARM",
@@ -2172,7 +2249,7 @@ window.OFFICIAL_STATS = {
       "variants":[
         {
           "name":"GROOT",
-          "stats":[["HEALTH","850"],["MOVEMENT SPEED","6m/s"]]
+          "stats":[["HEALTH","825"],["MOVEMENT SPEED","6m/s"]]
         }
       ],
       "skills":[
@@ -2188,7 +2265,7 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Fire a massive vine cluster that pulls nearby enemies to its center and Imprisons them",
-          "stats":[["CASTING","Single-cast projectile with a downward delay that creates a spell field upon impact"],["PROJECTILE SPEED","60m/s"],["RANGE","8m spherical radius"],["DAMAGE","The projectile deals 10 damage, while the spell field deals 70 damage. While imprisoning enemies, it deals 20 damage every 0.5s"],["ENERGY COST","2800"],["SPECIAL EFFECT","Imprison enemies for 3.5s"]]
+          "stats":[["CASTING","Single-cast projectile with a downward delay that creates a spell field upon impact"],["PROJECTILE SPEED","60m/s"],["RANGE","8m spherical radius"],["DAMAGE","The projectile deals 10 damage, while the spell field deals 70 damage. While imprisoning enemies, it deals 25 damage every 0.5s"],["ENERGY COST","2800"],["SPECIAL EFFECT","Imprison enemies for 3.5s"]]
         },
         {
           "name":"THORNLASH WALL",
@@ -2245,7 +2322,7 @@ window.OFFICIAL_STATS = {
           "name":"BUBBLE BUDDIES",
           "key":"C",
           "desc":"Base Effect: Retreat inside a Bubble Shield to enter an Invincible state, granting self-targeted Continuous Healing.\nEnhanced Effect: When teaming up with Jeff the Land Shark, the healing effect inside the bubble is enhanced, and any excess healing converts into Bonus Health.",
-          "base":[["COOLDOWN","20s"],["SHIELD VALUE","400"],["MAXIMUM DURATION","4s"],["HEALING AMOUNT","40/s"]],
+          "base":[["COOLDOWN","20s"],["SHIELD VALUE","350"],["MAXIMUM DURATION","4s"],["HEALING AMOUNT","40/s"]],
           "enhanced":[["INCREASE HEALING AMOUNT","40/s"],["OVERHEALING TO BONUS HEALTH CONVERSION RATE","50%"]]
         }
       ]
@@ -2356,7 +2433,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Throw Nightsword thorns",
-          "stats":[["CASTING","Single-cast direct hit"],["DAMAGE","80"],["DAMAGE FALLOFF","Falloff begins at 18m, decreasing to 75% at 35m"],["FIRE RATE","2 rounds per second"],["AMMO","10"],["CRITICAL HIT","Yes"]]
+          "stats":[["CASTING","Single-cast direct hit"],["DAMAGE","80"],["DAMAGE FALLOFF","Falloff begins at 18m, decreasing to 75% at 30m"],["FIRE RATE","2 rounds per second"],["AMMO","10"],["CRITICAL HIT","Yes"]]
         },
         {
           "name":"GODDESS OF DEATH",
@@ -2377,7 +2454,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"Project an explosive Hel sphere to Stun nearby enemies.",
-          "stats":[["CASTING","Arced projectile that generates a spell field upon impact"],["PROJECTILE SPEED","40 m/s"],["DAMAGE","1"],["RANGE","3m spherical radius"],["SPELL FIELD DAMAGE","40"],["STUN DURATION","0.3s"],["COOLDOWN","10s"]]
+          "stats":[["CASTING","Arced projectile that generates a spell field upon impact"],["PROJECTILE SPEED","40 m/s"],["DAMAGE","1"],["RANGE","3m spherical radius"],["SPELL FIELD DAMAGE","40"],["STUN DURATION","0.3s"],["COOLDOWN","12s"]]
         },
         {
           "name":"PIERCING NIGHT",
@@ -2714,14 +2791,14 @@ window.OFFICIAL_STATS = {
           "key":"mouse-right",
           "type":"ability",
           "desc":"Generate a force shield in front of a selected ally or in front of you. The shield can block damage and provide Healing Over Time to nearby allies. Enemies that pass through the shield are slowed",
-          "stats":[["CASTING","Targeted"],["HEALING AMOUNT","50/sec, self 20/sec"],["RANGE","3m radius"],["SLOW RATE","35%"],["SLOW DURATION","3s"],["MAXIMUM SHIELD VALUE","200"],["SPECIAL EFFECT 1","Before the shield is destroyed, Invisible Woman can choose to reproject the shield onto a selected teammate at any time"],["SPECIAL EFFECT 2","After the shield has been damaged, Invisible Woman can press the F key to reclaim the shield and restore its value"],["SPECIAL EFFECT 3","If no Guardian Shield is present, pressing the recall key now deploys a shield in front of Invisible Woman"],["RECOVERY SHIELD VALUE PER SECOND","34"],["COOLDOWN AFTER DESTROYED","6s"]]
+          "stats":[["CASTING","Targeted"],["HEALING AMOUNT","50/sec, self 20/sec"],["RANGE","3m radius"],["SLOW RATE","35%"],["SLOW DURATION","3s"],["MAXIMUM SHIELD VALUE","150"],["SPECIAL EFFECT 1","Before the shield is destroyed, Invisible Woman can choose to reproject the shield onto a selected teammate at any time"],["SPECIAL EFFECT 2","After the shield has been damaged, Invisible Woman can press the F key to reclaim the shield and restore its value"],["SPECIAL EFFECT 3","If no Guardian Shield is present, pressing the recall key now deploys a shield in front of Invisible Woman"],["RECOVERY SHIELD VALUE PER SECOND","30"],["COOLDOWN AFTER DESTROYED","5s"]]
         },
         {
           "name":"PSIONIC VORTEX",
           "key":"shift",
           "type":"ability",
           "desc":"Gather psionic energy and then cast it, upon impact or pressing the Ability key again, it erupts into a psionic vortex, continuously drawing in enemies and causing damage",
-          "stats":[["CASTING","Single-cast projectile with delayed impact that also generates a spell field"],["PROJECTILE SPEED","80 m/s"],["SPELL FIELD RANGE","5m radius"],["SPELL FIELD DAMAGE","35/sec"],["SPELL FIELD DURATION","4s"],["SPECIAL EFFECT","Applies a slow effect to enemies within the spell field; the closer they are to the center of the field, the greater the slow effect"],["SLOW RATE","Center 40%, Edge 20%"],["COOLDOWN","12s"]]
+          "stats":[["CASTING","Single-cast projectile with delayed impact that also generates a spell field"],["PROJECTILE SPEED","80 m/s"],["SPELL FIELD RANGE","5m radius"],["SPELL FIELD DAMAGE","25/sec"],["SPELL FIELD DURATION","4s"],["SPECIAL EFFECT","Applies a slow effect to enemies within the spell field; the closer they are to the center of the field, the greater the slow effect"],["SLOW RATE","Center 40%, Edge 20%"],["COOLDOWN","12s"]]
         },
         {
           "name":"FORCE PHYSICS",
@@ -2764,14 +2841,14 @@ window.OFFICIAL_STATS = {
           "name":"UNITED SIBLINGS",
           "key":"mouse-right",
           "desc":"Base Effect: Generate a Flame Shield for a targeted ally that blocks incoming damage while providing a Continuous Healing aura to everyone nearby. Projectiles from teammates shot through the Flame Shield receive a Damage Boost. Enemies that pass though the shield are Slowed\nEnhanced Effect: When teaming up with Human Torch, the Flame Shield boasts a larger radius and heavily increased shield value.",
-          "base":[["PIERCING DAMAGE BOOST RATE","20%"],["MAXIMUM SHIELD VALUE","300"]],
-          "enhanced":[["MAXIMUM SHIELD VALUE","400"]]
+          "base":[["PIERCING DAMAGE BOOST RATE","12%"],["MAXIMUM SHIELD VALUE","225"],["COOLDOWN AFTER DESTROYED","5s"]],
+          "enhanced":[["MAXIMUM SHIELD VALUE","300"]]
         },
         {
           "name":"FIRST FAMILY",
           "key":"C",
           "desc":"Base Effect: Invisible Woman and surrounding allies enter Invisible state, gaining healing and a Speed Boost. The effect ends if they take damage or the duration expires. Disengaging from combat for a duration will reenter the Invisible state.\nEnhanced Effect: When teaming up with Mister Fantastic, the healing and Speed Boost effects are enhanced, and the Invisible state duration is increased",
-          "base":[["COOLDOWN","20s"],["ABILITY DURATION","4s"],["HEALING AMOUNT","25/s"],["MOVEMENT BOOST","1.2m/s"]],
+          "base":[["COOLDOWN","20s"],["ABILITY DURATION","4s"],["HEALING AMOUNT","25/s"],["MOVEMENT BOOST","1.2m/s"],["RE-STEALTH INTERVAL AFTER BREAKING INVISIBILITY","0.6s"]],
           "enhanced":[["ABILITY DURATION","6s"],["HEALING AMOUNT","25/s"],["MOVEMENT BOOST","1.8m/s"]]
         }
       ]
@@ -2861,7 +2938,7 @@ window.OFFICIAL_STATS = {
         {
           "name":"IRON & STONE",
           "key":"C",
-          "desc":"Base Effect: Unleash a powerful uppercut to Launch Up enemies.\nEnhanced Effect: When teaming up The Thing, unleashing the uppercut can be chained directly into a sweeping leg sweep for a follow-up attack.",
+          "desc":"Base Effect: Unleash a powerful uppercut to Launch Up enemies; can be followed up with a sweeping kick after release.\nEnhanced Effect: When teaming up The Thing, the uppercut can still be chained directly into a sweeping leg kick, and the damage dealt is increased.",
           "base":[["COOLDOWN","8s"],["DAMAGE DISTANCE","5m"],["DAMAGE","45"]],
           "enhanced":[["DAMAGE DISTANCE","5m"],["DAMAGE","50"]]
         },
@@ -3267,7 +3344,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"Attach Idol Aura to an ally. Allies with Idol Aura also restore Health when Luna Snow is healing others",
-          "stats":[["CASTING","Targeted"],["HEALING BOOST","35%"],["SPECIAL EFFECT","Provide healing to allies marked with Idol Aura; Reduce Ice Arts cooldown by 2s whenever a hero with Idol Aura takes part in a KO"]]
+          "stats":[["CASTING","Targeted"],["HEALING BOOST","40%"],["SPECIAL EFFECT","Provide healing to allies marked with Idol Aura; Reduce Ice Arts cooldown by 2s whenever a hero with Idol Aura takes part in a KO"]]
         },
         {
           "name":"ABSOLUTE ZERO",
@@ -3295,7 +3372,7 @@ window.OFFICIAL_STATS = {
           "key":"F",
           "type":"ability",
           "desc":"Boost Healing. Gain extra healing when healing others",
-          "stats":[["HEALING BOOST","10%"]]
+          "stats":[["HEALING BOOST","20%"]]
         },
         {
           "name":"ICED OUT DIAMOND",
@@ -3565,7 +3642,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Fire an energy thorn and regain one Life Orb after a critical hit or 0.3 Life Orbs after a non-critical hit.",
-          "stats":[["CASTING","Single-cast projectile with delayed impact"],["DAMAGE","55 damage per round"],["PROJECTILE SPEED","150m/s"],["DAMAGE FALLOFF","No falloff"],["FIRE RATE","2.5 rounds per second"],["AMMO","15"],["CRITICAL HIT","Yes"],["SPECIAL EFFECT","Critical hit generates 1 Life Orb; a non-critical hit generates 0.3 Life Orbs"]]
+          "stats":[["CASTING","Single-cast projectile with delayed impact"],["DAMAGE","55 damage per round"],["PROJECTILE SPEED","150m/s"],["DAMAGE FALLOFF","Falloff begins at 20m, decreasing to 85% at 40m"],["FIRE RATE","2.5 rounds per second"],["AMMO","15"],["CRITICAL HIT","Yes"],["SPECIAL EFFECT","Critical hit generates 1 Life Orb; a non-critical hit generates 0.3 Life Orbs"]]
         },
         {
           "name":"SOUL RESURGENCE",
@@ -3622,8 +3699,8 @@ window.OFFICIAL_STATS = {
           "name":"STAR BLOSSOM",
           "key":"mouse-right",
           "desc":"Base Effect: Recasting Healing Flower on a teammate with the effect enhances and spreads the healing aura.\nEnhanced Effect: When teaming up with Star-Lord, using Healing Flower on any teammate instantly triggers the enhanced Spell Field and healing effect.",
-          "base":[["HEALING FLOWER HEALING AMOUNT","10+Target's 3% Maximum Health/s"],["SPREAD SPELL FIELD RANGE","8m radius"],["SPREAD HEALING","7.5+Targe's 1.75% Maximum Health/s"],["ENHANCED HEAL BONUS HEALING","10+Target's 3.5% Maximum Health/s"],["SPREAD SPELL FIELD ONE-TIME HEALING","10, 15 when enhanced"],["SPECIAL EFFECT","When Star-Lord is selected as her Team-Up partner, enhance the healing output of Healing Flower from 10 + 2.5% of target's max Health/s to 15 + 3% of target's max Health/s"]],
-          "enhanced":[["SPECIAL EFFECT","Casting Healing Flower on any ally enhances and spreads the healing effect"],["SPECIAL EFFECT","When Star-Lord is selected as her Team-Up partner, enhance the healing output of Healing Flower from 10 + 2.5% of target's max Health/s to 15 + 3% of target's max Health/s"]]
+          "base":[["HEALING FLOWER HEALING AMOUNT","10+Target's 3% Maximum Health/s"],["SPREAD SPELL FIELD RANGE","8m radius"],["SPREAD HEALING","7.5+Targe's 1.75% Maximum Health/s"],["ENHANCED HEAL BONUS HEALING","10+Target's 3.5% Maximum Health/s"],["SPREAD SPELL FIELD ONE-TIME HEALING","10, 15 when enhanced"]],
+          "enhanced":[["SPECIAL EFFECT","Casting Healing Flower on any ally enhances and spreads the healing effect"]]
         },
         {
           "name":"VITALITY PACT",
@@ -3706,8 +3783,8 @@ window.OFFICIAL_STATS = {
           "name":"CLOBBERIN' RESEARCH DEPT.",
           "key":"C",
           "desc":"Base Effect: In brawler stance, Stretch Punch becomes a charged ability, firing a forward Brawling Punch. Hitting an enemy grants Bonus Health scaling with damage, and a full charge Launches hit enemies.\nEnhanced Effect: When teaming up with The Thing, while in the brawling stance, Distended Grip also becomes a charged ability, slamming down a Distended Hammer. Hitting enemies grants Bonus Health based on damage, and Launches enemies at full charge.",
-          "base":[["BRAWLING PUNCH DAMAGE","65, 100 when fully charged"],["TIME TO FULL CHARGE","0.75s"],["MAX HOLD TIME","0.75s"],["BONUS HEALTH CONVERSION RATE FROM DAMAGE","0.75"],["MAX BONUS HEALTH","75"]],
-          "enhanced":[["DISTENDED HAMMER COOLDOWN","3s"],["DISTENDED HAMMER DAMAGE","70, 100 when fully charged"],["TIME TO FULL CHARGE","1s"],["MAX HOLD TIME","1s"],["BONUS HEALTH CONVERSION RATE FROM DAMAGE","0.75"],["MAX BONUS HEALTH","75"]]
+          "base":[["BRAWLING PUNCH DAMAGE","65, 90 when fully charged"],["TIME TO FULL CHARGE","0.75s"],["MAX HOLD TIME","0.75s"],["BONUS HEALTH CONVERSION RATE FROM DAMAGE","0.75"],["MAX BONUS HEALTH","50"],["ATTACK RANGE","15m"]],
+          "enhanced":[["DISTENDED HAMMER COOLDOWN","3s"],["DISTENDED HAMMER DAMAGE","70, 90 when fully charged"],["TIME TO FULL CHARGE","1s"],["MAX HOLD TIME","1s"],["BONUS HEALTH CONVERSION RATE FROM DAMAGE","0.75"],["MAX BONUS HEALTH","50"],["ATTACK RANGE","15m"]]
         }
       ]
     },
@@ -3768,7 +3845,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-right",
           "type":"ability",
           "desc":"Launch forward a Moon Blade that can bounce between enemies and Ankhs, dealing damage to enemies",
-          "stats":[["CASTING","Projectile that fires in a straight trajectory"],["PROJECTILE SPEED","120m/s"],["DAMAGE","70"],["DAMAGE FALLOFF","Falloff begins at 30m, decreasing to 50% at 50m"],["MAXIMUM BOUNCE DISTANCE","7m"],["MAXIMUM NUMBER OF BOUNCES","3"],["DAMAGE FALLOFF PER BOUNCE","-30%"],["BONUS HEALTH","25, up to a max of 76 Bonus Health"],["CRITICAL HIT","Yes"],["COOLDOWN","6s"],["CHARGES","2"]]
+          "stats":[["CASTING","Projectile that fires in a straight trajectory"],["PROJECTILE SPEED","120m/s"],["DAMAGE","70"],["DAMAGE FALLOFF","Falloff begins at 30m, decreasing to 50% at 50m"],["MAXIMUM BOUNCE DISTANCE","7m"],["MAXIMUM NUMBER OF BOUNCES","3"],["DAMAGE FALLOFF PER BOUNCE","-30%"],["BONUS HEALTH","25, up to a max of 75 Bonus Health"],["CRITICAL HIT","Yes"],["COOLDOWN","6s"],["CHARGES","2"]]
         },
         {
           "name":"TRIPLE ECLIPSE",
@@ -3929,7 +4006,7 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Select a target location to teleport all nearby allies there one by one, granting them Damage Boost and Healing Over Time while creating a Smoke Domain at the destination. Cast again to teleport to and slash all enemies within the Smoke Domain, pulling them to your location.",
-          "stats":[["ENERGY COST","4500"],["MAXIMUM SELECT DISTANCE","30m"],["TELEPORT RANGE","20m radius"],["LANDING SPREAD RADIUS","Vanguards 4m / Duelists 2.5m / Strategists 0.75m"],["DAMAGE BOOST","20% for 10s"],["BONUS HEALTH","200; an additional 200 upon landing after teleportation"],["HEALING OVER TIME AMOUNT","50/sec for 10 seconds"],["ENEMY TELEPORT RANGE","15m radius"],["SECOND-STAGE DAMAGE","60"]]
+          "stats":[["ENERGY COST","4500"],["MAXIMUM SELECT DISTANCE","30m"],["TELEPORT RANGE","20m radius"],["LANDING SPREAD RADIUS","Vanguards 4m / Duelists 2.5m / Strategists 0.75m"],["DAMAGE BOOST","20% for 10s"],["BONUS HEALTH","200; an additional 200 upon landing after teleportation"],["HEALING OVER TIME AMOUNT","50/sec for 10 seconds"],["AREA OF EFFECT HEALING","70/S"],["ENEMY TELEPORT RANGE","15m radius"],["SECOND-STAGE DAMAGE","60"]]
         }
       ],
       "teamups":[
@@ -3941,10 +4018,10 @@ window.OFFICIAL_STATS = {
           "enhanced":[["DAMAGE","30"],["HEALING AMOUNT","30"],["RANGE","8m radius"]]
         },
         {
-          "name":"DEMON DISCIPLE",
+          "name":"HOPE & SOUL",
           "key":"passive",
           "desc":"Base Effect: Magik empowers Nightcrawler with Limbo's demonic magic. Each spatial warp (all 3 stages of Smoke Shift, both stages of Tandem Teleport, or the single stage of Swift Intervention) generates a spell field that damages enemies and heals allies.\nEnhanced Effect: When teaming up with Magik, every warp also coalesces demonic armor, granting Bonus Health.",
-          "base":[["DAMAGE","10"],["HEALING AMOUNT","40"],["RANGE","8m radius"]],
+          "base":[["DAMAGE","10"],["HEALING AMOUNT","30"],["RANGE","8m radius"]],
           "enhanced":[["BONUS HEALTH","25"]]
         }
       ]
@@ -3977,8 +4054,8 @@ window.OFFICIAL_STATS = {
           "name":"BIONIC SPIDER-NEST",
           "key":"shift",
           "type":"ability",
-          "desc":"Generate a Bionic Spider-Nest at a targeted area, periodically spawning Spider-Drones and creating Cyber-Webs. While in the Cyber-Web, Peni and allies gain Healing Over Time and a Movement Boost. Excess healing converts into Bonus Health. Spider-Drones inflict a Slow effect on hit, which can stack and refresh its effect period with multiple hits",
-          "stats":[["CASTING","Targeted"],["MAXIMUM DISTANCE","10m"],["SPIDER-NEST HEALTH","350"],["RANGE","12m spherical radius"],["DAMAGE","Each Spider-Drone inflicts 40 damage"],["COOLDOWN","15s"],["SPECIAL EFFECT","Two Spider-Drones are generated every 3s, slows hit enemies by 8% for 2s, each hit stacks the effect and resets the slow period, stacking up to 40%"]]
+          "desc":"Generate a Bionic Spider-Nest at a targeted area, periodically spawning Spider-Drones and creating Cyber-Webs. While in the Cyber-Web, Peni gains Healing Over Time and a Movement Boost. Excess healing converts into Bonus Health. Spider-Drones inflict a Slow effect on hit, which can stack and refresh its effect period with multiple hits",
+          "stats":[["CASTING","Targeted"],["MAXIMUM DISTANCE","10m"],["SPIDER-NEST HEALTH","300"],["RANGE","12m spherical radius"],["DAMAGE","Each Spider-Drone inflicts 40 damage"],["COOLDOWN","15s"],["SPECIAL EFFECT","Two Spider-Drones are generated every 3s, slows hit enemies by 8% for 2s, each hit stacks the effect and resets the slow period, stacking up to 40%"]]
         },
         {
           "name":"ARACHNO-MINE",
@@ -4005,8 +4082,8 @@ window.OFFICIAL_STATS = {
           "name":"CYBER-WEB SNARE",
           "key":"mouse-right",
           "type":"ability",
-          "desc":"Cast futuristic webbing that Immobilizes enemies or creates a Cyber-Web. While in the Cyber-Web, Peni and allies gain Healing Over Time and a Movement Boost. Excess healing converts into Bonus Health",
-          "stats":[["CASTING","Single-cast projectile with delayed impact"],["PROJECTILE SPEED","60 m/s"],["RANGE","3m spherical radius"],["DAMAGE","5"],["COOLDOWN","2 charges, with each charge taking 3s to recharge"],["SLOW RATE","30%"],["SLOW DURATION","1s"],["WEB-TRACER DURATION","5s"],["SPECIAL EFFECT 1","If an enemy with a Web-Tracer is hit by the snare again, they will be Immobilized for 0.7s"],["SPECIAL EFFECT 2","While trapped in the Cyber-Web, Peni Parker receives 25 healing per second. Any excess healing is converted into Bonus Health, up to a maximum of 150 Health, and grants a 25% Movement Boost"],["SPECIAL EFFECT 3","Allies in Peni's Cyber-Webs now receive the same Healing Over Time and a Movement Boost effects as her. Movement Boost for allies is 25%, Healing is 15/s. Ally excess healing converts into Bonus Health, up to 25"]]
+          "desc":"Cast futuristic webbing that Immobilizes enemies or creates a Cyber-Web. While in the Cyber-Web, Peni gains Healing Over Time and a Movement Boost. Excess healing converts into Bonus Health",
+          "stats":[["CASTING","Single-cast projectile with delayed impact"],["PROJECTILE SPEED","60 m/s"],["RANGE","3m spherical radius"],["DAMAGE","5"],["COOLDOWN","2 charges, with each charge taking 3s to recharge"],["SLOW RATE","30%"],["SLOW DURATION","1s"],["WEB-TRACER DURATION","5s"],["SPECIAL EFFECT 1","If an enemy with a Web-Tracer is hit by the snare again, they will be Immobilized for 0.7s"],["SPECIAL EFFECT 2","While trapped in the Cyber-Web, Peni Parker receives 25 healing per second. Any excess healing is converted into Bonus Health, up to a maximum of 150 Health, and grants a 25% Movement Boost"]]
         },
         {
           "name":"ARMORIZED SPIDER-NEST",
@@ -4035,7 +4112,7 @@ window.OFFICIAL_STATS = {
           "name":"ROCKET NETWORK",
           "key":"C",
           "desc":"Base Effect: Deploy an Armored Spider-Nestthat periodically drops Spider-Dronesand Armor Packsthat grant Bonus Health.\nEnhanced Effect: When teaming up with Rocket Raccoon, the Armored Spider-Nestpassively regenerates its own Health. Furthermore, Rocket's B.R.B.will generate Cyber-Webs, and spawn both Spider-Dronesand Arachno-Mines.",
-          "base":[["COOLDOWN","25s"],["SPIDER-NEST HEALTH","250"],["ARMOR PACK GENERATE INTERVAL","3s"],["BONUS HEALTH FROM ARMOR PACK","50"]],
+          "base":[["COOLDOWN","25s"],["SPIDER-NEST HEALTH","200"],["ARMOR PACK GENERATE INTERVAL","3s"],["BONUS HEALTH FROM ARMOR PACK","45"]],
           "enhanced":[["SPIDER-DRONE SELF HEALING","25"],["SPIDER-DRONE DAMAGE","40"],["SPIDER-DRONE GENERATE INTERVAL","8s"]]
         }
       ]
@@ -4097,8 +4174,8 @@ window.OFFICIAL_STATS = {
         {
           "name":"CIRCLE OF LIFE",
           "key":"mouse-right",
-          "desc":"Base Effect: Psionic Detonation is replaced by Phoenix Netherfire, applying a Telekinetic Mark to the targeted location. Upon hitting, it triggers an initial small explosion that briefly Stuns enemies, followed by two larger explosions that apply a Healing Reduction effect. Every single blast inflicts Sparks onto the enemies.\nEnhanced Effect: When teaming up with Hela, every blast in the sequence applies multiple stacks of Sparks to enemies caught within.",
-          "base":[["COOLDOWN","10s"],["FIRST SPELL FIELD DAMAGE","15"],["2ND & 3RD SPELL FIELD DAMAGE","20"],["STUN DURATION","0.3s"],["HEALING REDUCTION AMOUNT","40%"],["HEALING REDUCTION DURATION","3s"]],
+          "desc":"Base Effect: Psionic Detonation is replaced by Phoenix Netherfire, applying a Telekinetic Mark to the targeted location. Upon hitting, it triggers an initial small explosion that briefly Stuns enemies, followed by two larger explosions. Every single blast inflicts Sparks onto the enemies.\nEnhanced Effect: When teaming up with Hela, every blast in the sequence applies multiple stacks of Sparks to enemies caught within.",
+          "base":[["COOLDOWN","8s"],["FIRST SPELL FIELD DAMAGE","20"],["2ND & 3RD SPELL FIELD DAMAGE","20"],["STUN DURATION","0.3s"]],
           "enhanced":[["EMBER STACKS ADDED PER HIT","2"]]
         },
         {
@@ -4125,7 +4202,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Unleash bolts with psionic crossbows to damage enemies and reduce the cooldowns of all her abilities",
-          "stats":[["CASTING","Double projectile with spread"],["DAMAGE","12 damage per round"],["DAMAGE FALLOFF","Falloff begins at 8m, decreasing to 70% at 30m"],["BULLETS FIRED EACH CAST","4"],["CROSSHAIR SPREAD RADIUS (AT 10M)","0.2m"],["FIRE RATE","The firing interval between shots is 0.2s, with an interval of 0.6s between each round of shooting"],["AMMO","16"],["CRITICAL HIT","Yes"],["CRITICAL DAMAGE","150%"],["COOLDOWN REDUCTION ON HIT","0.3s per hit"]]
+          "stats":[["CASTING","Double projectile with spread"],["DAMAGE","11 damage per round"],["DAMAGE FALLOFF","Falloff begins at 8m, decreasing to 70% at 30m"],["BULLETS FIRED EACH CAST","4"],["CROSSHAIR SPREAD RADIUS (AT 10M)","0.2m"],["FIRE RATE","The firing interval between shots is 0.2s, with an interval of 0.6s between each round of shooting"],["AMMO","16"],["CRITICAL HIT","Yes"],["CRITICAL DAMAGE","150%"],["COOLDOWN REDUCTION ON HIT","0.3s per hit"]]
         },
         {
           "name":"DANCE OF THE BUTTERFLY",
@@ -4139,7 +4216,7 @@ window.OFFICIAL_STATS = {
           "key":"shift",
           "type":"ability",
           "desc":"Dash forward and slice through enemies along the path with psionic blades",
-          "stats":[["AVERAGE SPEED","43 m/s"],["MAXIMUM DISTANCE","12m"],["DAMAGE","50"],["COOLDOWN","12s"],["CHARGES","2"],["SPECIAL MECHANIC","Casting this ability will automatically recall the Wing Shurikens. The shurikens will first travel to Psylocke's starting position before returning to her"]]
+          "stats":[["AVERAGE SPEED","43 m/s"],["MAXIMUM DISTANCE","12m"],["DAMAGE","40"],["COOLDOWN","12s"],["CHARGES","2"],["SPECIAL MECHANIC","Casting this ability will automatically recall the Wing Shurikens. The shurikens will first travel to Psylocke's starting position before returning to her"]]
         },
         {
           "name":"PSYCHIC STEALTH",
@@ -4153,7 +4230,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-right",
           "type":"ability",
           "desc":"Launch a volley of psionic shurikens that stick to enemies, dealing damage and granting herself Bonus Health. Press again to recall the shurikens",
-          "stats":[["CASTING","Projectile that fires in a straight trajectory."],["NUMBER OF PROJECTILES","5"],["RECALL WINDOW","3s"],["BONUS HEALTH","10 bonus health per round"],["COOLDOWN","8s"],["SPECIAL MECHANIC","When the projectile is recalled, it will move 20s toward the crosshair before returning to Psylocke"],["Firing Phase",""],["DAMAGE","10 damage per round"],["PROJECTILE SPEED","120 m/s"],["SPREAD ANGLE","0.86°"],["MAXIMUM DISTANCE","25m"],["DAMAGE FALLOFF","Falloff begins at 15m, decreasing to 80% at 25m"],["Recall Phase",""],["DAMAGE","10 per hit"],["PROJECTILE SPEED","150 m/s"]]
+          "stats":[["CASTING","Projectile that fires in a straight trajectory."],["NUMBER OF PROJECTILES","5"],["RECALL WINDOW","3s"],["BONUS HEALTH","10 bonus health per round"],["COOLDOWN","8s"],["SPECIAL MECHANIC","When the projectile is recalled, it will move 20m toward the crosshair before returning to Psylocke"],["Firing Phase",""],["DAMAGE","10 damage per round"],["PROJECTILE SPEED","120 m/s"],["SPREAD ANGLE","0.86°"],["MAXIMUM DISTANCE","25m"],["DAMAGE FALLOFF","Falloff begins at 15m, decreasing to 80% at 25m"],["Recall Phase",""],["DAMAGE","10 per hit"],["PROJECTILE SPEED","150 m/s"]]
         },
         {
           "name":"LIGHT & DARK DARTS",
@@ -4195,14 +4272,14 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Fire energy projectiles that deal damage",
-          "stats":[["CASTING","Rapid-fire, delayed projectile"],["DAMAGE","16 damage per round"],["PROJECTILE SPEED","180 m/s"],["DAMAGE FALLOFF","Falloff begins at 15m, decreasing to 55% at 30m"],["FIRE RATE","12.05 rounds per second"],["AMMO","45"],["CRITICAL HIT","Yes"]]
+          "stats":[["CASTING","Rapid-fire, delayed projectile"],["DAMAGE","17 damage per round"],["PROJECTILE SPEED","180 m/s"],["DAMAGE FALLOFF","Falloff begins at 15m, decreasing to 55% at 30m"],["FIRE RATE","12.05 rounds per second"],["AMMO","45"],["CRITICAL HIT","Yes"]]
         },
         {
           "name":"REPAIR MODE",
           "key":"mouse-right",
           "type":"normal",
           "desc":"Shoot bouncing spheres to heal allies",
-          "stats":[["CASTING","Single-cast projectile with delayed impact that also generates a spell field"],["HEALING AMOUNT (ALLY)","50/s"],["ONE-TIME HEALING AMOUNT","50"],["HEALING AMOUNT (SELF)","20/s"],["PROJECTILE SPEED","80 m/s"],["RANGE","5m spherical radius"],["FIRE RATE","2 rounds per second"],["AMMO","8"],["DURATION","5s"],["SPECIAL EFFECT","One-time healing for allies when projectile hits them，Bouncing Spheres will bounce off surfaces upon contact, with a maximum of 10 bounces. When they approach injured allies, their speed will reduce"],["PROJECTILE SPEED REDUCTION","7 m/s"]]
+          "stats":[["CASTING","Single-cast projectile with delayed impact that also generates a spell field"],["HEALING AMOUNT (ALLY)","50/s"],["ONE-TIME HEALING AMOUNT","50"],["HEALING AMOUNT (SELF)","20/s"],["PROJECTILE SPEED","80 m/s"],["RANGE","5m spherical radius"],["FIRE RATE","2 rounds per second"],["AMMO","10"],["DURATION","5s"],["SPECIAL EFFECT","One-time healing for allies when projectile hits them，Bouncing Spheres will bounce off surfaces upon contact, with a maximum of 10 bounces. When they approach injured allies, their speed will reduce"],["PROJECTILE SPEED REDUCTION","7 m/s"]]
         },
         {
           "name":"C.Y.A.",
@@ -4307,14 +4384,14 @@ window.OFFICIAL_STATS = {
           "key":"shift",
           "type":"ability",
           "desc":"Dash forward. Press again to unleash a burst of Chronovium Power, dealing continuous damage to nearby foes; after a delay, the energy retracts, pulling all enemies towards Rogue",
-          "stats":[["DASH DISTANCE","10m"],["DASH DAMAGE","30"],["SPECIAL EFFECT","Launch up enemies hit"],["SPREADING SPELL FIELD RANGE","Cylindrical Spell Field with a height of 3m, whose radius will expand to 8m after 0.8s"],["SPREADING SPELL FIELD DAMAGE","40/s"],["RETRIEVE SPELL FIELD DAMAGE","30"],["COOLDOWN","10s"]]
+          "stats":[["DASH DISTANCE","10m"],["DASH DAMAGE","30"],["SPREADING SPELL FIELD RANGE","Cylindrical Spell Field with a height of 3m, whose radius will expand to 8m after 0.8s"],["SPREADING SPELL FIELD DAMAGE","40/s"],["RETRIEVE SPELL FIELD DAMAGE","30"],["COOLDOWN","10s"]]
         },
         {
           "name":"ABILITY ABSORPTION",
           "key":"F",
           "type":"ability",
           "desc":"Dash forward to knock down your target and absorb their energy; after absorbing, replace Ability Absorption with one of their abilities or refresh Fatal Attraction. Also absorb Health and stats based on their role",
-          "stats":[["DASH DISTANCE","8m"],["SPECIAL EFFECT","Knock down the target. Rogue becomes Unstoppable during the absorption."],["ABSORPTION DAMAGE OVER TIME","30/s"],["ABSORPTION HEALING OVER TIME","60/s"],["ABSORBED ABILITY DURATION","10s"],["BOOST FROM VANGUARD ABILITY ABSORPTION","150 Maximum Health"],["DEBUFF TO THE VANGUARD ABSORPTION TARGET","Reduce 20 Maximum Health"],["BOOST FROM DUELIST ABILITY ABSORPTION","20% Damage Boost"],["DEBUFF TO THE DUELIST ABSORPTION TARGET","Reduce 3% damage dealt"],["BOOST FROM STRATEGIST ABILITY ABSORPTION","Self healing 20/s"],["DEBUFF TO THE STRATEGIST ABSORPTION TARGET","Reduce 4% healing dealt"],["ABSORPTION PROCESS","0.75s"],["SPECIAL EFFECT","After absorbing, replace Ability Absorption with one of their abilities or refresh Fatal Attraction."],["COOLDOWN","25s"]]
+          "stats":[["DASH DISTANCE","8m"],["SPECIAL EFFECT","Knock down the target. Rogue becomes Unstoppable during the absorption."],["ABSORPTION DAMAGE OVER TIME","30/s"],["ABSORPTION HEALING OVER TIME","60/s"],["ABSORBED ABILITY DURATION","10s"],["BOOST FROM VANGUARD ABILITY ABSORPTION","150 Maximum Health"],["BOOST FROM DUELIST ABILITY ABSORPTION","20% Damage Boost"],["BOOST FROM STRATEGIST ABILITY ABSORPTION","Self healing 20/s"],["ABSORPTION PROCESS","0.75s"],["SPECIAL EFFECT","After absorbing, replace Ability Absorption with one of their abilities or refresh Fatal Attraction."],["COOLDOWN","25s"]]
         },
         {
           "name":"HEARTBREAKER",
@@ -4383,7 +4460,7 @@ window.OFFICIAL_STATS = {
           "name":"DARK SEAL",
           "key":"E",
           "type":"ability",
-          "desc":"Land a hit on a target or the scene, or press {Ability1} again to generate a Force Field. The initial explosion Stuns enemies within range, while continuing to apply a Slow effect for the remaining duration. Continuously inflicts Chaos Marks on enemies within range",
+          "desc":"Land a hit on a target or the scene, or press again to generate a Force Field. The initial explosion Stuns enemies within range, while continuing to apply a Slow effect for the remaining duration. Continuously inflicts Chaos Marks on enemies within range",
           "stats":[["CASTING","Straight-line projectile that generates a spell field upon impact"],["PROJECTILE SPEED","60 m/s"],["SPELL FIELD GENERATION DELAY","0.8s"],["RANGE","3m spherical radius"],["SPELL FIELD DURATION","4.5s"],["DETECTION INTERVAL","1.25s"],["STUN DURATION PER DETECTION","0.5s"],["COOLDOWN","12s"],["DAMAGE","20/s"],["SLOW RATE","30%"]]
         },
         {
@@ -4434,7 +4511,7 @@ window.OFFICIAL_STATS = {
           "name":"HEX FIREWORKS",
           "key":"E",
           "desc":"Base Effect: Infuse firework energy into the Dark Seal forcefield, turning it into a Plasmoid Seal, allowing for a secondary blast. After expanding the Plasmoid Seal, pressing the {Ability1} key again while it persists will detonate the fireworks, dealing damage and inflicting Vulnerability.\nEnhanced Effect: When teaming up with Jubilee, Scarlet Witch receives constant healing from the firework energy while using Mystic Projection.",
-          "base":[["COOLDOWN","12s"],["EXPLOSION DAMAGE","52"],["VULNERABILITY","15%"],["VULNERABILITY DURATION","2s"],["EXPLOSION RANGE","6m spherical radius"]],
+          "base":[["COOLDOWN","12s"],["EXPLOSION DAMAGE","46"],["VULNERABILITY","15%"],["VULNERABILITY DURATION","2s"],["EXPLOSION RANGE","6m spherical radius"]],
           "enhanced":[["HEALING AMOUNT","4.2/hit, 10 times per second"]]
         }
       ]
@@ -4609,7 +4686,7 @@ window.OFFICIAL_STATS = {
           "name":"ESU ALUMNUS",
           "key":"C",
           "desc":"Base Effect: Spider-Man gives Squirrel Girl a web bomb. She can launch it to unleash an explosion upon contact with the environment or an enemy, briefly Slowing and damaging enemies caught in the blast.\nEnhanced Effect: When teaming up with Spider-Man, Squirrel Girl receives more Web Fluid. After throwing Webbed Acorn, viscous web fluid coats the ground alongside the explosion, leaving behind a sticky Web Area. Enemies within suffer a continuous Slow that scales into a Stun if they linger too long.",
-          "base":[["COOLDOWN","20s"],["SPELL FIELD RANGE","4m spherical radius"],["SPELL FIELD DAMAGE","65"],["SLOW DURATION","3s"],["SLOW RATE","35%"]],
+          "base":[["COOLDOWN","20s"],["SPELL FIELD RANGE","4m spherical radius"],["SPELL FIELD DAMAGE","65"],["SLOW DURATION","2s"],["SLOW RATE","35%"]],
           "enhanced":[["WEB AREA RANGE","4m spherical radius"],["WEB AREA DAMAGE","2.5/hit, 10 times per second"],["WEB AREA DURATION","3s"],["SPECIAL EFFECT","Stunned after remaining in the web zone for 2s"]]
         }
       ]
@@ -4629,7 +4706,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Shoot enemies with dual Element Guns",
-          "stats":[["CASTING","Rapid-fire shots with spread."],["DAMAGE","6.5 damage per round"],["DAMAGE FALLOFF","Falloff begins at 10m, decreasing to 60% at 25m"],["CROSSHAIR SPREAD RADIUS (AT 10M)","After 2 consecutive shots, the spread increases to 0.15m; after 5 consecutive shots, the spread expands to 0.24m"],["FIRE RATE","40 rounds per second"],["AMMO","50"],["CRITICAL HIT","Yes"]]
+          "stats":[["CASTING","Rapid-fire shots with spread."],["DAMAGE","6.5 damage per round"],["DAMAGE FALLOFF","Falloff begins at 10m, decreasing to 60% at 25m"],["CROSSHAIR SPREAD RADIUS (AT 10M)","After 2 consecutive shots, the spread increases to 0.15m; after 5 consecutive shots, the spread expands to 0.2m"],["FIRE RATE","40 rounds per second"],["AMMO","50"],["CRITICAL HIT","Yes"]]
         },
         {
           "name":"GALACTIC LEGEND",
@@ -4650,7 +4727,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"Fire a frenzy of shots, causing damage to enemies within range.",
-          "stats":[["CASTING","Spherical Spell Field"],["DURATION","3s"],["RANGE","8m spherical radius"],["ATTACK INTERVAL","0.1 per hit"],["DAMAGE","8 damage per hit"],["DAMAGE FALLOFF","Falloff begins at 4m, decreasing to 80% at 8m"],["COOLDOWN","8s"]]
+          "stats":[["CASTING","Spherical Spell Field"],["DURATION","3s"],["RANGE","8m spherical radius"],["ATTACK INTERVAL","0.1 per hit"],["DAMAGE","8 damage per hit"],["DAMAGE FALLOFF","Falloff begins at 4m, decreasing to 80% at 8m"],["COOLDOWN","12s"],["DAMAGE REDUCTION","40%"]]
         },
         {
           "name":"STELLAR SHIFT",
@@ -4672,7 +4749,7 @@ window.OFFICIAL_STATS = {
           "name":"FLORA MUNITIONS",
           "key":"C",
           "desc":"Gain a new ability to toss Twisted Thorn Seeds forward. Upon landing, they rapidly Sprout and take root, generating Thorn Snares around the area. Enemies stepping on a snare take damage and suffer a Root effect.\nEnhanced Effect: When teaming up with Groot, the number of Thorn Snares deployed increases, and the damage dealt when an enemy steps on them is boosted.",
-          "base":[["COOLDOWN","15s"],["TRAPS GENERATED","5"],["TRAP GENERATION DELAY","1"],["TRAP DURATION","4"],["IMPRISON DURATION","0.8s"],["DAMAGE","30 each"]],
+          "base":[["COOLDOWN","12s"],["TRAPS GENERATED","5"],["TRAP GENERATION DELAY","1"],["TRAP DURATION","4"],["IMPRISON DURATION","0.8s"],["DAMAGE","30 each"]],
           "enhanced":[["TRAPS GENERATED","8"],["DAMAGE","45 each"]]
         },
         {
@@ -4789,8 +4866,8 @@ window.OFFICIAL_STATS = {
           "name":"ABYSSAL VEIL",
           "key":"E",
           "type":"ability",
-          "desc":"Throw a dark magic sphere that generates a Veil upon landing. Accursed Pistols shots passing through it generate more Demonic Energy and bullets from Leaded Transformation gain increased Lifesteal. Enemy projectiles passing through suffer reduced damage and healing output. Enemies who pass through the Veil take damage and are Blinded",
-          "stats":[["COOLDOWN","10s"],["SUMMON DURATION","6s"],["VEIL SIZE","Width: 8m, Height: 3.5m."],["DAMAGE REDUCTION","20%"],["HEALING REDUCTION","20%"],["LEADED TRANSFORMATION LIFESTEAL RATIO","10%"],["ENERGY GAIN INCREASED PER ACCURSED PISTOLS HIT","0.75"],["BLIND DURATION","1s"],["DAMAGE","60.00"]]
+          "desc":"Throw a dark magic sphere that generates a Veil upon landing. Accursed Pistols shots passing through it generate more Demonic Energy and bullets from Leaded Transformation gain increased Lifesteal. Enemy projectiles passing through suffer reduced damage and healing output. Enemies who pass through the Veil take damage",
+          "stats":[["COOLDOWN","10s"],["SUMMON DURATION","6s"],["VEIL SIZE","Width: 8m, Height: 3.5m."],["DAMAGE REDUCTION","20%"],["HEALING REDUCTION","20%"],["LEADED TRANSFORMATION LIFESTEAL RATIO","10%"],["ENERGY GAIN INCREASED PER ACCURSED PISTOLS HIT","0.75"],["DAMAGE","60.00"]]
         },
         {
           "name":"VOID WALK",
@@ -4825,8 +4902,8 @@ window.OFFICIAL_STATS = {
         {
           "name":"NEW MOON'S SHADOW",
           "key":"E",
-          "desc":"Base Effect: Enhances Abyssal Veil into a Lunar Barrier that blocks projectiles. Upon breaking, it detonates, damaging enemies and applying Damage and Healing Reduction. Enemies passing through take damage and are briefly Blinded.\nEnhanced Effect: When teaming up with Moon Knight, the Lunar Barrier has greater shield value, and The Hood's attacks that pass through it gain a bounce effect",
-          "base":[["SUMMONS' HEALTH","200"],["EXPLOSION DAMAGE","30"],["DAMAGE REDUCTION","35%"],["HEALING REDUCTION","35%"],["EXPLOSION RANGE","8m spherical radius"]],
+          "desc":"Base Effect: Enhances Abyssal Veil into a Lunar Barrier that blocks projectiles. Upon breaking, it detonates, damaging enemies. Enemies passing through take damage.\nEnhanced Effect: When teaming up with Moon Knight, the Lunar Barrier has greater shield value, and The Hood's attacks that pass through it gain a bounce effect",
+          "base":[["SUMMONS' HEALTH","200"],["EXPLOSION DAMAGE","30"],["EXPLOSION RANGE","8m spherical radius"]],
           "enhanced":[["SUMMONS' HEALTH","300"],["MAX BOUNCE DISTANCE","6m"],["MAX NUMBER OF BOUNCES","3"],["DAMAGE FALLOFF PER BOUNCE","50%"]]
         }
       ]
@@ -4846,7 +4923,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Fire at enemies with Adjudication, his Automatic Rifle",
-          "stats":[["CASTING","Rapid-fire projectile"],["DAMAGE","19 damage per round"],["DAMAGE FALLOFF","Falloff begins at 20m, decreasing to 85% at 40m"],["CROSSHAIR SPREAD RADIUS (AT 10M)","Up to a 0.075m radius."],["FIRE RATE","10 rounds per second"],["AMMO","40"],["CRITICAL HIT","Yes"]]
+          "stats":[["CASTING","Rapid-fire projectile"],["DAMAGE","20 damage per round"],["DAMAGE FALLOFF","Falloff begins at 20m, decreasing to 85% at 40m"],["CROSSHAIR SPREAD RADIUS (AT 10M)","Up to a 0.075m radius."],["FIRE RATE","10 rounds per second"],["AMMO","40"],["CRITICAL HIT","Yes"]]
         },
         {
           "name":"DELIVERANCE",
@@ -4860,7 +4937,7 @@ window.OFFICIAL_STATS = {
           "key":"Q",
           "type":"ability",
           "desc":"Unleash two Gatling guns and missiles to attack enemies",
-          "stats":[["CASTING","Rapid-fire projectiles that hit instantly and have a tracking trajectory"],["DURATION","10s"],["SLOW RATE WHILE IDLING","-10%"],["SLOW RATE WHILE SHOOTING","-30%"],["ENERGY COST","3400"],["Gatling Gun",""],["DAMAGE","8 damage per round"],["DAMAGE FALLOFF","Falloff begins at 20m, decreasing to 70% at 40m"],["CROSSHAIR SPREAD RADIUS (AT 10M)","Start with a spread radius of 0.6m, which reduces to 0.3m after 50 shots, and further decreases to 0.15m after 100 shots"],["FIRE RATE","33.33 rounds per second"],["AMMO","Infinite"],["CRITICAL HIT","Yes"],["Shoulder-mounted Missiles",""],["PROJECTILE SPEED","60 m/s"],["DAMAGE","50"],["INTERVAL BETWEEN VOLLEYS","3s"],["INTERVAL BETWEEN MISSILES","0.3s"],["MAXIMUM NUMBER OF MISSILES PER VOLLEY","8"],["MAXIMUM NUMBER OF LOCKED-ON MISSILES PER TARGET","3"],["MAXIMUM LOCKING DISTANCE","40m"]]
+          "stats":[["CASTING","Rapid-fire projectiles that hit instantly and have a tracking trajectory"],["DURATION","10s"],["SLOW RATE WHILE SHOOTING","-30%"],["ENERGY COST","3400"],["Gatling Gun",""],["DAMAGE","8 damage per round"],["DAMAGE FALLOFF","Falloff begins at 20m, decreasing to 70% at 40m"],["CROSSHAIR SPREAD RADIUS (AT 10M)","Start with a spread radius of 0.6m, which reduces to 0.3m after 50 shots, and further decreases to 0.15m after 100 shots"],["FIRE RATE","33.33 rounds per second"],["AMMO","Infinite"],["CRITICAL HIT","Yes"],["Shoulder-mounted Missiles",""],["PROJECTILE SPEED","60 m/s"],["DAMAGE","50"],["INTERVAL BETWEEN VOLLEYS","3s"],["INTERVAL BETWEEN MISSILES","0.3s"],["MAXIMUM NUMBER OF MISSILES PER VOLLEY","8"],["MAXIMUM NUMBER OF LOCKED-ON MISSILES PER TARGET","3"],["MAXIMUM LOCKING DISTANCE","40m"]]
         },
         {
           "name":"VANTAGE CONNECTION",
@@ -4917,7 +4994,7 @@ window.OFFICIAL_STATS = {
           "name":"BESTIAL HUNT",
           "key":"passive",
           "desc":"Base Effect: Shoot piercing bullets that carry a Damage Boost effect.\nEnhanced Effect: When teaming up with Daredevil, the bullets break enemy summoned walls and shields more quickly.",
-          "base":[["ADJUDICATION PIERCING BEAM DAMAGE","20 damage per round"],["DELIVERANCE PIERCING BEAM DAMAGE","10 damage per round"]],
+          "base":[["ADJUDICATION PIERCING BEAM DAMAGE","21 damage per round"],["DELIVERANCE PIERCING BEAM DAMAGE","10 damage per round"]],
           "enhanced":[["BONUS DAMAGE TO BARRIERS","40%"]]
         },
         {
@@ -5033,7 +5110,7 @@ window.OFFICIAL_STATS = {
       "variants":[
         {
           "name":"Thor",
-          "stats":[["HEALTH","300+300 Regenerative Shield"],["MOVEMENT SPEED","6.5 m/s"]]
+          "stats":[["HEALTH","325+300 Regenerative Shield"],["MOVEMENT SPEED","6.5 m/s"]]
         }
       ],
       "skills":[
@@ -5063,7 +5140,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"Summon lightning that restores Thorforce based on the number of hit enemies",
-          "stats":[["CASTING","Persistent Spell Field"],["RANGE","5m spherical radius"],["MAXIMUM DURATION","4s"],["DAMAGE","Deal 40 damage when enemies cross the boundaries"],["COOLDOWN","12s"],["SPECIAL EFFECT","For each enemy within the spell area, 1 point of Thorforce is restored. Enemies that cross the boundary will be Slowed by 30%, Enemies that cross the boundary will receive an additional debuff that restricts aerial abilities for 2s."]]
+          "stats":[["CASTING","Persistent Spell Field"],["RANGE","5m spherical radius"],["MAXIMUM DURATION","4s"],["DAMAGE","Deal 50 damage when enemies cross the boundaries"],["COOLDOWN","12s"],["SPECIAL EFFECT","For each enemy within the spell area, 1 point of Thorforce is restored. Enemies that cross the boundary will be Slowed by 30%, Enemies that cross the boundary will receive an additional debuff that restricts aerial abilities for 2s."]]
         },
         {
           "name":"AWAKENING RUNE",
@@ -5105,8 +5182,8 @@ window.OFFICIAL_STATS = {
         {
           "name":"DIVINE ARMORY",
           "key":"C",
-          "desc":"Base Effect: Hurl a Thunder Spear that restores Thorforce for each enemy struck. Afterward, Thor canleap to the spear's explosion point, dealing a second wave of damage to all enemies within range.\nEnhanced Effect: When teaming up with Angela, leaping to the Thunder Spear grants Bonus Health.",
-          "base":[["COOLDOWN","20s"],["THUNDER SPEAR SPELL FIELD DAMAGE","30"],["THUNDER SPEAR SPELL FIELD RANGE","5m spherical radius"],["GROUND SLAM DAMAGE","45"],["GROUND SLAM DAMAGE RANGE","5m spherical radius"]],
+          "desc":"Base Effect: Hurl a Thunder Spear that restores Thorforce for each enemy struck. Afterward, Thor can leap to the spear's explosion point, dealing a second wave of damage to all enemies within range.\nEnhanced Effect: When teaming up with Angela, leaping to the Thunder Spear grants Bonus Health.",
+          "base":[["COOLDOWN","15s"],["THUNDER SPEAR SPELL FIELD DAMAGE","30"],["THUNDER SPEAR SPELL FIELD RANGE","5m spherical radius"],["GROUND SLAM DAMAGE","45"],["GROUND SLAM DAMAGE RANGE","5m spherical radius"]],
           "enhanced":[["BONUS HEALTH","100"]]
         }
       ]
@@ -5284,14 +5361,14 @@ window.OFFICIAL_STATS = {
           "key":"mouse-left",
           "type":"normal",
           "desc":"Fire a Fox Marble forward that bounces off terrain or heroes, then homes in on nearby heroes. It damages enemies, heals allies, and restores Spirit Tail energy",
-          "stats":[["PROJECTILE SPEED","120m/s"],["BOUNCE PROJECTILE SPEED","80m/s"],["MAXIMUM DISTANCE","35m"],["BOUNCE PROJECTILE MAX DISTANCE","6m"],["HEALING AMOUNT","Direct hit: 55 per round; bounce hit: 40 per round"],["DAMAGE","Direct hit: 40 per round; bounce hit: 25 per round"],["FIRE RATE","0.45s per round"]]
+          "stats":[["PROJECTILE SPEED","120m/s"],["BOUNCE PROJECTILE SPEED","100m/s"],["MAXIMUM DISTANCE","40m"],["BOUNCE PROJECTILE MAX DISTANCE","6m"],["HEALING AMOUNT","Direct hit: 55 per round; bounce hit: 40 per round"],["DAMAGE","Direct hit: 40 per round; bounce hit: 25 per round"],["FIRE RATE","0.45s per round"]]
         },
         {
           "name":"CLAW STRIKE",
           "key":"mouse-left",
           "type":"normal",
           "desc":"While Awakened, slash forward with a flurry of attacks",
-          "stats":[["ATTACK INTERVAL","0.45s per use"],["DAMAGE","40 per hit"],["ATTACK RANGE","4m"]]
+          "stats":[["ATTACK INTERVAL","0.45s per use"],["DAMAGE","40 per hit"],["ATTACK RANGE","5m"]]
         },
         {
           "name":"SPECTRAL SURGE",
@@ -5305,7 +5382,7 @@ window.OFFICIAL_STATS = {
           "key":"E",
           "type":"ability",
           "desc":"Enter Awakened state, transforming Spirit Tails into physical tails. While active, continuously drain Spirit Tail energy and heal nearby allies. Striking enemies provides additional area healing",
-          "stats":[["COOLDOWN","15s"],["ATTACK GENERATED HEALING SPELL FIELD RANGE","10m radius spherical spell field"],["HEALING AMOUNT","40 per hit"],["HEALING SPELL FIELD THAT SURROUNDS THE CASTER","10m radius spherical spell field"],["HEALING AMOUNT","25/s"],["ABILITY DURATION","Base duration: 8s; each Spirit Tail extends the duration by 2s, up to a maximum of 12s"]]
+          "stats":[["COOLDOWN","12s"],["ATTACK GENERATED HEALING SPELL FIELD RANGE","10m radius spherical spell field"],["HEALING AMOUNT","25 per hit"],["HEALING SPELL FIELD THAT SURROUNDS THE CASTER","10m radius spherical spell field"],["HEALING AMOUNT","40/s"],["ABILITY DURATION","Base duration: 8s; each Spirit Tail extends the duration by 2s, up to a maximum of 12s"]]
         },
         {
           "name":"SPIRIT SANCTUARY",
@@ -5361,7 +5438,7 @@ window.OFFICIAL_STATS = {
           "key":"mouse-right",
           "type":"ability",
           "desc":"In Kumiho Form, select an ally to grant Continuous Healing, Unstoppable, and Life-Steal for a short time",
-          "stats":[["MAXIMUM SELECT DISTANCE","50m"],["HEALING OVER TIME AMOUNT","40/s"],["UNSTOPPABLE STATE DURATION","3s"],["LIFE-STEAL RATIO","0.25"],["COOLDOWN","2s"]]
+          "stats":[["MAXIMUM SELECT DISTANCE","50m"],["HEALING OVER TIME AMOUNT","60/s"],["UNSTOPPABLE STATE DURATION","3s"],["LIFE-STEAL RATIO","0.25"],["COOLDOWN","2s"]]
         }
       ],
       "teamups":[
@@ -5376,8 +5453,8 @@ window.OFFICIAL_STATS = {
           "name":"PSIONIC FOX",
           "key":"passive",
           "desc":"Base Effect: Activating Fox Form Awakening no longer consumes Spirit Tail energy, and grants the maximum possible duration immediately upon use.\nEnhanced Effect: When teaming up with Psylocke, the cooldown for Fox Form Awakening is drastically reduced.",
-          "base":[["FOX FORM AWAKENING CD","15s"],["DURATION","12s"]],
-          "enhanced":[["FOX FORM AWAKENING CD","12s"]]
+          "base":[["FOX FORM AWAKENING CD","12s"],["DURATION","12s"]],
+          "enhanced":[["FOX FORM AWAKENING CD","9s"]]
         }
       ]
     },
@@ -5431,7 +5508,7 @@ window.OFFICIAL_STATS = {
           "key":"passive",
           "type":"ability",
           "desc":"Roterstern reloads automatically while the bionic arm is in action, granting Bonus Health to the Winter Soldier",
-          "stats":[["BONUS HEALTH (SELF)","40 (Bionic Hook & Tainted Voltage), 50 (Trooper's Fist, Kraken Impact)"]]
+          "stats":[["BONUS HEALTH (SELF)","40 (Bionic Hook & Tainted Voltage), 50 (Trooper's Fist, Kraken Impact)"],["MAX BONUS HEALTH","100"]]
         },
         {
           "name":"STELLAR IMPACT",

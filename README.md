@@ -179,8 +179,11 @@ plus the [Season 11 balance post](https://www.marvelrivals.com/balancepost/20261
 **as of November 11, 2026**. That covers The Hood's loadouts, Gorr the God
 Butcher (Season 10) and the Season 10–11 team-up reworks.
 
-**Nightcrawler** (Season 11 Strategist) is in both tools with his official
-numbers and team-ups: Protective Siblings (Rogue) and Demon Disciple (Magik).
+**Nightcrawler** (Season 11 Strategist) and **Dracula** (Season 11.5 Vanguard)
+are in both tools with their official numbers and team-ups: Nightcrawler's
+Protective Siblings (Rogue) and Hope & Soul (Magik); Dracula's Vampiric Verses
+(Doctor Strange) and Feast of Fangs (Wolverine). Numbers include the
+2026-12-08 Season 11.5 balance post.
 The data is one plainly-formatted `RAW` array at the top of the file's script.
 
 ### Refreshing the data

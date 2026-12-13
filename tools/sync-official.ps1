@@ -48,29 +48,9 @@ $Base = 'https://www.marvelrivals.com/heroes'
 #   unless = apply only if the site's current text does NOT contain this
 #   base / enh / append = replacement text, or text appended to base
 # ---------------------------------------------------------------------------
-$Overrides = @(
-  # Season 10 (2026-09-08 balance post) + Season 11 (2026-11-10): Charm and self-cleanse removed
-  @{ hero='Luna Snow'; tu='Atlas Bond'; when='Charms';
-     base='Unleash a spirit fox forward that damages enemies while healing any allies in its path.' }
-  @{ hero='Luna Snow'; tu='Atlas Bond'; when='self-cleanse';
-     enh='When teaming up with White Fox, the spirit fox automatically returns after reaching its maximum distance.' }
-  # Season 10: Black Panther team-up now feeds Fortune
-  @{ hero='Black Cat'; tu='Feline Alliance'; unless='Fortune';
-     append='Each enemy hit by the explosion grants Fortune.' }
-  # Season 11: new / changed team-up effects
-  @{ hero='Black Widow'; tu='Allied Agents'; unless='Bonus Health';
-     append='Black Widow also gains Bonus Health from a portion of the damage dealt while Focused.' }
-  @{ hero='Groot'; tu='Wild Wall'; unless='Flora Colossus';
-     append='The Wild Wall is also affected by the Flora Colossus passive, just like Thornlash Wall.' }
-  @{ hero='Cloak & Dagger'; tu='Oblivion Shroud'; unless='Launch';
-     append='The veils also Launch back enemies hit along their path.' }
-  @{ hero='Elsa Bloodstone'; tu='Prehistoric Trap'; when='two Smoky Snares';
-     enh='When teaming up with Devil Dinosaur, the cooldown of Smoky Snare is reduced.' }
-  @{ hero='Loki'; tu='Vibrant Vitality'; when='granting a Damage Boost';
-     base="Empowers Regeneration Domain, expanding the rune field's radius from 5m to 6.5m." }
-  @{ hero='Loki'; tu="Villain's Illusion"; unless='Devious Exchange';
-     append='Whenever one of his illusions is destroyed, Doppelganger and Devious Exchange gain 1s of cooldown reduction.' }
-)
+# (Season 11 balance-post wording used to live here while the hero pages lagged
+#  behind; the official pages have caught up, so no overrides are needed now.)
+$Overrides = @()
 
 function Get-Page([string]$url) {
   $r = Invoke-WebRequest -Uri $url -UserAgent $UA -UseBasicParsing

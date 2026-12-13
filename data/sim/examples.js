@@ -39,11 +39,11 @@ SIM_DEF({
   "speed": 6,
   "actions": [
     { "id": "lmb", "name": "Psionic Crossbow", "kind": "weapon", "use": "always",
-      "aim": "projectile", "cycle": 0.8, "pellets": 4, "dmg": 12, "crit": true, "critMult": 1.5,
+      "aim": "projectile", "cycle": 0.8, "pellets": 4, "dmg": 11, "crit": true, "critMult": 1.5,
       "falloff": [8, 30, 0.7], "ammo": 16, "reload": 1.5, "range": 30,
       "onHit": [ { "t": "cdr", "sec": 0.3, "action": "all" } ] },
     { "id": "shift", "name": "Psi-Blade Dash", "kind": "cast", "use": "engage|targetHp<0.35", "cd": 12, "charges": 2,
-      "aim": "melee", "dmg": 50, "targets": "all", "range": 12 },
+      "aim": "melee", "dmg": 40, "targets": "all", "range": 12 },
     { "id": "rmb", "name": "Wing Shurikens", "kind": "cast", "use": "engage|cd", "cd": 8,
       "aim": "projectile", "pellets": 5, "dmg": 20, "falloff": [15, 25, 0.8], "range": 25,
       "onHit": [ { "t": "bonus", "amt": 10, "to": "self" } ] },
@@ -60,5 +60,5 @@ SIM_DEF({
       "onCast": [ { "t": "untargetable", "dur": 1.5, "to": "self" } ],
       "enhanced": { "partner": "Cloak & Dagger" } }
   ],
-  "notes": "Official page (S10.5 build); no S11 changes. Health '150+100 Regenerative Shield' -> hp 150, shield 100. Crossbow: 4 bolts x 12 per round with 0.2s between the two shots and 0.6s between rounds, read as 48 damage per 0.8s volley (16 ammo = 4 volleys); crit 150% per page; reload 1.5s assumed. Crossbow hits refund 0.3s on all cooldowns. Wing Shurikens: 5 shurikens x (10 out + 10 recall) folded into 5 pellets of 20; 10 Bonus Health per shuriken landed. Psychic Stealth: 2s untargetable (she flickers when hit; treated as untargetable). Ult slashes 160 every 0.5s for 4s at enemies in 10m (auto-targets). Mental Projection: illusion mimics 15% damage for ~3s while she stealths briefly; swap (enhanced) is mobility, not modelled. Light & Dark Darts: ring of 30 dmg darts, 20 self-heal per hit, brief re-stealth in the Shadow Domain."
+  "notes": "Official page (S10.5 build); no S11 changes. Health '150+100 Regenerative Shield' -> hp 150, shield 100. Crossbow: 4 bolts x 12 per round with 0.2s between the two shots and 0.6s between rounds, read as 48 damage per 0.8s volley (16 ammo = 4 volleys); crit 150% per page; reload 1.5s assumed. Crossbow hits refund 0.3s on all cooldowns. Wing Shurikens: 5 shurikens x (10 out + 10 recall) folded into 5 pellets of 20; 10 Bonus Health per shuriken landed. Psychic Stealth: 2s untargetable (she flickers when hit; treated as untargetable). Ult slashes 160 every 0.5s for 4s at enemies in 10m (auto-targets). Mental Projection: illusion mimics 15% damage for ~3s while she stealths briefly; swap (enhanced) is mobility, not modelled. Light & Dark Darts: ring of 30 dmg darts, 20 self-heal per hit, brief re-stealth in the Shadow Domain. Season 11.5 (2026-12-08): Psionic Crossbow 12 -> 11 per bolt (44 per 0.8s volley); Psi-Blade Dash 50 -> 40."
 });

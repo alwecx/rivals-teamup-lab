@@ -1,0 +1,47 @@
+/* Sim models: Vanguards C (Dracula) - see data/sim/README.md */
+SIM_DEF({
+  "name": "Dracula",
+  "role": "Vanguard",
+  "hp": 600,
+  "speed": 6,
+  "actions": [
+    { "id": "lmb", "name": "Alchemical Cleave", "kind": "weapon", "use": "always",
+      "aim": "melee", "cycle": 0.475, "dmg": 31, "crit": false,
+      "falloff": [6, 10, 0.75], "range": 8 },
+    { "id": "rmb", "name": "Crimson Surge", "kind": "cast", "use": "engage|cd", "cd": 8, "charges": 2,
+      "aim": "projectile", "dmg": 70, "range": 20,
+      "onHit": [ { "t": "cc", "kind": "knock", "dur": 0.5, "to": "target" }, { "t": "dot", "dps": 20, "dur": 2, "to": "target" } ] },
+    { "id": "shift", "name": "Phantom Cloud", "kind": "field", "use": "engage|selfHp<0.4", "cd": 15, "dur": 3, "range": 5, "replaces": "lmb", "castTime": 0.2,
+      "onCast": [ { "t": "dr", "pct": 40, "dur": 3, "to": "self" } ],
+      "tick": [ { "t": "dmg", "amt": 45, "to": "enemies" } ] },
+    { "id": "e", "name": "Scarlet Sacrament", "kind": "field", "use": "engage|enemyNear", "cd": 15, "dur": 5, "range": 8,
+      "onCast": [ { "t": "barrier", "hp": 200, "dur": 5, "to": "self" },
+                  { "t": "dot", "dps": 20, "dur": 2, "to": "enemies" }, { "t": "slow", "pct": 25, "dur": 1, "to": "enemies" },
+                  { "t": "dmg", "amt": 40, "delay": 3.5, "to": "target" } ],
+      "tick": [ { "t": "dmg", "amt": 20, "to": "enemies" } ] },
+    { "id": "f", "name": "Blood Shield", "kind": "cast", "use": "selfHp<0.6|underFire", "cd": 8, "range": 0, "castTime": 0.1,
+      "onCast": [ { "t": "bonus", "amt": 125, "dur": 1.5, "to": "self" } ] },
+    { "id": "q", "name": "Eternal Night", "kind": "cast", "ult": true, "use": "engage|teamHp<0.6", "range": 15,
+      "onCast": [ { "t": "lifesteal", "pct": 15, "dur": 10, "to": "self" },
+                  { "t": "hot", "hps": 30, "dur": 10, "to": "self" },
+                  { "t": "revive", "hpPct": 50, "delay": 10, "to": "allies" } ] },
+    { "id": "c-verses", "name": "Vampiric Verses", "kind": "cast", "teamup": "Vampiric Verses", "use": "engage|cd", "cd": 15,
+      "aim": "aoe", "dmg": 100, "targets": "all", "range": 20,
+      "onHit": [ { "t": "dot", "dps": 20, "dur": 2, "to": "target" } ],
+      "enhanced": { "partner": "Doctor Strange",
+        "onHit": [ { "t": "dot", "dps": 20, "dur": 2, "to": "target" },
+                   { "t": "dmg", "amt": 70, "delay": 2, "to": "target" },
+                   { "t": "dot", "dps": 20, "dur": 2, "delay": 2, "to": "target" } ] } },
+    { "id": "c-fangs", "name": "Feast of Fangs", "kind": "cast", "teamup": "Feast of Fangs", "use": "selfHp<0.5", "cd": 45, "range": 0, "castTime": 0,
+      "onCast": [ { "t": "bonus", "amt": 125, "dur": 1.5, "delay": 2, "to": "self" },
+                  { "t": "bonus", "amt": 125, "dur": 1.5, "delay": 4, "to": "self" } ],
+      "enhanced": { "partner": "Wolverine",
+        "onCast": [ { "t": "bonus", "amt": 125, "dur": 1.5, "delay": 2, "to": "self" },
+                    { "t": "bonus", "amt": 125, "dur": 1.5, "delay": 4, "to": "self" },
+                    { "t": "bonus", "amt": 125, "dur": 1.5, "delay": 6, "to": "self" } ] } }
+  ],
+  "passives": [
+    { "t": "lifesteal", "pct": 25, "to": "self" }
+  ],
+  "notes": "Official page (data/official-stats.js, newest build); the 2026-12-08 balance post does not mention Dracula, so the page numbers are used as-is. Health 600, speed 6 m/s, normal hitbox. Vampiric Thirst: 25% Lifesteal on all damage (permanent passive; the engine also applies it to his Corrosion dots). Blood Crystals (125 Blood each, max 5) are not a resource in the engine, so crystal spending is folded into cooldowns/durations: Blood from normal Lifesteal assumed 1x of the heal, Corrosion Lifesteal 10.75x -> roughly 1 crystal per 2.5s in a fight; Phantom Cloud and Scarlet Sacrament assumed to burn 1 crystal each, the rest feeds Blood Shield. Alchemical Cleave: 0-3 crystal values 20x2 + 42 + 42 = 124 per 0.6+0.6+0.7 = 1.9s combo, folded into 31 per 0.475s; melee, no crit; falloff 6m -> 75% at 10m; range 8 (10 with crystals - not used); the 4+ crystal version (24x2/52/52 = 80 dps) is ignored because crystals are spent. Crimson Surge: 70 + Corrosion 20/s for 2s (dot), pull toward Dracula as a 0.5s knock; 2 charges, 8s each; range not listed (20m assumed for an 80 m/s torrent); the 2s cast interval between charges is not expressible (charges may go back to back). Phantom Cloud: bat swarm 2s + 1s for one crystal = 3s field, 40% DR, 45/s in 5m on nearby enemies, cannot cleave meanwhile (replaces lmb); speed boost not modelled; used to open a dive or escape at <40%. Scarlet Sacrament: 3s + 2s for one crystal = 5s; 20/s inside 8m; the 200-HP Blood Barrier perimeter modelled as a 200 barrier on Dracula; each enemy assumed to cross the perimeter once (Corrosion 40 + 25% slow 1s); one Crimson Vortex (1 crystal: 40/s for 1s in 5m) lands on the target ~3.5s in. Blood Shield: 2 crystals -> 125 shield, full for 1s then decays 150/s (gone ~1.83s) -> 125 Bonus Health for 1.5s; the listed 2s cd is really crystal-gated -> 8s assumed. Eternal Night: 10s, +15% Lifesteal (25 -> 40%); 15% of Thralls' damage and healing returned to Dracula is not expressible (allies' output) -> ~30 hps HoT assumed (2 allies ~200 combined output/s x 15%); Thralls defeated during the ult revive at 50% if he is alive at the end -> revive delayed 10s (only fires if Dracula is alive); +40% speed not modelled. Vampiric Verses (C, cd 15): 5 piercing swords x 35 with same-target multi-hit falloff 100/60/40/30/20% = 87.5 on one target if all land, + ~12.5 from 2s of 22.5/s spinning (1.5m radius, assumed ~0.5s exposure) = 100 per enemy (aoe aim for the fan, targets all for pierce), Corrosion 40 once (not stacked per sword); range 20 (max flight distance). Enhanced (Doctor Strange): recall pass 35 per sword with the same falloff, assumed to land at 80% (70) 2s later, plus another Corrosion. Feast of Fangs (passive, 45s cd, Health <50%): 125 Blood/s for 5s = 5 crystals -> two extra Blood Shields (125 Bonus Health for 1.5s at +2s and +4s, Blood Shield's 2s cd between them); spare crystal ignored. Enhanced (Wolverine): cap 6 and 6s -> 6 crystals = three shields (+6s). No team-up upgrades a base ability, so no overrides. Sustained single-target DPS at 100% accuracy: Cleave 65 nominal (~54 after Phantom Cloud downtime) + Crimson Surge 2 x 110 / 8s = 27.5 + Phantom Cloud 135 / 18s = 7.5 + Scarlet Sacrament 180 / 20s = 9 -> ~98 dps (~107 with Vampiric Verses, ~120 with the Strange recall), healing himself ~25-28 hps from Lifesteal - within the usual 80-150 Vanguard band."
+});
