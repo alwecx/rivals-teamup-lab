@@ -141,6 +141,14 @@ header.top .toolnav .libbtn{font-family:"Chakra Petch";font-size:13px;letter-spa
 .scorebar .big{font-family:"Chakra Petch";font-weight:700;font-size:26px;letter-spacing:.03em}
 .scorebar .big b{color:var(--syn)}
 .scorebar .acts{margin-left:auto;display:flex;gap:8px}
+/* attack / defense switch */
+.sidebar-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.sidetab{font-family:"Chakra Petch";font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:10px;color:var(--dim);display:inline-flex;align-items:center;gap:8px}
+.sidetab i{font-style:normal;font-family:system-ui;font-size:12px;font-weight:600;letter-spacing:0;color:var(--faint);background:rgba(255,255,255,.06);border-radius:999px;padding:0 8px;line-height:20px}
+.sidetab.atk.on{color:#ffd0d0;border-color:#ff7a7a;background:rgba(255,93,93,.16)}
+.sidetab.def.on{color:#cfe6ff;border-color:#4da6ff;background:rgba(77,166,255,.16)}
+.sidetab.on i{color:var(--ink);background:rgba(255,255,255,.12)}
+.copyside{margin-left:auto;font-size:13px;color:var(--grant)}
 .scorebar .ctitle{font-family:"Chakra Petch";font-weight:600;font-size:15px;color:var(--dim);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .scorebar .ctitle:empty{display:none}
 button.share{border-color:color-mix(in srgb,var(--syn) 55%,transparent);color:#d9ceff}
@@ -308,10 +316,15 @@ svg.links line{stroke:var(--syn);stroke-width:2;opacity:.75;filter:drop-shadow(0
 
   <section class="board">
     <div class="panel">
+      <div class="sidebar-tabs" role="tablist" aria-label="Attack or defense lineup">
+        <button type="button" class="sidetab atk" id="sideAtk" role="tab" data-side="atk">⚔ Attack <i id="cntAtk"></i></button>
+        <button type="button" class="sidetab def" id="sideDef" role="tab" data-side="def">🛡 Defense <i id="cntDef"></i></button>
+        <button type="button" class="copyside" id="copySideBtn" hidden></button>
+      </div>
       <div class="scorebar">
         <span class="big"><b id="enhCount">0</b>/<span id="slotCount">0</span> ENHANCED</span>
         <span class="ctitle" id="compTitleView"></span>
-        <span class="acts"><button class="share upd" id="updateBtn" hidden>Update</button><button class="share" id="saveBtn" title="Save this team into a Library folder">Save</button><button class="share" id="shareBtn" title="Copy an image or link of this comp">Share</button><button class="clear" id="clearBtn">Clear Team</button></span>
+        <span class="acts"><button class="share upd" id="updateBtn" hidden>Update</button><button class="share" id="saveBtn" title="Save this team into a Library folder">Save</button><button class="share" id="shareBtn" title="Copy an image or link of this comp">Share</button><button class="clear" id="clearBtn" title="Empty the lineup for the side you are viewing">Clear lineup</button></span>
       </div>
       <div class="slotwrap" style="margin-top:12px">
         <svg class="links" id="linkSvg" aria-hidden="true"></svg>
@@ -478,6 +491,25 @@ function aviImg(name,tier,cls){
 /* ================= STATE ================= */
 let slots=[null,null,null,null,null,null]; // {id, lock, sel:-1|0|1}
 let compTitle=""; // optional name for the comp (shared in the link and the image)
+// Attack / Defense: every comp has two lineups. `slots` is always the side shown
+// on the board (so all board code works unchanged); `otherSlots` holds the other.
+let side="atk";
+let otherSlots=[null,null,null,null,null,null];
+const sideList=s=>s===side?slots:otherSlots;
+const SIDE_LABEL={atk:"Attack",def:"Defense"};
+function setSide(s){
+  if(s===side)return;
+  const cur=slots;slots=otherSlots;otherSlots=cur;side=s;
+  if(typeof altPick!=="undefined")altPick=null;
+  renderAll();
+}
+// used by library.js: both lineups as link strings, and loading them back
+function boardSides(){return {t:slotsToT(sideList("atk")),d:slotsToT(sideList("def"))};}
+function loadSides(t,d){
+  const atk=tToSlots(t||""),def=tToSlots(d||"");
+  side=atk.some(Boolean)||!def.some(Boolean)?"atk":"def";
+  slots=side==="atk"?atk:def;otherSlots=side==="atk"?def:atk;
+}
 const $=q=>document.querySelector(q);
 
 function teamMask(){let lo=0,hi=0;for(const s of slots)if(s){const[a,b]=maskOf(s.id);lo=(lo|a)>>>0;hi=(hi|b)>>>0;}return[lo,hi];}
@@ -706,7 +738,21 @@ function renderScore(){
     if(eq>=0&&partnerIn(h,eq,lo,hi))enh++;
   }
   $("#enhCount").textContent=enh;$("#slotCount").textContent=n;
+  // attack / defense switch
+  const na=sideList("atk").filter(Boolean).length,nd=sideList("def").filter(Boolean).length;
+  $("#cntAtk").textContent=na;$("#cntDef").textContent=nd;
+  for(const [id,s] of [["#sideAtk","atk"],["#sideDef","def"]]){const b=$(id);b.classList.toggle("on",side===s);b.setAttribute("aria-selected",String(side===s));}
+  const other=side==="atk"?"def":"atk",cb=$("#copySideBtn");
+  cb.hidden=!(n===0&&sideList(other).some(Boolean));
+  cb.textContent=`⧉ Start from the ${SIDE_LABEL[other]} lineup`;
 }
+$("#sideAtk").onclick=()=>setSide("atk");
+$("#sideDef").onclick=()=>setSide("def");
+$("#copySideBtn").onclick=()=>{
+  const other=side==="atk"?"def":"atk";
+  slots=sideList(other).map(s=>s?{id:s.id,lock:false,sel:s.sel,alts:(s.alts||[]).slice()}:null);
+  renderAll();
+};
 
 function lockedCounts(){const lc={[V]:0,[D]:0,[S]:0};slots.forEach(s=>{if(s&&s.lock)lc[H[s.id].role]++;});return lc;}
 function compFits(p,lc){return p[0]>=lc[V]&&p[1]>=lc[D]&&p[2]>=lc[S];}
@@ -928,11 +974,14 @@ function tToSlots(v){
   }
   return next;
 }
+// Attack lineup in t=, defense lineup in d=, sd=1 when the defense side is shown.
 function encodeHash(){
-  const t=slotsToT(slots);
+  const t=slotsToT(sideList("atk")),dl=slotsToT(sideList("def"));
   const c=`${comp.v}-${comp.d}-${comp.s}`;
   const parts=[];
   if(t)parts.push("t="+t);
+  if(dl)parts.push("d="+dl);
+  if(side==="def")parts.push("sd=1");
   if(c!=="2-2-2")parts.push("c="+c);
   if(compTitle)parts.push("n="+encodeURIComponent(compTitle));
   const tv=document.getElementById("compTitleView");if(tv)tv.textContent=compTitle;
@@ -942,10 +991,15 @@ function encodeHash(){
 function applyHash(){
   const raw=location.hash.slice(1);
   if(!raw)return;
-  if(/(^|&)t=/.test(raw)&&!/(^|&)n=/.test(raw))compTitle="";
+  if(/(^|&)[td]=/.test(raw)&&!/(^|&)n=/.test(raw))compTitle="";
+  const tl=(/(?:^|&)t=([^&]*)/.exec(raw)||[])[1],dl=(/(?:^|&)d=([^&]*)/.exec(raw)||[])[1];
+  if(tl!=null||dl!=null){
+    const atk=tToSlots(tl||""),def=tToSlots(dl||"");
+    side=/(?:^|&)sd=1/.test(raw)&&def.some(Boolean)?"def":"atk";
+    slots=side==="atk"?atk:def;otherSlots=side==="atk"?def:atk;
+  }
   for(const part of raw.split("&")){
     const[k,v]=part.split("=");
-    if(k==="t"&&v)slots=tToSlots(v);
     if(k==="c"&&v){
       const c=v.split("-").map(Number);
       if(c.length===3&&c.every(x=>Number.isInteger(x)&&x>=0&&x<=6))comp={v:c[0],d:c[1],s:c[2]};
@@ -980,16 +1034,26 @@ function drawPortrait(ctx,img,name,x,y,s,color){
   ctx.strokeStyle=color;ctx.lineWidth=2;rrect(ctx,x+1,y+1,s-2,s-2,10);ctx.stroke();
 }
 async function drawShareImage(canvas){
-  const filled=slots.filter(Boolean);
-  const [lo,hi]=teamMask();
-  const W=1200,cols=filled.length>3?2:1,rows=Math.max(1,Math.ceil(filled.length/cols));
-  const headH=118,cardH=132,gap=14,pad=28,footH=54;
-  const H_=headH+rows*cardH+(rows-1)*gap+footH+pad;
+  // one section per lineup that has heroes: attack and/or defense
+  const both=sideList("atk").some(Boolean)&&sideList("def").some(Boolean);
+  const secs=["atk","def"].map(k=>({k,list:sideList(k).filter(Boolean)})).filter(s=>s.list.length);
+  if(!secs.length)secs.push({k:side,list:[]});
+  const labeled=both||secs[0].k==="def";
+  const W=1200,headH=118,cardH=132,gap=14,pad=28,footH=54,labH=labeled?50:0,secGap=both?22:0;
+  const geo=secs.map(s=>{const cols=s.list.length>3?2:1;return {cols,rows:Math.max(1,Math.ceil(s.list.length/cols))};});
+  const bodyH=secs.reduce((a,s,i)=>a+labH+geo[i].rows*cardH+(geo[i].rows-1)*gap,0)+secGap*(secs.length-1);
+  const H_=headH+bodyH+footH+pad;
   canvas.width=W;canvas.height=H_;
   try{await Promise.all([document.fonts.load('700 34px "Chakra Petch"'),document.fonts.load('600 18px "Chakra Petch"'),document.fonts.load('700 22px "Barlow Condensed"')]);}catch(e){}
-  const imgs=await Promise.all(filled.map(s=>loadImg(iconSrc(H[s.id].name))));
-  const pimgs=await Promise.all(filled.map(s=>{const h=H[s.id],eq=equipped(s,lo,hi);return eq>=0?loadImg(iconSrc(h.tus[eq].partner)):null;}));
-  const aimgs=await Promise.all(filled.map(s=>Promise.all((s.alts||[]).map(a=>loadImg(iconSrc(H[a].name))))));
+  for(const s of secs){
+    let lo=0,hi=0;for(const x of s.list){const[a,b]=maskOf(x.id);lo=(lo|a)>>>0;hi=(hi|b)>>>0;}
+    s.lo=lo;s.hi=hi;
+    s.imgs=await Promise.all(s.list.map(x=>loadImg(iconSrc(H[x.id].name))));
+    s.pimgs=await Promise.all(s.list.map(x=>{const h=H[x.id],eq=equipped(x,lo,hi);return eq>=0?loadImg(iconSrc(h.tus[eq].partner)):null;}));
+    s.aimgs=await Promise.all(s.list.map(x=>Promise.all((x.alts||[]).map(a=>loadImg(iconSrc(H[a].name))))));
+    s.enh=s.list.filter(x=>{const h=H[x.id],eq=equipped(x,lo,hi);return eq>=0&&partnerIn(h,eq,lo,hi);}).length;
+    const r={[V]:0,[D]:0,[S]:0};s.list.forEach(x=>r[H[x.id].role]++);s.vds=`${r[V]}-${r[D]}-${r[S]}`;
+  }
   const ctx=canvas.getContext("2d");
   // background
   const g=ctx.createLinearGradient(0,0,W,H_);g.addColorStop(0,"#121735");g.addColorStop(1,SHARE_C.bg);
@@ -997,68 +1061,40 @@ async function drawShareImage(canvas){
   const rg=ctx.createRadialGradient(W*0.8,-40,10,W*0.8,-40,620);rg.addColorStop(0,"rgba(167,139,250,0.22)");rg.addColorStop(1,"rgba(167,139,250,0)");
   ctx.fillStyle=rg;ctx.fillRect(0,0,W,H_);
   // header
-  let enh=0;filled.forEach(s=>{const h=H[s.id],eq=equipped(s,lo,hi);if(eq>=0&&partnerIn(h,eq,lo,hi))enh++;});
-  const roles={[V]:0,[D]:0,[S]:0};filled.forEach(s=>roles[H[s.id].role]++);
   ctx.textBaseline="alphabetic";ctx.textAlign="left";
   ctx.fillStyle=SHARE_C.ink;ctx.font='700 36px "Chakra Petch",sans-serif';
-  ctx.fillText(fit(ctx,compTitle||"Team Comp",W-pad*2-260),pad,pad+40);
+  ctx.fillText(fit(ctx,compTitle||"Team Comp",W-pad*2-300),pad,pad+40);
   ctx.font='600 17px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;
-  ctx.fillText(`MARVEL RIVALS · SEASON 11 · ${roles[V]}-${roles[D]}-${roles[S]} (V-D-S)`,pad,pad+72);
-  // enhanced count (right)
-  ctx.textAlign="right";ctx.font='700 40px "Chakra Petch",sans-serif';
-  const cnt=`${enh}/${filled.length}`;ctx.fillStyle=SHARE_C.syn;ctx.fillText(cnt,W-pad,pad+42);
-  ctx.font='600 15px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;ctx.fillText("TEAM-UPS ENHANCED",W-pad,pad+68);
+  ctx.fillText(both?"MARVEL RIVALS · SEASON 11 · ATTACK + DEFENSE":`MARVEL RIVALS · SEASON 11 · ${secs[0].vds} (V-D-S)`,pad,pad+72);
+  ctx.textAlign="right";
+  if(both){
+    ctx.font='700 24px "Chakra Petch",sans-serif';
+    secs.forEach((s,i)=>{ctx.fillStyle=s.k==="atk"?"#ff9a9a":"#8cc8ff";ctx.fillText(`${s.k==="atk"?"ATTACK":"DEFENSE"} ${s.enh}/${s.list.length}`,W-pad,pad+30+i*30);});
+    ctx.font='600 13px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;ctx.fillText("TEAM-UPS ENHANCED",W-pad,pad+82);
+  }else{
+    ctx.font='700 40px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.syn;ctx.fillText(`${secs[0].enh}/${secs[0].list.length}`,W-pad,pad+42);
+    ctx.font='600 15px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;ctx.fillText("TEAM-UPS ENHANCED",W-pad,pad+68);
+  }
   ctx.textAlign="left";
   ctx.fillStyle=SHARE_C.line;ctx.fillRect(pad,headH-10,W-pad*2,1);
-  // cards
-  const cw=(W-pad*2-(cols-1)*gap)/cols;
-  filled.forEach((s,i)=>{
-    const h=H[s.id],eq=equipped(s,lo,hi),col=i%cols,row=Math.floor(i/cols);
-    const x=pad+col*(cw+gap),y=headH+row*(cardH+gap),rc=SHARE_C[h.role];
-    const on=eq>=0&&partnerIn(h,eq,lo,hi);
-    ctx.save();
-    if(on){ctx.shadowColor="rgba(167,139,250,0.55)";ctx.shadowBlur=18;}
-    rrect(ctx,x,y,cw,cardH,12);ctx.fillStyle=SHARE_C.panel2;ctx.fill();ctx.restore();
-    ctx.strokeStyle=on?SHARE_C.syn:SHARE_C.line;ctx.lineWidth=on?2:1;rrect(ctx,x,y,cw,cardH,12);ctx.stroke();
-    ctx.fillStyle=rc;rrect(ctx,x,y,6,cardH,3);ctx.fill();
-    const ps=cardH-24;drawPortrait(ctx,imgs[i],h.name,x+18,y+12,ps,rc);
-    const tx=x+18+ps+16,tw=cw-(tx-x)-16;
-    const alts=s.alts||[];
-    // either/or alternatives: "OR" + mini portraits + names, top right
-    let altW=0;
-    if(alts.length){
-      const az=30;let ax=x+cw-14;
-      ctx.font='700 15px "Barlow Condensed",sans-serif';
-      for(let k=alts.length-1;k>=0;k--){
-        const ah=H[alts[k]],nm=fit(ctx,ah.name.toUpperCase(),alts.length>1?70:120),nw=ctx.measureText(nm).width;
-        ax-=nw;ctx.fillStyle=SHARE_C[ah.role];ctx.fillText(nm,ax,y+33);
-        ax-=az+6;drawPortrait(ctx,aimgs[i][k],ah.name,ax,y+12,az,SHARE_C[ah.role]);
-        ax-=k?12:0;
-        if(k){ctx.fillStyle=SHARE_C.faint;ctx.font='700 13px "Chakra Petch",sans-serif';ctx.fillText("/",ax+2,y+32);ctx.font='700 15px "Barlow Condensed",sans-serif';}
-      }
-      ctx.font='700 13px "Chakra Petch",sans-serif';const ow=ctx.measureText("OR").width;
-      ax-=ow+18;rrect(ctx,ax,y+15,ow+12,22,11);ctx.fillStyle="rgba(77,166,255,0.18)";ctx.fill();
-      ctx.strokeStyle="#4da6ff";ctx.lineWidth=1;rrect(ctx,ax,y+15,ow+12,22,11);ctx.stroke();
-      ctx.fillStyle="#9fd0ff";ctx.fillText("OR",ax+6,y+31);
-      altW=(x+cw-14)-ax+10;
+  // sections
+  let y0=headH;
+  secs.forEach((s,si)=>{
+    if(labeled){
+      const atk=s.k==="atk",col=atk?"#ff7a7a":"#4da6ff",txt=atk?"ATTACK":"DEFENSE";
+      ctx.font='700 17px "Chakra Petch",sans-serif';const tw=ctx.measureText(txt).width+28;
+      rrect(ctx,pad,y0+6,tw,30,15);ctx.fillStyle=atk?"rgba(255,93,93,0.18)":"rgba(77,166,255,0.18)";ctx.fill();
+      ctx.strokeStyle=col;ctx.lineWidth=1.5;rrect(ctx,pad,y0+6,tw,30,15);ctx.stroke();
+      ctx.fillStyle=atk?"#ffd0d0":"#cfe6ff";ctx.fillText(txt,pad+14,y0+27);
+      ctx.font='600 15px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;
+      ctx.fillText(`${s.enh}/${s.list.length} team-ups enhanced  ·  ${s.vds} (V-D-S)`,pad+tw+14,y0+27);
+      y0+=labH;
     }
-    ctx.font='700 25px "Barlow Condensed",sans-serif';ctx.fillStyle=rc;ctx.fillText(fit(ctx,h.name.toUpperCase(),tw-(altW||110)),tx,y+36);
-    if(!alts.length){ctx.font='600 13px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.faint;ctx.textAlign="right";ctx.fillText(h.role.toUpperCase(),x+cw-16,y+32);ctx.textAlign="left";}
-    if(eq<0){ctx.font='600 17px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;ctx.fillText("Team-ups TBD",tx,y+72);return;}
-    const t=h.tus[eq];
-    ctx.font='600 19px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.ink;ctx.fillText(fit(ctx,t.name,tw),tx,y+68);
-    // partner + badge row
-    const py=y+cardH-46,pz=32;
-    drawPortrait(ctx,pimgs[i],t.partner,tx,py,pz,on?SHARE_C.syn:SHARE_C.faint);
-    ctx.font='600 15px "Chakra Petch",sans-serif';ctx.fillStyle=on?SHARE_C.ink:SHARE_C.dim;
-    ctx.fillText(fit(ctx,"w/ "+t.partner,tw-pz-150),tx+pz+10,py+22);
-    const bt=on?"ENHANCED":"BASE";ctx.font='700 13px "Chakra Petch",sans-serif';
-    const bw=ctx.measureText(bt).width+22,bx=x+cw-16-bw;
-    rrect(ctx,bx,py+5,bw,24,12);ctx.fillStyle=on?"rgba(167,139,250,0.22)":"rgba(107,117,145,0.2)";ctx.fill();
-    ctx.strokeStyle=on?SHARE_C.syn:"#6b7591";ctx.lineWidth=1;rrect(ctx,bx,py+5,bw,24,12);ctx.stroke();
-    ctx.fillStyle=on?"#d9ceff":SHARE_C.dim;ctx.fillText(bt,bx+11,py+22);
+    const cols=geo[si].cols,cw=(W-pad*2-(cols-1)*gap)/cols;
+    s.list.forEach((x,i)=>drawShareCard(ctx,x,pad+(i%cols)*(cw+gap),y0+Math.floor(i/cols)*(cardH+gap),cw,cardH,s.lo,s.hi,s.imgs[i],s.pimgs[i],s.aimgs[i]));
+    y0+=geo[si].rows*cardH+(geo[si].rows-1)*gap+secGap;
   });
-  if(!filled.length){ctx.font='600 20px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;ctx.fillText("Slot some heroes first.",pad,headH+60);}
+  if(!secs[0].list.length){ctx.font='600 20px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;ctx.fillText("Slot some heroes first.",pad,headH+60);}
   // footer
   const fy=H_-pad-6;
   ctx.font='700 16px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.ink;ctx.fillText("TEAM-UP",pad,fy);
@@ -1066,13 +1102,57 @@ async function drawShareImage(canvas){
   ctx.font='500 15px system-ui,sans-serif';ctx.fillStyle=SHARE_C.faint;ctx.textAlign="right";
   ctx.fillText(location.host?location.host+location.pathname.replace(/index\.html$/,""):"Team-Up Lab",W-pad,fy);ctx.textAlign="left";
 }
+// one hero card on the share image: portrait, name, either/or picks, team-up, partner, badge
+function drawShareCard(ctx,s,x,y,cw,cardH,lo,hi,img,pimg,aimgs){
+  const h=H[s.id],eq=equipped(s,lo,hi),rc=SHARE_C[h.role];
+  const on=eq>=0&&partnerIn(h,eq,lo,hi);
+  ctx.save();
+  if(on){ctx.shadowColor="rgba(167,139,250,0.55)";ctx.shadowBlur=18;}
+  rrect(ctx,x,y,cw,cardH,12);ctx.fillStyle=SHARE_C.panel2;ctx.fill();ctx.restore();
+  ctx.strokeStyle=on?SHARE_C.syn:SHARE_C.line;ctx.lineWidth=on?2:1;rrect(ctx,x,y,cw,cardH,12);ctx.stroke();
+  ctx.fillStyle=rc;rrect(ctx,x,y,6,cardH,3);ctx.fill();
+  const ps=cardH-24;drawPortrait(ctx,img,h.name,x+18,y+12,ps,rc);
+  const tx=x+18+ps+16,tw=cw-(tx-x)-16;
+  const alts=s.alts||[];
+  let altW=0;
+  if(alts.length){
+    const az=30;let ax=x+cw-14;
+    ctx.font='700 15px "Barlow Condensed",sans-serif';
+    for(let k=alts.length-1;k>=0;k--){
+      const ah=H[alts[k]],nm=fit(ctx,ah.name.toUpperCase(),alts.length>1?70:120),nw=ctx.measureText(nm).width;
+      ax-=nw;ctx.fillStyle=SHARE_C[ah.role];ctx.fillText(nm,ax,y+33);
+      ax-=az+6;drawPortrait(ctx,aimgs[k],ah.name,ax,y+12,az,SHARE_C[ah.role]);
+      ax-=k?12:0;
+      if(k){ctx.fillStyle=SHARE_C.faint;ctx.font='700 13px "Chakra Petch",sans-serif';ctx.fillText("/",ax+2,y+32);ctx.font='700 15px "Barlow Condensed",sans-serif';}
+    }
+    ctx.font='700 13px "Chakra Petch",sans-serif';const ow=ctx.measureText("OR").width;
+    ax-=ow+18;rrect(ctx,ax,y+15,ow+12,22,11);ctx.fillStyle="rgba(77,166,255,0.18)";ctx.fill();
+    ctx.strokeStyle="#4da6ff";ctx.lineWidth=1;rrect(ctx,ax,y+15,ow+12,22,11);ctx.stroke();
+    ctx.fillStyle="#9fd0ff";ctx.fillText("OR",ax+6,y+31);
+    altW=(x+cw-14)-ax+10;
+  }
+  ctx.font='700 25px "Barlow Condensed",sans-serif';ctx.fillStyle=rc;ctx.fillText(fit(ctx,h.name.toUpperCase(),tw-(altW||110)),tx,y+36);
+  if(!alts.length){ctx.font='600 13px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.faint;ctx.textAlign="right";ctx.fillText(h.role.toUpperCase(),x+cw-16,y+32);ctx.textAlign="left";}
+  if(eq<0){ctx.font='600 17px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.dim;ctx.fillText("Team-ups TBD",tx,y+72);return;}
+  const t=h.tus[eq];
+  ctx.font='600 19px "Chakra Petch",sans-serif';ctx.fillStyle=SHARE_C.ink;ctx.fillText(fit(ctx,t.name,tw),tx,y+68);
+  const py=y+cardH-46,pz=32;
+  drawPortrait(ctx,pimg,t.partner,tx,py,pz,on?SHARE_C.syn:SHARE_C.faint);
+  ctx.font='600 15px "Chakra Petch",sans-serif';ctx.fillStyle=on?SHARE_C.ink:SHARE_C.dim;
+  ctx.fillText(fit(ctx,"w/ "+t.partner,tw-pz-150),tx+pz+10,py+22);
+  const bt=on?"ENHANCED":"BASE";ctx.font='700 13px "Chakra Petch",sans-serif';
+  const bw=ctx.measureText(bt).width+22,bx=x+cw-16-bw;
+  rrect(ctx,bx,py+5,bw,24,12);ctx.fillStyle=on?"rgba(167,139,250,0.22)":"rgba(107,117,145,0.2)";ctx.fill();
+  ctx.strokeStyle=on?SHARE_C.syn:"#6b7591";ctx.lineWidth=1;rrect(ctx,bx,py+5,bw,24,12);ctx.stroke();
+  ctx.fillStyle=on?"#d9ceff":SHARE_C.dim;ctx.fillText(bt,bx+11,py+22);
+}
 const shareDlg=$("#shareDlg"),shareMsg=$("#shareMsg");
 function shareNote(t,err){shareMsg.textContent=t;shareMsg.classList.toggle("err",!!err);}
 function currentLink(){encodeHash();return location.href;}
 let shareDrawTimer=0;
 function refreshShare(){clearTimeout(shareDrawTimer);shareDrawTimer=setTimeout(()=>drawShareImage($("#shareCanvas")),120);$("#shareLink").value=currentLink();}
 $("#shareBtn").onclick=()=>{
-  if(!slots.some(Boolean)){flashStatus("Slot some heroes first, then share.");return;}
+  if(!sideList("atk").some(Boolean)&&!sideList("def").some(Boolean)){flashStatus("Slot some heroes first, then share.");return;}
   $("#shareTitle").value=compTitle;shareNote("");
   drawShareImage($("#shareCanvas"));$("#shareLink").value=currentLink();
   shareDlg.showModal?shareDlg.showModal():shareDlg.setAttribute("open","");
@@ -1119,6 +1199,6 @@ renderAll();
 document.fonts&&document.fonts.ready.then(()=>drawLinks());
 </script>
 <script src="data/cloud-config.js?v=2"></script>
-<script src="library.js?v=5"></script>
+<script src="library.js?v=6"></script>
 </body>
 </html>

@@ -17,7 +17,8 @@
       folders:  { <fid>: { name, parent: "root" | <fid>, at } },
       teams:    { <tid>: { name, folder: "root" | <fid>, t, c, notes, by, at, upd,
                            comments: { <cid>: { by, text, at } } } } }
-  `t` is the same team string the lab uses in its links (slots, team-up picks,
+  `t` (attack lineup) and `d` (defense lineup, optional) are the same team
+  strings the lab uses in its links (slots, team-up picks,
   either/or alternatives), `c` the V-D-S comp.
 
   Relies on globals from index.html: H, slots, comp, compTitle, slotsToT,
@@ -149,19 +150,21 @@
     go(null);
   }
   function teamFromBoard(name, folder) {
-    return { name: name || compTitle || "Untitled team", folder, t: slotsToT(slots), c: `${comp.v}-${comp.d}-${comp.s}`, notes: "", by: myName(), at: now(), upd: now() };
+    const b = boardSides();
+    return { name: name || compTitle || "Untitled team", folder, t: b.t, d: b.d, c: `${comp.v}-${comp.d}-${comp.s}`, notes: "", by: myName(), at: now(), upd: now() };
   }
   /* ---- the saved team currently on the board (for "Update saved team") ---- */
   let loaded = null; // { root, tid }
-  const boardState = () => ({ t: slotsToT(slots), c: `${comp.v}-${comp.d}-${comp.s}`, name: compTitle });
+  const boardState = () => { const b = boardSides(); return { t: b.t, d: b.d, c: `${comp.v}-${comp.d}-${comp.s}`, name: compTitle }; };
+  const boardEmpty = () => { const b = boardSides(); return !b.t && !b.d; };
   function loadedTeam() { if (!loaded) return null; const d = docs[loaded.root]; return (d && d.teams && d.teams[loaded.tid]) || null; }
   function refreshUpdateBtn() {
     const b = document.getElementById("updateBtn"); if (!b) return;
     const t = loadedTeam();
     if (!t) { b.hidden = true; return; }
     const s = boardState();
-    const changed = s.t !== (t.t || "") || s.c !== (t.c || "2-2-2") || (!!s.name && s.name !== t.name);
-    b.hidden = !changed || !s.t;
+    const changed = s.t !== (t.t || "") || s.d !== (t.d || "") || s.c !== (t.c || "2-2-2") || (!!s.name && s.name !== t.name);
+    b.hidden = !changed || (!s.t && !s.d);
     const nm = String(t.name || "team");
     b.textContent = `Update “${nm.length > 18 ? nm.slice(0, 17) + "…" : nm}”`;
     b.title = `Save the board's changes into "${nm}"${meta(loaded.root) && meta(loaded.root).cloud ? " (live for everyone in that folder)" : ""}`;
@@ -170,9 +173,10 @@
     const doc = docs[root], t = doc && doc.teams && doc.teams[tid];
     if (!t) { flashStatus("That saved team no longer exists."); loaded = null; refreshUpdateBtn(); return; }
     const s = boardState();
-    if (!s.t) { flashStatus("The board is empty - nothing to update with."); return; }
+    if (!s.t && !s.d) { flashStatus("The board is empty - nothing to update with."); return; }
     // field-by-field writes, so notes/comments someone else is adding aren't overwritten
     write(root, `teams/${tid}/t`, s.t);
+    write(root, `teams/${tid}/d`, s.d || null);
     write(root, `teams/${tid}/c`, s.c);
     if (s.name && s.name !== t.name) write(root, `teams/${tid}/name`, s.name.slice(0, 48));
     write(root, `teams/${tid}/upd`, now());
@@ -184,7 +188,7 @@
   }
   function loadTeam(team, root, tid) {
     if (root && tid) loaded = { root, tid };
-    slots = tToSlots(team.t || "");
+    loadSides(team.t || "", team.d || "");
     const c = String(team.c || "2-2-2").split("-").map(Number);
     if (c.length === 3 && c.every(x => Number.isInteger(x) && x >= 0 && x <= 6)) comp = { v: c[0], d: c[1], s: c[2] };
     compTitle = String(team.name || "").slice(0, 48);
@@ -194,7 +198,9 @@
     flashStatus(`Loaded "${team.name}".`);
   }
   function teamLink(team) {
-    const p = [`t=${team.t}`];
+    const p = [];
+    if (team.t) p.push(`t=${team.t}`);
+    if (team.d) p.push(`d=${team.d}`);
     if (team.c && team.c !== "2-2-2") p.push(`c=${team.c}`);
     if (team.name) p.push(`n=${encodeURIComponent(team.name)}`);
     return location.origin + location.pathname + "#" + p.join("&");
@@ -352,15 +358,16 @@
     return h;
   }
   function teamCard(doc, tid, t) {
-    const list = tToSlots(t.t || "");
-    const [e, n] = enhancedCount(list);
+    const list = tToSlots(t.t || ""), dlist = tToSlots(t.d || "");
+    const [e, n] = enhancedCount(list), [de, dn] = enhancedCount(dlist);
+    const hasDef = dlist.some(Boolean), hasAtk = list.some(Boolean);
     const comments = Object.entries(t.comments || {}).sort((a, b) => (a[1].at || 0) - (b[1].at || 0));
     const open = !!view.open[tid];
     const notes = String(t.notes || "").trim();
     const last = comments.length ? comments[comments.length - 1][1] : null;
     let h = `<div class="lb-team${open ? " open" : ""}">
-      <div class="lb-thead"><b>${esc(t.name || "Untitled")}</b><span class="lb-enh">${e}/${n} enhanced</span></div>
-      <div class="lb-strip">${teamStrip(t.t || "")}</div>`;
+      <div class="lb-thead"><b>${esc(t.name || "Untitled")}</b>${hasDef ? `${hasAtk ? `<span class="lb-enh atk">ATK ${e}/${n}</span>` : ""}<span class="lb-enh def">DEF ${de}/${dn}</span>` : `<span class="lb-enh">${e}/${n} enhanced</span>`}</div>
+      ${hasDef ? `${hasAtk ? `<div class="lb-strip"><span class="lb-side atk">⚔ Attack</span>${teamStrip(t.t || "")}</div>` : ""}<div class="lb-strip"><span class="lb-side def">🛡 Defense</span>${teamStrip(t.d || "")}</div>` : `<div class="lb-strip">${teamStrip(t.t || "")}</div>`}`;
     if (!open) {
       // read at a glance: the start of the plan and the latest comment
       if (notes) h += `<div class="lb-preview" data-act="toggle" data-t="${tid}" title="Open notes">${esc(notes.replace(/\n\s*\n+/g, "\n"))}</div>`;
@@ -414,7 +421,7 @@
         break;
       }
       case "save": {
-        if (!slots.some(Boolean)) { toast("The board is empty - slot some heroes first.", true); break; }
+        if (boardEmpty()) { toast("The board is empty - slot some heroes first.", true); break; }
         const name = ($("#lbSaveName").value || "").trim().slice(0, 48) || "Untitled team";
         const nid = rid(12); write(id, `teams/${nid}`, teamFromBoard(name, view.folder));
         loaded = { root: id, tid: nid };
@@ -472,7 +479,7 @@
       case "load": if (team) loadTeam(team, id, tid); break;
       case "tupdate":
         if (!team) break;
-        if (!slots.some(Boolean)) { toast("The board is empty - load or build a team first.", true); break; }
+        if (boardEmpty()) { toast("The board is empty - load or build a team first.", true); break; }
         if (sure(`Replace "${team.name}" with the team that's on the board now? Notes and comments are kept.`)) updateSaved(id, tid);
         break;
       case "tlink": if (team) copy(teamLink(team), "Team link copied."); break;
@@ -639,7 +646,11 @@
   .lb-move select{flex:1}
   .lb-hint{font-size:12.5px;margin:6px 0 0}
   .lb-empty{font-size:13.5px}
-  .lb-toast{font-size:13.5px}`;
+  .lb-toast{font-size:13.5px}
+  .lb-enh.atk{background:rgba(255,93,93,.16);color:#ffc4c4}
+  .lb-enh.def{background:rgba(77,166,255,.16);color:#cfe6ff;margin-left:4px}
+  .lb-side{font:600 11px "Chakra Petch";letter-spacing:.08em;text-transform:uppercase;width:74px;flex:none;align-self:center}
+  .lb-side.atk{color:#ff9a9a} .lb-side.def{color:#8cc8ff}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   const dr = document.createElement("aside");
   dr.className = "lib-drawer"; dr.id = "libDrawer"; dr.setAttribute("aria-label", "Library"); dr.setAttribute("aria-hidden", "true");
@@ -653,7 +664,7 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && dr.classList.contains("open") && altPick == null) closeDrawer(); });
   const libBtn = document.getElementById("libraryBtn"); if (libBtn) libBtn.onclick = () => dr.classList.contains("open") ? closeDrawer() : openDrawer();
   const saveBtn = document.getElementById("saveBtn"); if (saveBtn) saveBtn.onclick = () => {
-    if (!slots.some(Boolean)) { flashStatus("Slot some heroes first, then save."); return; }
+    if (boardEmpty()) { flashStatus("Slot some heroes first, then save."); return; }
     if (!view.root && index.length === 1) go(index[0].id, "root");
     openDrawer(true);
   };
